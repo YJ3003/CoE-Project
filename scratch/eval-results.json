@@ -1,0 +1,1084 @@
+[
+  {
+    "index": 1,
+    "sentence": "My name is Rahul Sharma.",
+    "activeRawTokens": [
+      {
+        "entity": "B-PER",
+        "score": 0.9996463656425476,
+        "index": 4,
+        "word": "Ra",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-PER",
+        "score": 0.9968545436859131,
+        "index": 5,
+        "word": "##hul",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-PER",
+        "score": 0.999545693397522,
+        "index": 6,
+        "word": "Sharma",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "PERSON",
+        "value": "Rahul Sharma",
+        "start": 11,
+        "end": 23,
+        "confidence": 0.999,
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "person-11-23",
+        "type": "PERSON",
+        "value": "Rahul Sharma",
+        "start": 11,
+        "end": 23,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [
+      {
+        "id": "person-11-23",
+        "type": "PERSON",
+        "value": "Rahul Sharma",
+        "start": 11,
+        "end": 23,
+        "confidence": 0.95,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "personal",
+          "contextClue": "name_intro",
+          "detectionMethod": "rule"
+        }
+      }
+    ],
+    "hybridEntities": [
+      {
+        "id": "person-11-23",
+        "type": "PERSON",
+        "value": "Rahul Sharma",
+        "start": 11,
+        "end": 23,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "My name is [PERSON]."
+  },
+  {
+    "index": 2,
+    "sentence": "I met Priya at the cafe.",
+    "activeRawTokens": [
+      {
+        "entity": "B-PER",
+        "score": 0.9965216517448425,
+        "index": 3,
+        "word": "P",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-PER",
+        "score": 0.8353371620178223,
+        "index": 4,
+        "word": "##riya",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "PERSON",
+        "value": "Priya",
+        "start": 6,
+        "end": 11,
+        "confidence": 0.916,
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "person-6-11",
+        "type": "PERSON",
+        "value": "Priya",
+        "start": 6,
+        "end": 11,
+        "confidence": 0.916,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [],
+    "hybridEntities": [
+      {
+        "id": "person-6-11",
+        "type": "PERSON",
+        "value": "Priya",
+        "start": 6,
+        "end": 11,
+        "confidence": 0.916,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "I met [PERSON] at the cafe."
+  },
+  {
+    "index": 3,
+    "sentence": "My friend Rahul went to Bangalore yesterday.",
+    "activeRawTokens": [
+      {
+        "entity": "B-PER",
+        "score": 0.9993522763252258,
+        "index": 3,
+        "word": "Ra",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-PER",
+        "score": 0.9907810091972351,
+        "index": 4,
+        "word": "##hul",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-LOC",
+        "score": 0.9989762306213379,
+        "index": 7,
+        "word": "Bangalore",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "PERSON",
+        "value": "Rahul",
+        "start": 10,
+        "end": 15,
+        "confidence": 0.995,
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "type": "LOCATION",
+        "value": "Bangalore",
+        "start": 24,
+        "end": 33,
+        "confidence": 0.999,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "person-10-15",
+        "type": "PERSON",
+        "value": "Rahul",
+        "start": 10,
+        "end": 15,
+        "confidence": 0.995,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-24-33",
+        "type": "LOCATION",
+        "value": "Bangalore",
+        "start": 24,
+        "end": 33,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [
+      {
+        "id": "location-24-33",
+        "type": "LOCATION",
+        "value": "Bangalore",
+        "start": 24,
+        "end": 33,
+        "confidence": 0.95,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "location",
+          "detectionMethod": "rule"
+        }
+      }
+    ],
+    "hybridEntities": [
+      {
+        "id": "person-10-15",
+        "type": "PERSON",
+        "value": "Rahul",
+        "start": 10,
+        "end": 15,
+        "confidence": 0.995,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "personal",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-24-33",
+        "type": "LOCATION",
+        "value": "Bangalore",
+        "start": 24,
+        "end": 33,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "My friend [PERSON] went to [LOCATION] yesterday."
+  },
+  {
+    "index": 4,
+    "sentence": "I work at Microsoft.",
+    "activeRawTokens": [
+      {
+        "entity": "B-ORG",
+        "score": 0.9987518191337585,
+        "index": 4,
+        "word": "Microsoft",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "ORGANIZATION",
+        "value": "Microsoft",
+        "start": 10,
+        "end": 19,
+        "confidence": 0.999,
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "organization-10-19",
+        "type": "ORGANIZATION",
+        "value": "Microsoft",
+        "start": 10,
+        "end": 19,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [],
+    "hybridEntities": [
+      {
+        "id": "organization-10-19",
+        "type": "ORGANIZATION",
+        "value": "Microsoft",
+        "start": 10,
+        "end": 19,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "I work at [ORGANIZATION]."
+  },
+  {
+    "index": 5,
+    "sentence": "I recently joined Infosys in Bengaluru.",
+    "activeRawTokens": [
+      {
+        "entity": "B-ORG",
+        "score": 0.9989414811134338,
+        "index": 4,
+        "word": "In",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-ORG",
+        "score": 0.9800622463226318,
+        "index": 5,
+        "word": "##fo",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-ORG",
+        "score": 0.9982213973999023,
+        "index": 6,
+        "word": "##sy",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-ORG",
+        "score": 0.9983051419258118,
+        "index": 7,
+        "word": "##s",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-LOC",
+        "score": 0.9988571405410767,
+        "index": 9,
+        "word": "Bengal",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9990046620368958,
+        "index": 10,
+        "word": "##uru",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "ORGANIZATION",
+        "value": "Infosys",
+        "start": 18,
+        "end": 25,
+        "confidence": 0.996,
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 29,
+        "end": 38,
+        "confidence": 0.999,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "organization-18-25",
+        "type": "ORGANIZATION",
+        "value": "Infosys",
+        "start": 18,
+        "end": 25,
+        "confidence": 0.996,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-29-38",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 29,
+        "end": 38,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [
+      {
+        "id": "location-29-38",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 29,
+        "end": 38,
+        "confidence": 0.95,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "location",
+          "detectionMethod": "rule"
+        }
+      }
+    ],
+    "hybridEntities": [
+      {
+        "id": "organization-18-25",
+        "type": "ORGANIZATION",
+        "value": "Infosys",
+        "start": 18,
+        "end": 25,
+        "confidence": 0.996,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-29-38",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 29,
+        "end": 38,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "I recently joined [ORGANIZATION] in [LOCATION]."
+  },
+  {
+    "index": 6,
+    "sentence": "I study at RV College of Engineering.",
+    "activeRawTokens": [
+      {
+        "entity": "B-ORG",
+        "score": 0.9988782405853271,
+        "index": 4,
+        "word": "R",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-ORG",
+        "score": 0.9616169333457947,
+        "index": 5,
+        "word": "##V",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-ORG",
+        "score": 0.9982824921607971,
+        "index": 6,
+        "word": "College",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-ORG",
+        "score": 0.9984927773475647,
+        "index": 7,
+        "word": "of",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-ORG",
+        "score": 0.998557984828949,
+        "index": 8,
+        "word": "Engineering",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "ORGANIZATION",
+        "value": "RV College of Engineering",
+        "start": 11,
+        "end": 36,
+        "confidence": 0.996,
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "organization-11-36",
+        "type": "ORGANIZATION",
+        "value": "RV College of Engineering",
+        "start": 11,
+        "end": 36,
+        "confidence": 0.996,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [
+      {
+        "id": "organization-11-36",
+        "type": "ORGANIZATION",
+        "value": "RV College of Engineering",
+        "start": 11,
+        "end": 36,
+        "confidence": 0.94,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "organization",
+          "detectionMethod": "rule"
+        }
+      },
+      {
+        "id": "organization-11-36",
+        "type": "ORGANIZATION",
+        "value": "RV College of Engineering",
+        "start": 11,
+        "end": 36,
+        "confidence": 0.94,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "organization",
+          "detectionMethod": "rule"
+        }
+      }
+    ],
+    "hybridEntities": [
+      {
+        "id": "organization-11-36",
+        "type": "ORGANIZATION",
+        "value": "RV College of Engineering",
+        "start": 11,
+        "end": 36,
+        "confidence": 0.996,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "organization",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "I study at [ORGANIZATION]."
+  },
+  {
+    "index": 7,
+    "sentence": "I live at 42 MG Road, Bengaluru.",
+    "activeRawTokens": [
+      {
+        "entity": "B-LOC",
+        "score": 0.947117269039154,
+        "index": 5,
+        "word": "MG",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9797197580337524,
+        "index": 6,
+        "word": "Road",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-LOC",
+        "score": 0.9989522695541382,
+        "index": 8,
+        "word": "Bengal",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9993038773536682,
+        "index": 9,
+        "word": "##uru",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "LOCATION",
+        "value": "MG Road",
+        "start": 13,
+        "end": 20,
+        "confidence": 0.963,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 22,
+        "end": 31,
+        "confidence": 0.999,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "location-13-20",
+        "type": "LOCATION",
+        "value": "MG Road",
+        "start": 13,
+        "end": 20,
+        "confidence": 0.963,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-22-31",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 22,
+        "end": 31,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [
+      {
+        "id": "location-22-31",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 22,
+        "end": 31,
+        "confidence": 0.95,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "location",
+          "detectionMethod": "rule"
+        }
+      },
+      {
+        "id": "address-10-20",
+        "type": "ADDRESS",
+        "value": "42 MG Road",
+        "start": 10,
+        "end": 20,
+        "confidence": 0.94,
+        "detectionMethod": "address",
+        "metadata": {
+          "category": "location",
+          "addressFormat": "pattern_match",
+          "detectionMethod": "address"
+        }
+      }
+    ],
+    "hybridEntities": [
+      {
+        "id": "address-10-20",
+        "type": "ADDRESS",
+        "value": "42 MG Road",
+        "start": 10,
+        "end": 20,
+        "confidence": 0.94,
+        "detectionMethod": "address",
+        "metadata": {
+          "category": "location",
+          "addressFormat": "pattern_match",
+          "detectionMethod": "address"
+        }
+      },
+      {
+        "id": "location-22-31",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 22,
+        "end": 31,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "I live at [ADDRESS], [LOCATION]."
+  },
+  {
+    "index": 8,
+    "sentence": "My address is Flat 302, Prestige Lakeside Habitat, Varthur, Bengaluru.",
+    "activeRawTokens": [
+      {
+        "entity": "B-LOC",
+        "score": 0.6672306060791016,
+        "index": 4,
+        "word": "Flat",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.4165039658546448,
+        "index": 5,
+        "word": "302",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-LOC",
+        "score": 0.8247908353805542,
+        "index": 7,
+        "word": "Pre",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.6104335784912109,
+        "index": 8,
+        "word": "##st",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9155321717262268,
+        "index": 9,
+        "word": "##ige",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9752674698829651,
+        "index": 10,
+        "word": "Lakes",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9658549427986145,
+        "index": 11,
+        "word": "##ide",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9142174124717712,
+        "index": 12,
+        "word": "Ha",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.7791131138801575,
+        "index": 13,
+        "word": "##bit",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.7581776976585388,
+        "index": 14,
+        "word": "##at",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-LOC",
+        "score": 0.9975090622901917,
+        "index": 16,
+        "word": "V",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-LOC",
+        "score": 0.988839864730835,
+        "index": 17,
+        "word": "##art",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9554175734519958,
+        "index": 18,
+        "word": "##hur",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "B-LOC",
+        "score": 0.9994543194770813,
+        "index": 20,
+        "word": "Bengal",
+        "start": null,
+        "end": null
+      },
+      {
+        "entity": "I-LOC",
+        "score": 0.9986824989318848,
+        "index": 21,
+        "word": "##uru",
+        "start": null,
+        "end": null
+      }
+    ],
+    "rawNerEntities": [
+      {
+        "type": "LOCATION",
+        "value": "Flat 302",
+        "start": 14,
+        "end": 22,
+        "confidence": 0.542,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "type": "LOCATION",
+        "value": "Prestige Lakeside Habitat",
+        "start": 24,
+        "end": 49,
+        "confidence": 0.805,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "type": "LOCATION",
+        "value": "Varthur",
+        "start": 51,
+        "end": 58,
+        "confidence": 0.974,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 60,
+        "end": 69,
+        "confidence": 0.999,
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "pureNerNormalized": [
+      {
+        "id": "location-24-49",
+        "type": "LOCATION",
+        "value": "Prestige Lakeside Habitat",
+        "start": 24,
+        "end": 49,
+        "confidence": 0.805,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-51-58",
+        "type": "LOCATION",
+        "value": "Varthur",
+        "start": 51,
+        "end": 58,
+        "confidence": 0.974,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-60-69",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 60,
+        "end": 69,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "heuristicsEntities": [
+      {
+        "id": "location-60-69",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 60,
+        "end": 69,
+        "confidence": 0.95,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "location",
+          "detectionMethod": "rule"
+        }
+      },
+      {
+        "id": "address-14-49",
+        "type": "ADDRESS",
+        "value": "Flat 302, Prestige Lakeside Habitat",
+        "start": 14,
+        "end": 49,
+        "confidence": 0.94,
+        "detectionMethod": "address",
+        "metadata": {
+          "category": "location",
+          "addressFormat": "pattern_match",
+          "detectionMethod": "address"
+        }
+      }
+    ],
+    "hybridEntities": [
+      {
+        "id": "address-14-49",
+        "type": "ADDRESS",
+        "value": "Flat 302, Prestige Lakeside Habitat",
+        "start": 14,
+        "end": 49,
+        "confidence": 0.94,
+        "detectionMethod": "address",
+        "metadata": {
+          "category": "location",
+          "addressFormat": "pattern_match",
+          "detectionMethod": "address"
+        }
+      },
+      {
+        "id": "location-51-58",
+        "type": "LOCATION",
+        "value": "Varthur",
+        "start": 51,
+        "end": 58,
+        "confidence": 0.974,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      },
+      {
+        "id": "location-60-69",
+        "type": "LOCATION",
+        "value": "Bengaluru",
+        "start": 60,
+        "end": 69,
+        "confidence": 0.999,
+        "detectionMethod": "ner",
+        "metadata": {
+          "category": "location",
+          "modelProvider": "bert-base-ner-quantized",
+          "detectionMethod": "ner"
+        }
+      }
+    ],
+    "sanitizedHybrid": "My address is [ADDRESS], [LOCATION], [LOCATION]."
+  }
+]

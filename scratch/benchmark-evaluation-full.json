@@ -1,0 +1,7385 @@
+{
+  "timestamp": "2026-10-14T22:10:08.852Z",
+  "datasetSize": 115,
+  "pureNer": {
+    "byCategory": {
+      "PERSON": {
+        "tp": 37,
+        "fp": 3,
+        "fn": 7,
+        "precision": 0.925,
+        "recall": 0.8409,
+        "f1": 0.8809
+      },
+      "LOCATION": {
+        "tp": 32,
+        "fp": 33,
+        "fn": 3,
+        "precision": 0.4923,
+        "recall": 0.9143,
+        "f1": 0.64
+      },
+      "ORGANIZATION": {
+        "tp": 20,
+        "fp": 3,
+        "fn": 7,
+        "precision": 0.8696,
+        "recall": 0.7407,
+        "f1": 0.8
+      },
+      "ADDRESS": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 19,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "STRUCTURED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    },
+    "overallContextual": {
+      "tp": 89,
+      "fp": 39,
+      "fn": 36,
+      "precision": 0.6953,
+      "recall": 0.712,
+      "f1": 0.7036
+    }
+  },
+  "heuristics": {
+    "byCategory": {
+      "PERSON": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 40,
+        "precision": 1,
+        "recall": 0.0909,
+        "f1": 0.1667
+      },
+      "LOCATION": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1,
+        "recall": 0.8286,
+        "f1": 0.9063
+      },
+      "ORGANIZATION": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 21,
+        "precision": 0.75,
+        "recall": 0.2222,
+        "f1": 0.3428
+      },
+      "ADDRESS": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "STRUCTURED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    },
+    "overallContextual": {
+      "tp": 58,
+      "fp": 2,
+      "fn": 67,
+      "precision": 0.9667,
+      "recall": 0.464,
+      "f1": 0.627
+    }
+  },
+  "addressParser": {
+    "byCategory": {
+      "PERSON": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 44,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "LOCATION": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 35,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "ORGANIZATION": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 27,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      },
+      "ADDRESS": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "STRUCTURED": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0
+      }
+    }
+  },
+  "hybrid": {
+    "byCategory": {
+      "PERSON": {
+        "tp": 37,
+        "fp": 3,
+        "fn": 7,
+        "precision": 0.925,
+        "recall": 0.8409,
+        "f1": 0.8809
+      },
+      "LOCATION": {
+        "tp": 34,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.8718,
+        "recall": 0.9714,
+        "f1": 0.9189
+      },
+      "ORGANIZATION": {
+        "tp": 20,
+        "fp": 1,
+        "fn": 7,
+        "precision": 0.9524,
+        "recall": 0.7407,
+        "f1": 0.8333
+      },
+      "ADDRESS": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "STRUCTURED": {
+        "tp": 13,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.8125,
+        "recall": 0.7222,
+        "f1": 0.7647
+      }
+    },
+    "overallContextual": {
+      "tp": 110,
+      "fp": 9,
+      "fn": 15,
+      "precision": 0.9244,
+      "recall": 0.88,
+      "f1": 0.9017
+    },
+    "overallAll": {
+      "tp": 123,
+      "fp": 12,
+      "fn": 20,
+      "precision": 0.9111,
+      "recall": 0.8601,
+      "f1": 0.8849
+    }
+  },
+  "records": [
+    {
+      "id": 1,
+      "text": "My name is Rahul Sharma.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Rahul Sharma",
+          "start": 11,
+          "end": 23
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-11-23",
+          "type": "PERSON",
+          "value": "Rahul Sharma",
+          "start": 11,
+          "end": 23,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Rahul Sharma",
+            "start": 11,
+            "end": 23
+          },
+          "predicted": {
+            "id": "person-11-23",
+            "type": "PERSON",
+            "value": "Rahul Sharma",
+            "start": 11,
+            "end": 23,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 2,
+      "text": "Deepak Verma submitted the quarterly report.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Deepak Verma",
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-12",
+          "type": "PERSON",
+          "value": "Deepak Verma",
+          "start": 0,
+          "end": 12,
+          "confidence": 0.973,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Deepak Verma",
+            "start": 0,
+            "end": 12
+          },
+          "predicted": {
+            "id": "person-0-12",
+            "type": "PERSON",
+            "value": "Deepak Verma",
+            "start": 0,
+            "end": 12,
+            "confidence": 0.973,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 3,
+      "text": "Ananya Deshmukh won the state mathematics championship.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Ananya Deshmukh",
+          "start": 0,
+          "end": 15
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-15",
+          "type": "PERSON",
+          "value": "Ananya Deshmukh",
+          "start": 0,
+          "end": 15,
+          "confidence": 0.975,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Ananya Deshmukh",
+            "start": 0,
+            "end": 15
+          },
+          "predicted": {
+            "id": "person-0-15",
+            "type": "PERSON",
+            "value": "Ananya Deshmukh",
+            "start": 0,
+            "end": 15,
+            "confidence": 0.975,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 4,
+      "text": "Vikramaditya Rao was appointed as chief architect.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Vikramaditya Rao",
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-16",
+          "type": "PERSON",
+          "value": "Vikramaditya Rao",
+          "start": 0,
+          "end": 16,
+          "confidence": 0.928,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Vikramaditya Rao",
+            "start": 0,
+            "end": 16
+          },
+          "predicted": {
+            "id": "person-0-16",
+            "type": "PERSON",
+            "value": "Vikramaditya Rao",
+            "start": 0,
+            "end": 16,
+            "confidence": 0.928,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 5,
+      "text": "I met Priya at the cafe.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Priya",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-6-11",
+          "type": "PERSON",
+          "value": "Priya",
+          "start": 6,
+          "end": 11,
+          "confidence": 0.916,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Priya",
+            "start": 6,
+            "end": 11
+          },
+          "predicted": {
+            "id": "person-6-11",
+            "type": "PERSON",
+            "value": "Priya",
+            "start": 6,
+            "end": 11,
+            "confidence": 0.916,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 6,
+      "text": "Yesterday Arjun called regarding the lease agreement.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Arjun",
+          "start": 10,
+          "end": 15
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-10-15",
+          "type": "PERSON",
+          "value": "Arjun",
+          "start": 10,
+          "end": 15,
+          "confidence": 0.708,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Arjun",
+            "start": 10,
+            "end": 15
+          },
+          "predicted": {
+            "id": "person-10-15",
+            "type": "PERSON",
+            "value": "Arjun",
+            "start": 10,
+            "end": 15,
+            "confidence": 0.708,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 7,
+      "text": "Please hand these keys over to Sneha.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Sneha",
+          "start": 31,
+          "end": 36
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-31-36",
+          "type": "PERSON",
+          "value": "Sneha",
+          "start": 31,
+          "end": 36,
+          "confidence": 0.983,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Sneha",
+            "start": 31,
+            "end": 36
+          },
+          "predicted": {
+            "id": "person-31-36",
+            "type": "PERSON",
+            "value": "Sneha",
+            "start": 31,
+            "end": 36,
+            "confidence": 0.983,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 8,
+      "text": "Kavita sent the revised draft this morning.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Kavita",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-6",
+          "type": "PERSON",
+          "value": "Kavita",
+          "start": 0,
+          "end": 6,
+          "confidence": 0.976,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Kavita",
+            "start": 0,
+            "end": 6
+          },
+          "predicted": {
+            "id": "person-0-6",
+            "type": "PERSON",
+            "value": "Kavita",
+            "start": 0,
+            "end": 6,
+            "confidence": 0.976,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 9,
+      "text": "Let us consult Rohan before making a final decision.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Rohan",
+          "start": 15,
+          "end": 20
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-15-20",
+          "type": "PERSON",
+          "value": "Rohan",
+          "start": 15,
+          "end": 20,
+          "confidence": 0.944,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Rohan",
+            "start": 15,
+            "end": 20
+          },
+          "predicted": {
+            "id": "person-15-20",
+            "type": "PERSON",
+            "value": "Rohan",
+            "start": 15,
+            "end": 20,
+            "confidence": 0.944,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 10,
+      "text": "John Smith joined our engineering team last week.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "John Smith",
+          "start": 0,
+          "end": 10
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-10",
+          "type": "PERSON",
+          "value": "John Smith",
+          "start": 0,
+          "end": 10,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "John Smith",
+            "start": 0,
+            "end": 10
+          },
+          "predicted": {
+            "id": "person-0-10",
+            "type": "PERSON",
+            "value": "John Smith",
+            "start": 0,
+            "end": 10,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 11,
+      "text": "Emily Clark scheduled an interview for tomorrow.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Emily Clark",
+          "start": 0,
+          "end": 11
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-11",
+          "type": "PERSON",
+          "value": "Emily Clark",
+          "start": 0,
+          "end": 11,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Emily Clark",
+            "start": 0,
+            "end": 11
+          },
+          "predicted": {
+            "id": "person-0-11",
+            "type": "PERSON",
+            "value": "Emily Clark",
+            "start": 0,
+            "end": 11,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 12,
+      "text": "The keynote address was delivered by Michael Brown.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Michael Brown",
+          "start": 37,
+          "end": 50
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-37-50",
+          "type": "PERSON",
+          "value": "Michael Brown",
+          "start": 37,
+          "end": 50,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Michael Brown",
+            "start": 37,
+            "end": 50
+          },
+          "predicted": {
+            "id": "person-37-50",
+            "type": "PERSON",
+            "value": "Michael Brown",
+            "start": 37,
+            "end": 50,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 13,
+      "text": "Sarah Jenkins will lead the clinical trial.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Sarah Jenkins",
+          "start": 0,
+          "end": 13
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-13",
+          "type": "PERSON",
+          "value": "Sarah Jenkins",
+          "start": 0,
+          "end": 13,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Sarah Jenkins",
+            "start": 0,
+            "end": 13
+          },
+          "predicted": {
+            "id": "person-0-13",
+            "type": "PERSON",
+            "value": "Sarah Jenkins",
+            "start": 0,
+            "end": 13,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 14,
+      "text": "Yesterday I ran into Vikram at the grocery store.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Vikram",
+          "start": 21,
+          "end": 27
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-21-27",
+          "type": "PERSON",
+          "value": "Vikram",
+          "start": 21,
+          "end": 27,
+          "confidence": 0.978,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Vikram",
+            "start": 21,
+            "end": 27
+          },
+          "predicted": {
+            "id": "person-21-27",
+            "type": "PERSON",
+            "value": "Vikram",
+            "start": 21,
+            "end": 27,
+            "confidence": 0.978,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 15,
+      "text": "Pooja and Amit reviewed the proposal with David Miller.",
+      "category": "PERSON",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Pooja",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "type": "PERSON",
+          "value": "Amit",
+          "start": 10,
+          "end": 14
+        },
+        {
+          "type": "PERSON",
+          "value": "David Miller",
+          "start": 42,
+          "end": 54
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-14",
+          "type": "PERSON",
+          "value": "Pooja and Amit",
+          "start": 0,
+          "end": 14,
+          "confidence": 0.861,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "person-42-54",
+          "type": "PERSON",
+          "value": "David Miller",
+          "start": 42,
+          "end": 54,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Pooja",
+            "start": 0,
+            "end": 5
+          },
+          "predicted": {
+            "id": "person-0-14",
+            "type": "PERSON",
+            "value": "Pooja and Amit",
+            "start": 0,
+            "end": 14,
+            "confidence": 0.861,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "David Miller",
+            "start": 42,
+            "end": 54
+          },
+          "predicted": {
+            "id": "person-42-54",
+            "type": "PERSON",
+            "value": "David Miller",
+            "start": 42,
+            "end": 54,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": [
+        {
+          "type": "PERSON",
+          "value": "Amit",
+          "start": 10,
+          "end": 14
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "I am currently living in Bengaluru.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 25,
+          "end": 34
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-25-34",
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 25,
+          "end": 34,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 25,
+            "end": 34
+          },
+          "predicted": {
+            "id": "location-25-34",
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 25,
+            "end": 34,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 17,
+      "text": "The flight landed safely in Mumbai.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Mumbai",
+          "start": 28,
+          "end": 34
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-28-34",
+          "type": "LOCATION",
+          "value": "Mumbai",
+          "start": 28,
+          "end": 34,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Mumbai",
+            "start": 28,
+            "end": 34
+          },
+          "predicted": {
+            "id": "location-28-34",
+            "type": "LOCATION",
+            "value": "Mumbai",
+            "start": 28,
+            "end": 34,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 18,
+      "text": "She recently relocated to Hyderabad.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Hyderabad",
+          "start": 26,
+          "end": 35
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-26-35",
+          "type": "LOCATION",
+          "value": "Hyderabad",
+          "start": 26,
+          "end": 35,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Hyderabad",
+            "start": 26,
+            "end": 35
+          },
+          "predicted": {
+            "id": "location-26-35",
+            "type": "LOCATION",
+            "value": "Hyderabad",
+            "start": 26,
+            "end": 35,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 19,
+      "text": "The annual cultural festival takes place in Kolkata.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Kolkata",
+          "start": 44,
+          "end": 51
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-44-51",
+          "type": "LOCATION",
+          "value": "Kolkata",
+          "start": 44,
+          "end": 51,
+          "confidence": 0.998,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Kolkata",
+            "start": 44,
+            "end": 51
+          },
+          "predicted": {
+            "id": "location-44-51",
+            "type": "LOCATION",
+            "value": "Kolkata",
+            "start": 44,
+            "end": 51,
+            "confidence": 0.998,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 20,
+      "text": "Traffic in Pune has increased significantly this year.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Pune",
+          "start": 11,
+          "end": 15
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-11-15",
+          "type": "LOCATION",
+          "value": "Pune",
+          "start": 11,
+          "end": 15,
+          "confidence": 0.998,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Pune",
+            "start": 11,
+            "end": 15
+          },
+          "predicted": {
+            "id": "location-11-15",
+            "type": "LOCATION",
+            "value": "Pune",
+            "start": 11,
+            "end": 15,
+            "confidence": 0.998,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 21,
+      "text": "The project is funded by the Government of Karnataka.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Karnataka",
+          "start": 43,
+          "end": 52
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-43-52",
+          "type": "LOCATION",
+          "value": "Karnataka",
+          "start": 43,
+          "end": 52,
+          "confidence": 0.95,
+          "detectionMethod": "rule",
+          "metadata": {
+            "category": "location",
+            "detectionMethod": "rule"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Karnataka",
+            "start": 43,
+            "end": 52
+          },
+          "predicted": {
+            "id": "location-43-52",
+            "type": "LOCATION",
+            "value": "Karnataka",
+            "start": 43,
+            "end": 52,
+            "confidence": 0.95,
+            "detectionMethod": "rule",
+            "metadata": {
+              "category": "location",
+              "detectionMethod": "rule"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 22,
+      "text": "Monsoon rains have arrived across Maharashtra.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Maharashtra",
+          "start": 34,
+          "end": 45
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-34-45",
+          "type": "LOCATION",
+          "value": "Maharashtra",
+          "start": 34,
+          "end": 45,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Maharashtra",
+            "start": 34,
+            "end": 45
+          },
+          "predicted": {
+            "id": "location-34-45",
+            "type": "LOCATION",
+            "value": "Maharashtra",
+            "start": 34,
+            "end": 45,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 23,
+      "text": "Many historic temples are located throughout Tamil Nadu.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Tamil Nadu",
+          "start": 45,
+          "end": 55
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-45-55",
+          "type": "LOCATION",
+          "value": "Tamil Nadu",
+          "start": 45,
+          "end": 55,
+          "confidence": 0.95,
+          "detectionMethod": "rule",
+          "metadata": {
+            "category": "location",
+            "detectionMethod": "rule"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Tamil Nadu",
+            "start": 45,
+            "end": 55
+          },
+          "predicted": {
+            "id": "location-45-55",
+            "type": "LOCATION",
+            "value": "Tamil Nadu",
+            "start": 45,
+            "end": 55,
+            "confidence": 0.95,
+            "detectionMethod": "rule",
+            "metadata": {
+              "category": "location",
+              "detectionMethod": "rule"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 24,
+      "text": "Tourism in Kerala attracts visitors from around the world.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Kerala",
+          "start": 11,
+          "end": 17
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-11-17",
+          "type": "LOCATION",
+          "value": "Kerala",
+          "start": 11,
+          "end": 17,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Kerala",
+            "start": 11,
+            "end": 17
+          },
+          "predicted": {
+            "id": "location-11-17",
+            "type": "LOCATION",
+            "value": "Kerala",
+            "start": 11,
+            "end": 17,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 25,
+      "text": "The new factory is situated in Rajasthan.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Rajasthan",
+          "start": 31,
+          "end": 40
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-31-40",
+          "type": "LOCATION",
+          "value": "Rajasthan",
+          "start": 31,
+          "end": 40,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Rajasthan",
+            "start": 31,
+            "end": 40
+          },
+          "predicted": {
+            "id": "location-31-40",
+            "type": "LOCATION",
+            "value": "Rajasthan",
+            "start": 31,
+            "end": 40,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 26,
+      "text": "Our regional headquarters is located in London.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "London",
+          "start": 40,
+          "end": 46
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-40-46",
+          "type": "LOCATION",
+          "value": "London",
+          "start": 40,
+          "end": 46,
+          "confidence": 0.998,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "London",
+            "start": 40,
+            "end": 46
+          },
+          "predicted": {
+            "id": "location-40-46",
+            "type": "LOCATION",
+            "value": "London",
+            "start": 40,
+            "end": 46,
+            "confidence": 0.998,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 27,
+      "text": "They attended the technology conference in Tokyo.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Tokyo",
+          "start": 43,
+          "end": 48
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-43-48",
+          "type": "LOCATION",
+          "value": "Tokyo",
+          "start": 43,
+          "end": 48,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Tokyo",
+            "start": 43,
+            "end": 48
+          },
+          "predicted": {
+            "id": "location-43-48",
+            "type": "LOCATION",
+            "value": "Tokyo",
+            "start": 43,
+            "end": 48,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 28,
+      "text": "The delegation traveled to Singapore for the summit.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Singapore",
+          "start": 27,
+          "end": 36
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-27-36",
+          "type": "LOCATION",
+          "value": "Singapore",
+          "start": 27,
+          "end": 36,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Singapore",
+            "start": 27,
+            "end": 36
+          },
+          "predicted": {
+            "id": "location-27-36",
+            "type": "LOCATION",
+            "value": "Singapore",
+            "start": 27,
+            "end": 36,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 29,
+      "text": "Export regulations vary between Germany and France.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Germany",
+          "start": 32,
+          "end": 39
+        },
+        {
+          "type": "LOCATION",
+          "value": "France",
+          "start": 44,
+          "end": 50
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-32-50",
+          "type": "LOCATION",
+          "value": "Germany and France",
+          "start": 32,
+          "end": 50,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Germany",
+            "start": 32,
+            "end": 39
+          },
+          "predicted": {
+            "id": "location-32-50",
+            "type": "LOCATION",
+            "value": "Germany and France",
+            "start": 32,
+            "end": 50,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": [
+        {
+          "type": "LOCATION",
+          "value": "France",
+          "start": 44,
+          "end": 50
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "The flight from Delhi to Singapore was delayed by two hours.",
+      "category": "LOCATION",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Delhi",
+          "start": 16,
+          "end": 21
+        },
+        {
+          "type": "LOCATION",
+          "value": "Singapore",
+          "start": 25,
+          "end": 34
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-16-21",
+          "type": "LOCATION",
+          "value": "Delhi",
+          "start": 16,
+          "end": 21,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-25-34",
+          "type": "LOCATION",
+          "value": "Singapore",
+          "start": 25,
+          "end": 34,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Delhi",
+            "start": 16,
+            "end": 21
+          },
+          "predicted": {
+            "id": "location-16-21",
+            "type": "LOCATION",
+            "value": "Delhi",
+            "start": 16,
+            "end": 21,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Singapore",
+            "start": 25,
+            "end": 34
+          },
+          "predicted": {
+            "id": "location-25-34",
+            "type": "LOCATION",
+            "value": "Singapore",
+            "start": 25,
+            "end": 34,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 31,
+      "text": "I recently joined Infosys as a software engineer.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Infosys",
+          "start": 18,
+          "end": 25
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-18-25",
+          "type": "ORGANIZATION",
+          "value": "Infosys",
+          "start": 18,
+          "end": 25,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Infosys",
+            "start": 18,
+            "end": 25
+          },
+          "predicted": {
+            "id": "organization-18-25",
+            "type": "ORGANIZATION",
+            "value": "Infosys",
+            "start": 18,
+            "end": 25,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 32,
+      "text": "Tata Consultancy Services won the government digitization contract.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Tata Consultancy Services",
+          "start": 0,
+          "end": 25
+        }
+      ],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Tata Consultancy Services",
+          "start": 0,
+          "end": 25
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "text": "She worked at Wipro for over five years.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Wipro",
+          "start": 14,
+          "end": 19
+        }
+      ],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Wipro",
+          "start": 14,
+          "end": 19
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "text": "Reliance Industries announced their quarterly financial results.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Reliance Industries",
+          "start": 0,
+          "end": 19
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-0-19",
+          "type": "ORGANIZATION",
+          "value": "Reliance Industries",
+          "start": 0,
+          "end": 19,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Reliance Industries",
+            "start": 0,
+            "end": 19
+          },
+          "predicted": {
+            "id": "organization-0-19",
+            "type": "ORGANIZATION",
+            "value": "Reliance Industries",
+            "start": 0,
+            "end": 19,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 35,
+      "text": "Food delivery riders for Zomato went on strike today.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Zomato",
+          "start": 25,
+          "end": 31
+        }
+      ],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Zomato",
+          "start": 25,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "text": "I work at Microsoft on cloud infrastructure.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Microsoft",
+          "start": 10,
+          "end": 19
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-10-19",
+          "type": "ORGANIZATION",
+          "value": "Microsoft",
+          "start": 10,
+          "end": 19,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Microsoft",
+            "start": 10,
+            "end": 19
+          },
+          "predicted": {
+            "id": "organization-10-19",
+            "type": "ORGANIZATION",
+            "value": "Microsoft",
+            "start": 10,
+            "end": 19,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 37,
+      "text": "Google released an update to their search ranking algorithm.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Google",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-0-6",
+          "type": "ORGANIZATION",
+          "value": "Google",
+          "start": 0,
+          "end": 6,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Google",
+            "start": 0,
+            "end": 6
+          },
+          "predicted": {
+            "id": "organization-0-6",
+            "type": "ORGANIZATION",
+            "value": "Google",
+            "start": 0,
+            "end": 6,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 38,
+      "text": "Apple unveiled their latest hardware products.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Apple",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-0-5",
+          "type": "ORGANIZATION",
+          "value": "Apple",
+          "start": 0,
+          "end": 5,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Apple",
+            "start": 0,
+            "end": 5
+          },
+          "predicted": {
+            "id": "organization-0-5",
+            "type": "ORGANIZATION",
+            "value": "Apple",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 39,
+      "text": "Warehouse operations at Amazon are largely automated.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Amazon",
+          "start": 24,
+          "end": 30
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-24-30",
+          "type": "LOCATION",
+          "value": "Amazon",
+          "start": 24,
+          "end": 30,
+          "confidence": 0.995,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [],
+      "fp": [
+        {
+          "id": "location-24-30",
+          "type": "LOCATION",
+          "value": "Amazon",
+          "start": 24,
+          "end": 30,
+          "confidence": 0.995,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Amazon",
+          "start": 24,
+          "end": 30
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "text": "The merger was advised by Goldman Sachs.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Goldman Sachs",
+          "start": 26,
+          "end": 39
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-26-39",
+          "type": "ORGANIZATION",
+          "value": "Goldman Sachs",
+          "start": 26,
+          "end": 39,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Goldman Sachs",
+            "start": 26,
+            "end": 39
+          },
+          "predicted": {
+            "id": "organization-26-39",
+            "type": "ORGANIZATION",
+            "value": "Goldman Sachs",
+            "start": 26,
+            "end": 39,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 41,
+      "text": "Researchers at Stanford University published the findings.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Stanford University",
+          "start": 15,
+          "end": 34
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-15-34",
+          "type": "ORGANIZATION",
+          "value": "Stanford University",
+          "start": 15,
+          "end": 34,
+          "confidence": 0.996,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Stanford University",
+            "start": 15,
+            "end": 34
+          },
+          "predicted": {
+            "id": "organization-15-34",
+            "type": "ORGANIZATION",
+            "value": "Stanford University",
+            "start": 15,
+            "end": 34,
+            "confidence": 0.996,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 42,
+      "text": "Admission to Delhi University opens next month.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Delhi University",
+          "start": 13,
+          "end": 29
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-13-29",
+          "type": "ORGANIZATION",
+          "value": "Delhi University",
+          "start": 13,
+          "end": 29,
+          "confidence": 0.991,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Delhi University",
+            "start": 13,
+            "end": 29
+          },
+          "predicted": {
+            "id": "organization-13-29",
+            "type": "ORGANIZATION",
+            "value": "Delhi University",
+            "start": 13,
+            "end": 29,
+            "confidence": 0.991,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 43,
+      "text": "He earned his master degree from Oxford University.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Oxford University",
+          "start": 33,
+          "end": 50
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-33-50",
+          "type": "ORGANIZATION",
+          "value": "Oxford University",
+          "start": 33,
+          "end": 50,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Oxford University",
+            "start": 33,
+            "end": 50
+          },
+          "predicted": {
+            "id": "organization-33-50",
+            "type": "ORGANIZATION",
+            "value": "Oxford University",
+            "start": 33,
+            "end": 50,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 44,
+      "text": "I study at RV College of Engineering in the computer science branch.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "RV College of Engineering",
+          "start": 11,
+          "end": 36
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-11-36",
+          "type": "ORGANIZATION",
+          "value": "RV College of Engineering",
+          "start": 11,
+          "end": 36,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "RV College of Engineering",
+            "start": 11,
+            "end": 36
+          },
+          "predicted": {
+            "id": "organization-11-36",
+            "type": "ORGANIZATION",
+            "value": "RV College of Engineering",
+            "start": 11,
+            "end": 36,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 45,
+      "text": "The emergency trauma center at Apollo Hospitals admitted the patient.",
+      "category": "ORGANIZATION",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Apollo Hospitals",
+          "start": 31,
+          "end": 47
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-31-47",
+          "type": "LOCATION",
+          "value": "Apollo Hospitals",
+          "start": 31,
+          "end": 47,
+          "confidence": 0.895,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [],
+      "fp": [
+        {
+          "id": "location-31-47",
+          "type": "LOCATION",
+          "value": "Apollo Hospitals",
+          "start": 31,
+          "end": 47,
+          "confidence": 0.895,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Apollo Hospitals",
+          "start": 31,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "text": "I live at 42 MG Road.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "42 MG Road",
+          "start": 10,
+          "end": 20
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-10-20",
+          "type": "ADDRESS",
+          "value": "42 MG Road",
+          "start": 10,
+          "end": 20,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "42 MG Road",
+            "start": 10,
+            "end": 20
+          },
+          "predicted": {
+            "id": "address-10-20",
+            "type": "ADDRESS",
+            "value": "42 MG Road",
+            "start": 10,
+            "end": 20,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 47,
+      "text": "The office is located at 15 Nehru Marg.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "15 Nehru Marg",
+          "start": 25,
+          "end": 38
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-25-38",
+          "type": "ADDRESS",
+          "value": "15 Nehru Marg",
+          "start": 25,
+          "end": 38,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "15 Nehru Marg",
+            "start": 25,
+            "end": 38
+          },
+          "predicted": {
+            "id": "address-25-38",
+            "type": "ADDRESS",
+            "value": "15 Nehru Marg",
+            "start": 25,
+            "end": 38,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 48,
+      "text": "The prime minister resides at 10 Downing Street.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "10 Downing Street",
+          "start": 30,
+          "end": 47
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-30-47",
+          "type": "ADDRESS",
+          "value": "10 Downing Street",
+          "start": 30,
+          "end": 47,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "10 Downing Street",
+            "start": 30,
+            "end": 47
+          },
+          "predicted": {
+            "id": "address-30-47",
+            "type": "ADDRESS",
+            "value": "10 Downing Street",
+            "start": 30,
+            "end": 47,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 49,
+      "text": "Send the courier to Flat 402, Green Glen Layout.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Flat 402, Green Glen Layout",
+          "start": 20,
+          "end": 47
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-20-47",
+          "type": "ADDRESS",
+          "value": "Flat 402, Green Glen Layout",
+          "start": 20,
+          "end": 47,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Flat 402, Green Glen Layout",
+            "start": 20,
+            "end": 47
+          },
+          "predicted": {
+            "id": "address-20-47",
+            "type": "ADDRESS",
+            "value": "Flat 402, Green Glen Layout",
+            "start": 20,
+            "end": 47,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 50,
+      "text": "The package was delivered to Apartment 3B, Baker Street.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Apartment 3B, Baker Street",
+          "start": 29,
+          "end": 55
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-29-55",
+          "type": "ADDRESS",
+          "value": "Apartment 3B, Baker Street",
+          "start": 29,
+          "end": 55,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Apartment 3B, Baker Street",
+            "start": 29,
+            "end": 55
+          },
+          "predicted": {
+            "id": "address-29-55",
+            "type": "ADDRESS",
+            "value": "Apartment 3B, Baker Street",
+            "start": 29,
+            "end": 55,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 51,
+      "text": "Our clinic is at 7th Cross, 4th Main, Indiranagar.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "7th Cross, 4th Main, Indiranagar",
+          "start": 17,
+          "end": 49
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-17-49",
+          "type": "ADDRESS",
+          "value": "7th Cross, 4th Main, Indiranagar",
+          "start": 17,
+          "end": 49,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "7th Cross, 4th Main, Indiranagar",
+            "start": 17,
+            "end": 49
+          },
+          "predicted": {
+            "id": "address-17-49",
+            "type": "ADDRESS",
+            "value": "7th Cross, 4th Main, Indiranagar",
+            "start": 17,
+            "end": 49,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 52,
+      "text": "The store is located on 12th Main Road, HAL 2nd Stage.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "12th Main Road, HAL 2nd Stage",
+          "start": 24,
+          "end": 53
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-24-38",
+          "type": "ADDRESS",
+          "value": "12th Main Road",
+          "start": 24,
+          "end": 38,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "12th Main Road, HAL 2nd Stage",
+            "start": 24,
+            "end": 53
+          },
+          "predicted": {
+            "id": "address-24-38",
+            "type": "ADDRESS",
+            "value": "12th Main Road",
+            "start": 24,
+            "end": 38,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 53,
+      "text": "Our studio is situated in Koramangala 4th Block.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Koramangala 4th Block",
+          "start": 26,
+          "end": 47
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-26-47",
+          "type": "ADDRESS",
+          "value": "Koramangala 4th Block",
+          "start": 26,
+          "end": 47,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Koramangala 4th Block",
+            "start": 26,
+            "end": 47
+          },
+          "predicted": {
+            "id": "address-26-47",
+            "type": "ADDRESS",
+            "value": "Koramangala 4th Block",
+            "start": 26,
+            "end": 47,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 54,
+      "text": "He bought an apartment in Bandra West.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Bandra West",
+          "start": 26,
+          "end": 37
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-26-37",
+          "type": "ADDRESS",
+          "value": "Bandra West",
+          "start": 26,
+          "end": 37,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Bandra West",
+            "start": 26,
+            "end": 37
+          },
+          "predicted": {
+            "id": "address-26-37",
+            "type": "ADDRESS",
+            "value": "Bandra West",
+            "start": 26,
+            "end": 37,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 55,
+      "text": "Mail the documents to Door No. 12/A, Gandhi Nagar.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Door No. 12/A, Gandhi Nagar",
+          "start": 22,
+          "end": 49
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-22-49",
+          "type": "ADDRESS",
+          "value": "Door No. 12/A, Gandhi Nagar",
+          "start": 22,
+          "end": 49,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Door No. 12/A, Gandhi Nagar",
+            "start": 22,
+            "end": 49
+          },
+          "predicted": {
+            "id": "address-22-49",
+            "type": "ADDRESS",
+            "value": "Door No. 12/A, Gandhi Nagar",
+            "start": 22,
+            "end": 49,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 56,
+      "text": "The startup is based in Plot 88, Electronic City Phase 1.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Plot 88, Electronic City Phase 1",
+          "start": 24,
+          "end": 56
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-24-56",
+          "type": "ADDRESS",
+          "value": "Plot 88, Electronic City Phase 1",
+          "start": 24,
+          "end": 56,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Plot 88, Electronic City Phase 1",
+            "start": 24,
+            "end": 56
+          },
+          "predicted": {
+            "id": "address-24-56",
+            "type": "ADDRESS",
+            "value": "Plot 88, Electronic City Phase 1",
+            "start": 24,
+            "end": 56,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 57,
+      "text": "I reside at Prestige Shantiniketan, Whitefield.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Prestige Shantiniketan, Whitefield",
+          "start": 12,
+          "end": 46
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-12-46",
+          "type": "ADDRESS",
+          "value": "Prestige Shantiniketan, Whitefield",
+          "start": 12,
+          "end": 46,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Prestige Shantiniketan, Whitefield",
+            "start": 12,
+            "end": 46
+          },
+          "predicted": {
+            "id": "address-12-46",
+            "type": "ADDRESS",
+            "value": "Prestige Shantiniketan, Whitefield",
+            "start": 12,
+            "end": 46,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 58,
+      "text": "Deliver groceries to Sobha Dream Acres, Panathur.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "Sobha Dream Acres, Panathur",
+          "start": 21,
+          "end": 48
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-21-48",
+          "type": "ADDRESS",
+          "value": "Sobha Dream Acres, Panathur",
+          "start": 21,
+          "end": 48,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Sobha Dream Acres, Panathur",
+            "start": 21,
+            "end": 48
+          },
+          "predicted": {
+            "id": "address-21-48",
+            "type": "ADDRESS",
+            "value": "Sobha Dream Acres, Panathur",
+            "start": 21,
+            "end": 48,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 59,
+      "text": "The clinic is located near City Hospital, Outer Ring Road.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "near City Hospital, Outer Ring Road",
+          "start": 22,
+          "end": 57
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-22-57",
+          "type": "ADDRESS",
+          "value": "near City Hospital, Outer Ring Road",
+          "start": 22,
+          "end": 57,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "near City Hospital, Outer Ring Road",
+            "start": 22,
+            "end": 57
+          },
+          "predicted": {
+            "id": "address-22-57",
+            "type": "ADDRESS",
+            "value": "near City Hospital, Outer Ring Road",
+            "start": 22,
+            "end": 57,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 60,
+      "text": "My current address is #54, 3rd cross road near bus stop.",
+      "category": "ADDRESS",
+      "expected": [
+        {
+          "type": "ADDRESS",
+          "value": "#54, 3rd cross road near bus stop",
+          "start": 22,
+          "end": 55
+        }
+      ],
+      "predicted": [
+        {
+          "id": "address-27-41",
+          "type": "ADDRESS",
+          "value": "3rd cross road",
+          "start": 27,
+          "end": 41,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "#54, 3rd cross road near bus stop",
+            "start": 22,
+            "end": 55
+          },
+          "predicted": {
+            "id": "address-27-41",
+            "type": "ADDRESS",
+            "value": "3rd cross road",
+            "start": 27,
+            "end": 41,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 61,
+      "text": "Dr. Aditi Rao from Apollo Hospitals lives at 14 Cunningham Road, Bengaluru.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Aditi Rao",
+          "start": 4,
+          "end": 13
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Apollo Hospitals",
+          "start": 19,
+          "end": 35
+        },
+        {
+          "type": "ADDRESS",
+          "value": "14 Cunningham Road",
+          "start": 45,
+          "end": 63
+        },
+        {
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 65,
+          "end": 74
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-4-13",
+          "type": "PERSON",
+          "value": "Aditi Rao",
+          "start": 4,
+          "end": 13,
+          "confidence": 0.974,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "organization-19-25",
+          "type": "ORGANIZATION",
+          "value": "Apollo",
+          "start": 19,
+          "end": 25,
+          "confidence": 0.872,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-26-35",
+          "type": "LOCATION",
+          "value": "Hospitals",
+          "start": 26,
+          "end": 35,
+          "confidence": 0.797,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "address-45-63",
+          "type": "ADDRESS",
+          "value": "14 Cunningham Road",
+          "start": 45,
+          "end": 63,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        },
+        {
+          "id": "location-65-74",
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 65,
+          "end": 74,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Aditi Rao",
+            "start": 4,
+            "end": 13
+          },
+          "predicted": {
+            "id": "person-4-13",
+            "type": "PERSON",
+            "value": "Aditi Rao",
+            "start": 4,
+            "end": 13,
+            "confidence": 0.974,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Apollo Hospitals",
+            "start": 19,
+            "end": 35
+          },
+          "predicted": {
+            "id": "organization-19-25",
+            "type": "ORGANIZATION",
+            "value": "Apollo",
+            "start": 19,
+            "end": 25,
+            "confidence": 0.872,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "14 Cunningham Road",
+            "start": 45,
+            "end": 63
+          },
+          "predicted": {
+            "id": "address-45-63",
+            "type": "ADDRESS",
+            "value": "14 Cunningham Road",
+            "start": 45,
+            "end": 63,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 65,
+            "end": 74
+          },
+          "predicted": {
+            "id": "location-65-74",
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 65,
+            "end": 74,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [
+        {
+          "id": "location-26-35",
+          "type": "LOCATION",
+          "value": "Hospitals",
+          "start": 26,
+          "end": 35,
+          "confidence": 0.797,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "fn": []
+    },
+    {
+      "id": 62,
+      "text": "Manish moved to Pune last summer.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Manish",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "type": "LOCATION",
+          "value": "Pune",
+          "start": 16,
+          "end": 20
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-6",
+          "type": "PERSON",
+          "value": "Manish",
+          "start": 0,
+          "end": 6,
+          "confidence": 0.99,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-16-20",
+          "type": "LOCATION",
+          "value": "Pune",
+          "start": 16,
+          "end": 20,
+          "confidence": 0.996,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Manish",
+            "start": 0,
+            "end": 6
+          },
+          "predicted": {
+            "id": "person-0-6",
+            "type": "PERSON",
+            "value": "Manish",
+            "start": 0,
+            "end": 6,
+            "confidence": 0.99,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Pune",
+            "start": 16,
+            "end": 20
+          },
+          "predicted": {
+            "id": "location-16-20",
+            "type": "LOCATION",
+            "value": "Pune",
+            "start": 16,
+            "end": 20,
+            "confidence": 0.996,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 63,
+      "text": "Neha joined Google as an engineering director.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Neha",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Google",
+          "start": 12,
+          "end": 18
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-4",
+          "type": "PERSON",
+          "value": "Neha",
+          "start": 0,
+          "end": 4,
+          "confidence": 0.827,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "organization-12-18",
+          "type": "ORGANIZATION",
+          "value": "Google",
+          "start": 12,
+          "end": 18,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Neha",
+            "start": 0,
+            "end": 4
+          },
+          "predicted": {
+            "id": "person-0-4",
+            "type": "PERSON",
+            "value": "Neha",
+            "start": 0,
+            "end": 4,
+            "confidence": 0.827,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Google",
+            "start": 12,
+            "end": 18
+          },
+          "predicted": {
+            "id": "organization-12-18",
+            "type": "ORGANIZATION",
+            "value": "Google",
+            "start": 12,
+            "end": 18,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 64,
+      "text": "Sandeep lives at 12 Brigade Road and his manager John works at Cisco in Bengaluru.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Sandeep",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "type": "ADDRESS",
+          "value": "12 Brigade Road",
+          "start": 17,
+          "end": 32
+        },
+        {
+          "type": "PERSON",
+          "value": "John",
+          "start": 49,
+          "end": 53
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Cisco",
+          "start": 63,
+          "end": 68
+        },
+        {
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 72,
+          "end": 81
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-7",
+          "type": "PERSON",
+          "value": "Sandeep",
+          "start": 0,
+          "end": 7,
+          "confidence": 0.901,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "address-17-32",
+          "type": "ADDRESS",
+          "value": "12 Brigade Road",
+          "start": 17,
+          "end": 32,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        },
+        {
+          "id": "person-49-53",
+          "type": "PERSON",
+          "value": "John",
+          "start": 49,
+          "end": 53,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "organization-63-68",
+          "type": "ORGANIZATION",
+          "value": "Cisco",
+          "start": 63,
+          "end": 68,
+          "confidence": 0.894,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-72-81",
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 72,
+          "end": 81,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Sandeep",
+            "start": 0,
+            "end": 7
+          },
+          "predicted": {
+            "id": "person-0-7",
+            "type": "PERSON",
+            "value": "Sandeep",
+            "start": 0,
+            "end": 7,
+            "confidence": 0.901,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "12 Brigade Road",
+            "start": 17,
+            "end": 32
+          },
+          "predicted": {
+            "id": "address-17-32",
+            "type": "ADDRESS",
+            "value": "12 Brigade Road",
+            "start": 17,
+            "end": 32,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "John",
+            "start": 49,
+            "end": 53
+          },
+          "predicted": {
+            "id": "person-49-53",
+            "type": "PERSON",
+            "value": "John",
+            "start": 49,
+            "end": 53,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Cisco",
+            "start": 63,
+            "end": 68
+          },
+          "predicted": {
+            "id": "organization-63-68",
+            "type": "ORGANIZATION",
+            "value": "Cisco",
+            "start": 63,
+            "end": 68,
+            "confidence": 0.894,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 72,
+            "end": 81
+          },
+          "predicted": {
+            "id": "location-72-81",
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 72,
+            "end": 81,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 65,
+      "text": "Tanvi Deshpande teaches computer science at IIT Bombay.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Tanvi Deshpande",
+          "start": 0,
+          "end": 15
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "IIT Bombay",
+          "start": 44,
+          "end": 54
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-44-54",
+          "type": "ORGANIZATION",
+          "value": "IIT Bombay",
+          "start": 44,
+          "end": 54,
+          "confidence": 0.983,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "IIT Bombay",
+            "start": 44,
+            "end": 54
+          },
+          "predicted": {
+            "id": "organization-44-54",
+            "type": "ORGANIZATION",
+            "value": "IIT Bombay",
+            "start": 44,
+            "end": 54,
+            "confidence": 0.983,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": [
+        {
+          "type": "PERSON",
+          "value": "Tanvi Deshpande",
+          "start": 0,
+          "end": 15
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "text": "Please forward the resume of Rajesh Kumar to Microsoft in Hyderabad.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Rajesh Kumar",
+          "start": 29,
+          "end": 41
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Microsoft",
+          "start": 45,
+          "end": 54
+        },
+        {
+          "type": "LOCATION",
+          "value": "Hyderabad",
+          "start": 58,
+          "end": 67
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-29-41",
+          "type": "PERSON",
+          "value": "Rajesh Kumar",
+          "start": 29,
+          "end": 41,
+          "confidence": 0.968,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "organization-45-54",
+          "type": "ORGANIZATION",
+          "value": "Microsoft",
+          "start": 45,
+          "end": 54,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-58-67",
+          "type": "LOCATION",
+          "value": "Hyderabad",
+          "start": 58,
+          "end": 67,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Rajesh Kumar",
+            "start": 29,
+            "end": 41
+          },
+          "predicted": {
+            "id": "person-29-41",
+            "type": "PERSON",
+            "value": "Rajesh Kumar",
+            "start": 29,
+            "end": 41,
+            "confidence": 0.968,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Microsoft",
+            "start": 45,
+            "end": 54
+          },
+          "predicted": {
+            "id": "organization-45-54",
+            "type": "ORGANIZATION",
+            "value": "Microsoft",
+            "start": 45,
+            "end": 54,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Hyderabad",
+            "start": 58,
+            "end": 67
+          },
+          "predicted": {
+            "id": "location-58-67",
+            "type": "LOCATION",
+            "value": "Hyderabad",
+            "start": 58,
+            "end": 67,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 67,
+      "text": "Karan Patel visited the Fortis Healthcare branch in Gurugram.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Karan Patel",
+          "start": 0,
+          "end": 11
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Fortis Healthcare",
+          "start": 24,
+          "end": 41
+        },
+        {
+          "type": "LOCATION",
+          "value": "Gurugram",
+          "start": 52,
+          "end": 60
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-11",
+          "type": "PERSON",
+          "value": "Karan Patel",
+          "start": 0,
+          "end": 11,
+          "confidence": 0.91,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "organization-24-41",
+          "type": "ORGANIZATION",
+          "value": "Fortis Healthcare",
+          "start": 24,
+          "end": 41,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-52-60",
+          "type": "LOCATION",
+          "value": "Gurugram",
+          "start": 52,
+          "end": 60,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Karan Patel",
+            "start": 0,
+            "end": 11
+          },
+          "predicted": {
+            "id": "person-0-11",
+            "type": "PERSON",
+            "value": "Karan Patel",
+            "start": 0,
+            "end": 11,
+            "confidence": 0.91,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Fortis Healthcare",
+            "start": 24,
+            "end": 41
+          },
+          "predicted": {
+            "id": "organization-24-41",
+            "type": "ORGANIZATION",
+            "value": "Fortis Healthcare",
+            "start": 24,
+            "end": 41,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Gurugram",
+            "start": 52,
+            "end": 60
+          },
+          "predicted": {
+            "id": "location-52-60",
+            "type": "LOCATION",
+            "value": "Gurugram",
+            "start": 52,
+            "end": 60,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 68,
+      "text": "Swati relocated from Chennai to work for Tata Motors in Mumbai.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Swati",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "type": "LOCATION",
+          "value": "Chennai",
+          "start": 21,
+          "end": 28
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Tata Motors",
+          "start": 41,
+          "end": 52
+        },
+        {
+          "type": "LOCATION",
+          "value": "Mumbai",
+          "start": 56,
+          "end": 62
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-5",
+          "type": "PERSON",
+          "value": "Swati",
+          "start": 0,
+          "end": 5,
+          "confidence": 0.761,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-21-28",
+          "type": "LOCATION",
+          "value": "Chennai",
+          "start": 21,
+          "end": 28,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-56-62",
+          "type": "LOCATION",
+          "value": "Mumbai",
+          "start": 56,
+          "end": 62,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Swati",
+            "start": 0,
+            "end": 5
+          },
+          "predicted": {
+            "id": "person-0-5",
+            "type": "PERSON",
+            "value": "Swati",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.761,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Chennai",
+            "start": 21,
+            "end": 28
+          },
+          "predicted": {
+            "id": "location-21-28",
+            "type": "LOCATION",
+            "value": "Chennai",
+            "start": 21,
+            "end": 28,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Mumbai",
+            "start": 56,
+            "end": 62
+          },
+          "predicted": {
+            "id": "location-56-62",
+            "type": "LOCATION",
+            "value": "Mumbai",
+            "start": 56,
+            "end": 62,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Tata Motors",
+          "start": 41,
+          "end": 52
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "text": "Professor Robert Davis delivered a lecture at Oxford University in London.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Robert Davis",
+          "start": 10,
+          "end": 22
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Oxford University",
+          "start": 46,
+          "end": 63
+        },
+        {
+          "type": "LOCATION",
+          "value": "London",
+          "start": 67,
+          "end": 73
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-10-22",
+          "type": "PERSON",
+          "value": "Robert Davis",
+          "start": 10,
+          "end": 22,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "organization-46-63",
+          "type": "ORGANIZATION",
+          "value": "Oxford University",
+          "start": 46,
+          "end": 63,
+          "confidence": 0.998,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-67-73",
+          "type": "LOCATION",
+          "value": "London",
+          "start": 67,
+          "end": 73,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Robert Davis",
+            "start": 10,
+            "end": 22
+          },
+          "predicted": {
+            "id": "person-10-22",
+            "type": "PERSON",
+            "value": "Robert Davis",
+            "start": 10,
+            "end": 22,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Oxford University",
+            "start": 46,
+            "end": 63
+          },
+          "predicted": {
+            "id": "organization-46-63",
+            "type": "ORGANIZATION",
+            "value": "Oxford University",
+            "start": 46,
+            "end": 63,
+            "confidence": 0.998,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "London",
+            "start": 67,
+            "end": 73
+          },
+          "predicted": {
+            "id": "location-67-73",
+            "type": "LOCATION",
+            "value": "London",
+            "start": 67,
+            "end": 73,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 70,
+      "text": "Aakash Verma stays at Flat 204, Palm Meadows, Whitefield, Bengaluru.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Aakash Verma",
+          "start": 0,
+          "end": 12
+        },
+        {
+          "type": "ADDRESS",
+          "value": "Flat 204, Palm Meadows",
+          "start": 22,
+          "end": 44
+        },
+        {
+          "type": "LOCATION",
+          "value": "Whitefield",
+          "start": 46,
+          "end": 56
+        },
+        {
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 58,
+          "end": 67
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-12",
+          "type": "PERSON",
+          "value": "Aakash Verma",
+          "start": 0,
+          "end": 12,
+          "confidence": 0.959,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "address-22-44",
+          "type": "ADDRESS",
+          "value": "Flat 204, Palm Meadows",
+          "start": 22,
+          "end": 44,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        },
+        {
+          "id": "location-46-56",
+          "type": "LOCATION",
+          "value": "Whitefield",
+          "start": 46,
+          "end": 56,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-58-67",
+          "type": "LOCATION",
+          "value": "Bengaluru",
+          "start": 58,
+          "end": 67,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Aakash Verma",
+            "start": 0,
+            "end": 12
+          },
+          "predicted": {
+            "id": "person-0-12",
+            "type": "PERSON",
+            "value": "Aakash Verma",
+            "start": 0,
+            "end": 12,
+            "confidence": 0.959,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "Flat 204, Palm Meadows",
+            "start": 22,
+            "end": 44
+          },
+          "predicted": {
+            "id": "address-22-44",
+            "type": "ADDRESS",
+            "value": "Flat 204, Palm Meadows",
+            "start": 22,
+            "end": 44,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Whitefield",
+            "start": 46,
+            "end": 56
+          },
+          "predicted": {
+            "id": "location-46-56",
+            "type": "LOCATION",
+            "value": "Whitefield",
+            "start": 46,
+            "end": 56,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 58,
+            "end": 67
+          },
+          "predicted": {
+            "id": "location-58-67",
+            "type": "LOCATION",
+            "value": "Bengaluru",
+            "start": 58,
+            "end": 67,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 71,
+      "text": "Deepa and Suresh bought a house on 100 Feet Road, Indiranagar.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Deepa",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "type": "PERSON",
+          "value": "Suresh",
+          "start": 10,
+          "end": 16
+        },
+        {
+          "type": "ADDRESS",
+          "value": "100 Feet Road, Indiranagar",
+          "start": 35,
+          "end": 61
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-16",
+          "type": "PERSON",
+          "value": "Deepa and Suresh",
+          "start": 0,
+          "end": 16,
+          "confidence": 0.984,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "address-35-48",
+          "type": "ADDRESS",
+          "value": "100 Feet Road",
+          "start": 35,
+          "end": 48,
+          "confidence": 0.94,
+          "detectionMethod": "address",
+          "metadata": {
+            "category": "location",
+            "addressFormat": "pattern_match",
+            "detectionMethod": "address"
+          }
+        },
+        {
+          "id": "location-50-61",
+          "type": "LOCATION",
+          "value": "Indiranagar",
+          "start": 50,
+          "end": 61,
+          "confidence": 0.995,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Suresh",
+            "start": 10,
+            "end": 16
+          },
+          "predicted": {
+            "id": "person-0-16",
+            "type": "PERSON",
+            "value": "Deepa and Suresh",
+            "start": 0,
+            "end": 16,
+            "confidence": 0.984,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ADDRESS",
+            "value": "100 Feet Road, Indiranagar",
+            "start": 35,
+            "end": 61
+          },
+          "predicted": {
+            "id": "address-35-48",
+            "type": "ADDRESS",
+            "value": "100 Feet Road",
+            "start": 35,
+            "end": 48,
+            "confidence": 0.94,
+            "detectionMethod": "address",
+            "metadata": {
+              "category": "location",
+              "addressFormat": "pattern_match",
+              "detectionMethod": "address"
+            }
+          }
+        }
+      ],
+      "fp": [
+        {
+          "id": "location-50-61",
+          "type": "LOCATION",
+          "value": "Indiranagar",
+          "start": 50,
+          "end": 61,
+          "confidence": 0.995,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "PERSON",
+          "value": "Deepa",
+          "start": 0,
+          "end": 5
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "text": "Consultant Priya Nair presented the audit report to Infosys board members.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Priya Nair",
+          "start": 11,
+          "end": 21
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Infosys",
+          "start": 52,
+          "end": 59
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-11-21",
+          "type": "PERSON",
+          "value": "Priya Nair",
+          "start": 11,
+          "end": 21,
+          "confidence": 0.994,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "organization-52-59",
+          "type": "ORGANIZATION",
+          "value": "Infosys",
+          "start": 52,
+          "end": 59,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Priya Nair",
+            "start": 11,
+            "end": 21
+          },
+          "predicted": {
+            "id": "person-11-21",
+            "type": "PERSON",
+            "value": "Priya Nair",
+            "start": 11,
+            "end": 21,
+            "confidence": 0.994,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Infosys",
+            "start": 52,
+            "end": 59
+          },
+          "predicted": {
+            "id": "organization-52-59",
+            "type": "ORGANIZATION",
+            "value": "Infosys",
+            "start": 52,
+            "end": 59,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 73,
+      "text": "Gaurav sent the contract to Apple headquarters in California.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Gaurav",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "type": "ORGANIZATION",
+          "value": "Apple",
+          "start": 28,
+          "end": 33
+        },
+        {
+          "type": "LOCATION",
+          "value": "California",
+          "start": 50,
+          "end": 60
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-28-33",
+          "type": "ORGANIZATION",
+          "value": "Apple",
+          "start": 28,
+          "end": 33,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-50-60",
+          "type": "LOCATION",
+          "value": "California",
+          "start": 50,
+          "end": 60,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Apple",
+            "start": 28,
+            "end": 33
+          },
+          "predicted": {
+            "id": "organization-28-33",
+            "type": "ORGANIZATION",
+            "value": "Apple",
+            "start": 28,
+            "end": 33,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "California",
+            "start": 50,
+            "end": 60
+          },
+          "predicted": {
+            "id": "location-50-60",
+            "type": "LOCATION",
+            "value": "California",
+            "start": 50,
+            "end": 60,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": [
+        {
+          "type": "PERSON",
+          "value": "Gaurav",
+          "start": 0,
+          "end": 6
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "text": "Dr. Sunita Reddy founded a healthcare research center in Hyderabad.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Sunita Reddy",
+          "start": 4,
+          "end": 16
+        },
+        {
+          "type": "LOCATION",
+          "value": "Hyderabad",
+          "start": 57,
+          "end": 66
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-4-16",
+          "type": "PERSON",
+          "value": "Sunita Reddy",
+          "start": 4,
+          "end": 16,
+          "confidence": 0.961,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-57-66",
+          "type": "LOCATION",
+          "value": "Hyderabad",
+          "start": 57,
+          "end": 66,
+          "confidence": 0.996,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Sunita Reddy",
+            "start": 4,
+            "end": 16
+          },
+          "predicted": {
+            "id": "person-4-16",
+            "type": "PERSON",
+            "value": "Sunita Reddy",
+            "start": 4,
+            "end": 16,
+            "confidence": 0.961,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Hyderabad",
+            "start": 57,
+            "end": 66
+          },
+          "predicted": {
+            "id": "location-57-66",
+            "type": "LOCATION",
+            "value": "Hyderabad",
+            "start": 57,
+            "end": 66,
+            "confidence": 0.996,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 75,
+      "text": "Both Alice and Bob commute daily from Noida to Delhi.",
+      "category": "MIXED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Alice",
+          "start": 5,
+          "end": 10
+        },
+        {
+          "type": "PERSON",
+          "value": "Bob",
+          "start": 15,
+          "end": 18
+        },
+        {
+          "type": "LOCATION",
+          "value": "Noida",
+          "start": 38,
+          "end": 43
+        },
+        {
+          "type": "LOCATION",
+          "value": "Delhi",
+          "start": 47,
+          "end": 52
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-5-18",
+          "type": "PERSON",
+          "value": "Alice and Bob",
+          "start": 5,
+          "end": 18,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-38-43",
+          "type": "LOCATION",
+          "value": "Noida",
+          "start": 38,
+          "end": 43,
+          "confidence": 0.801,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "location-47-52",
+          "type": "LOCATION",
+          "value": "Delhi",
+          "start": 47,
+          "end": 52,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Alice",
+            "start": 5,
+            "end": 10
+          },
+          "predicted": {
+            "id": "person-5-18",
+            "type": "PERSON",
+            "value": "Alice and Bob",
+            "start": 5,
+            "end": 18,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Noida",
+            "start": 38,
+            "end": 43
+          },
+          "predicted": {
+            "id": "location-38-43",
+            "type": "LOCATION",
+            "value": "Noida",
+            "start": 38,
+            "end": 43,
+            "confidence": 0.801,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Delhi",
+            "start": 47,
+            "end": 52
+          },
+          "predicted": {
+            "id": "location-47-52",
+            "type": "LOCATION",
+            "value": "Delhi",
+            "start": 47,
+            "end": 52,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": [
+        {
+          "type": "PERSON",
+          "value": "Bob",
+          "start": 15,
+          "end": 18
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "text": "My email address is rahul.sharma@example.com.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "EMAIL",
+          "value": "rahul.sharma@example.com",
+          "start": 20,
+          "end": 44
+        }
+      ],
+      "predicted": [
+        {
+          "id": "email-20-44",
+          "type": "EMAIL",
+          "value": "rahul.sharma@example.com",
+          "start": 20,
+          "end": 44,
+          "confidence": 0.98,
+          "detectionMethod": "regex",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Valid domain: example.com"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "EMAIL",
+            "value": "rahul.sharma@example.com",
+            "start": 20,
+            "end": 44
+          },
+          "predicted": {
+            "id": "email-20-44",
+            "type": "EMAIL",
+            "value": "rahul.sharma@example.com",
+            "start": 20,
+            "end": 44,
+            "confidence": 0.98,
+            "detectionMethod": "regex",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Valid domain: example.com"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 77,
+      "text": "You can reach my mobile at +91 9876543210.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PHONE",
+          "value": "+91 9876543210",
+          "start": 27,
+          "end": 41
+        }
+      ],
+      "predicted": [
+        {
+          "id": "phone-27-41",
+          "type": "PHONE",
+          "value": "+91 9876543210",
+          "start": 27,
+          "end": 41,
+          "confidence": 0.96,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Indian mobile number format"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PHONE",
+            "value": "+91 9876543210",
+            "start": 27,
+            "end": 41
+          },
+          "predicted": {
+            "id": "phone-27-41",
+            "type": "PHONE",
+            "value": "+91 9876543210",
+            "start": 27,
+            "end": 41,
+            "confidence": 0.96,
+            "detectionMethod": "rule_based",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Indian mobile number format"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 78,
+      "text": "My official PAN number is ABCDE1234F.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PAN",
+          "value": "ABCDE1234F",
+          "start": 26,
+          "end": 36
+        }
+      ],
+      "predicted": [
+        {
+          "id": "pan-26-36",
+          "type": "PAN",
+          "value": "ABCDE1234F",
+          "start": 26,
+          "end": 36,
+          "confidence": 0.85,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "government_id",
+            "panTaxpayerStatus": "Unknown Status",
+            "validationDetails": "Standard PAN alphanumeric pattern"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PAN",
+            "value": "ABCDE1234F",
+            "start": 26,
+            "end": 36
+          },
+          "predicted": {
+            "id": "pan-26-36",
+            "type": "PAN",
+            "value": "ABCDE1234F",
+            "start": 26,
+            "end": 36,
+            "confidence": 0.85,
+            "detectionMethod": "rule_based",
+            "metadata": {
+              "category": "government_id",
+              "panTaxpayerStatus": "Unknown Status",
+              "validationDetails": "Standard PAN alphanumeric pattern"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 79,
+      "text": "The applicant Aadhaar is 2345 6789 0123.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "AADHAAR",
+          "value": "2345 6789 0123",
+          "start": 25,
+          "end": 39
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-14-21",
+          "type": "PERSON",
+          "value": "Aadhaar",
+          "start": 14,
+          "end": 21,
+          "confidence": 0.716,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "phone-25-39",
+          "type": "PHONE",
+          "value": "2345 6789 0123",
+          "start": 25,
+          "end": 39,
+          "confidence": 0.9,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Standard telephone format"
+          }
+        }
+      ],
+      "tp": [],
+      "fp": [
+        {
+          "id": "person-14-21",
+          "type": "PERSON",
+          "value": "Aadhaar",
+          "start": 14,
+          "end": 21,
+          "confidence": 0.716,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "phone-25-39",
+          "type": "PHONE",
+          "value": "2345 6789 0123",
+          "start": 25,
+          "end": 39,
+          "confidence": 0.9,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Standard telephone format"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "AADHAAR",
+          "value": "2345 6789 0123",
+          "start": 25,
+          "end": 39
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "text": "Charge the fee to Visa card 4532 0150 1234 5678.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "CREDIT_CARD",
+          "value": "4532 0150 1234 5678",
+          "start": 28,
+          "end": 47
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-18-22",
+          "type": "ORGANIZATION",
+          "value": "Visa",
+          "start": 18,
+          "end": 22,
+          "confidence": 0.716,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [],
+      "fp": [
+        {
+          "id": "organization-18-22",
+          "type": "ORGANIZATION",
+          "value": "Visa",
+          "start": 18,
+          "end": 22,
+          "confidence": 0.716,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "CREDIT_CARD",
+          "value": "4532 0150 1234 5678",
+          "start": 28,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "text": "Reset password at https://portal.example.com/reset?token=secret123.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "URL",
+          "value": "https://portal.example.com/reset?token=secret123",
+          "start": 18,
+          "end": 66
+        }
+      ],
+      "predicted": [
+        {
+          "id": "url-18-66",
+          "type": "URL",
+          "value": "https://portal.example.com/reset?token=secret123",
+          "start": 18,
+          "end": 66,
+          "confidence": 0.99,
+          "detectionMethod": "regex",
+          "metadata": {
+            "category": "digital_identifier",
+            "isSensitiveUrl": true,
+            "validationDetails": "Warning: URL contains potential sensitive authentication tokens or credentials"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "URL",
+            "value": "https://portal.example.com/reset?token=secret123",
+            "start": 18,
+            "end": 66
+          },
+          "predicted": {
+            "id": "url-18-66",
+            "type": "URL",
+            "value": "https://portal.example.com/reset?token=secret123",
+            "start": 18,
+            "end": 66,
+            "confidence": 0.99,
+            "detectionMethod": "regex",
+            "metadata": {
+              "category": "digital_identifier",
+              "isSensitiveUrl": true,
+              "validationDetails": "Warning: URL contains potential sensitive authentication tokens or credentials"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 82,
+      "text": "Contact Vikram at vikram@company.org or phone +91 9123456780.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Vikram",
+          "start": 8,
+          "end": 14
+        },
+        {
+          "type": "EMAIL",
+          "value": "vikram@company.org",
+          "start": 18,
+          "end": 36
+        },
+        {
+          "type": "PHONE",
+          "value": "+91 9123456780",
+          "start": 46,
+          "end": 60
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-8-14",
+          "type": "PERSON",
+          "value": "Vikram",
+          "start": 8,
+          "end": 14,
+          "confidence": 0.815,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "email-18-36",
+          "type": "EMAIL",
+          "value": "vikram@company.org",
+          "start": 18,
+          "end": 36,
+          "confidence": 0.98,
+          "detectionMethod": "regex",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Valid domain: company.org"
+          }
+        },
+        {
+          "id": "phone-46-60",
+          "type": "PHONE",
+          "value": "+91 9123456780",
+          "start": 46,
+          "end": 60,
+          "confidence": 0.96,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Indian mobile number format"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Vikram",
+            "start": 8,
+            "end": 14
+          },
+          "predicted": {
+            "id": "person-8-14",
+            "type": "PERSON",
+            "value": "Vikram",
+            "start": 8,
+            "end": 14,
+            "confidence": 0.815,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "EMAIL",
+            "value": "vikram@company.org",
+            "start": 18,
+            "end": 36
+          },
+          "predicted": {
+            "id": "email-18-36",
+            "type": "EMAIL",
+            "value": "vikram@company.org",
+            "start": 18,
+            "end": 36,
+            "confidence": 0.98,
+            "detectionMethod": "regex",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Valid domain: company.org"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "PHONE",
+            "value": "+91 9123456780",
+            "start": 46,
+            "end": 60
+          },
+          "predicted": {
+            "id": "phone-46-60",
+            "type": "PHONE",
+            "value": "+91 9123456780",
+            "start": 46,
+            "end": 60,
+            "confidence": 0.96,
+            "detectionMethod": "rule_based",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Indian mobile number format"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 83,
+      "text": "Account holder Priya submitted PAN ABCDE5678G and Aadhaar 3456 7890 1234.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Priya",
+          "start": 15,
+          "end": 20
+        },
+        {
+          "type": "PAN",
+          "value": "ABCDE5678G",
+          "start": 35,
+          "end": 45
+        },
+        {
+          "type": "AADHAAR",
+          "value": "3456 7890 1234",
+          "start": 58,
+          "end": 72
+        }
+      ],
+      "predicted": [
+        {
+          "id": "pan-35-45",
+          "type": "PAN",
+          "value": "ABCDE5678G",
+          "start": 35,
+          "end": 45,
+          "confidence": 0.85,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "government_id",
+            "panTaxpayerStatus": "Unknown Status",
+            "validationDetails": "Standard PAN alphanumeric pattern"
+          }
+        },
+        {
+          "id": "person-50-57",
+          "type": "PERSON",
+          "value": "Aadhaar",
+          "start": 50,
+          "end": 57,
+          "confidence": 0.731,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "phone-58-72",
+          "type": "PHONE",
+          "value": "3456 7890 1234",
+          "start": 58,
+          "end": 72,
+          "confidence": 0.9,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Standard telephone format"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PAN",
+            "value": "ABCDE5678G",
+            "start": 35,
+            "end": 45
+          },
+          "predicted": {
+            "id": "pan-35-45",
+            "type": "PAN",
+            "value": "ABCDE5678G",
+            "start": 35,
+            "end": 45,
+            "confidence": 0.85,
+            "detectionMethod": "rule_based",
+            "metadata": {
+              "category": "government_id",
+              "panTaxpayerStatus": "Unknown Status",
+              "validationDetails": "Standard PAN alphanumeric pattern"
+            }
+          }
+        }
+      ],
+      "fp": [
+        {
+          "id": "person-50-57",
+          "type": "PERSON",
+          "value": "Aadhaar",
+          "start": 50,
+          "end": 57,
+          "confidence": 0.731,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "phone-58-72",
+          "type": "PHONE",
+          "value": "3456 7890 1234",
+          "start": 58,
+          "end": 72,
+          "confidence": 0.9,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Standard telephone format"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "PERSON",
+          "value": "Priya",
+          "start": 15,
+          "end": 20
+        },
+        {
+          "type": "AADHAAR",
+          "value": "3456 7890 1234",
+          "start": 58,
+          "end": 72
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "text": "Billing info for John Smith: card 5425 2334 3456 5678 and email john@work.net.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "John Smith",
+          "start": 17,
+          "end": 27
+        },
+        {
+          "type": "CREDIT_CARD",
+          "value": "5425 2334 3456 5678",
+          "start": 34,
+          "end": 53
+        },
+        {
+          "type": "EMAIL",
+          "value": "john@work.net",
+          "start": 64,
+          "end": 77
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-17-27",
+          "type": "PERSON",
+          "value": "John Smith",
+          "start": 17,
+          "end": 27,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "email-64-77",
+          "type": "EMAIL",
+          "value": "john@work.net",
+          "start": 64,
+          "end": 77,
+          "confidence": 0.98,
+          "detectionMethod": "regex",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Valid domain: work.net"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "John Smith",
+            "start": 17,
+            "end": 27
+          },
+          "predicted": {
+            "id": "person-17-27",
+            "type": "PERSON",
+            "value": "John Smith",
+            "start": 17,
+            "end": 27,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "EMAIL",
+            "value": "john@work.net",
+            "start": 64,
+            "end": 77
+          },
+          "predicted": {
+            "id": "email-64-77",
+            "type": "EMAIL",
+            "value": "john@work.net",
+            "start": 64,
+            "end": 77,
+            "confidence": 0.98,
+            "detectionMethod": "regex",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Valid domain: work.net"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": [
+        {
+          "type": "CREDIT_CARD",
+          "value": "5425 2334 3456 5678",
+          "start": 34,
+          "end": 53
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "text": "Patient Amit Patel phone 09876543210 lives in Mumbai.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Amit Patel",
+          "start": 8,
+          "end": 18
+        },
+        {
+          "type": "PHONE",
+          "value": "09876543210",
+          "start": 25,
+          "end": 36
+        },
+        {
+          "type": "LOCATION",
+          "value": "Mumbai",
+          "start": 46,
+          "end": 52
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-8-18",
+          "type": "PERSON",
+          "value": "Amit Patel",
+          "start": 8,
+          "end": 18,
+          "confidence": 0.99,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "phone-25-36",
+          "type": "PHONE",
+          "value": "09876543210",
+          "start": 25,
+          "end": 36,
+          "confidence": 0.96,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Indian mobile number format"
+          }
+        },
+        {
+          "id": "location-46-52",
+          "type": "LOCATION",
+          "value": "Mumbai",
+          "start": 46,
+          "end": 52,
+          "confidence": 0.998,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Amit Patel",
+            "start": 8,
+            "end": 18
+          },
+          "predicted": {
+            "id": "person-8-18",
+            "type": "PERSON",
+            "value": "Amit Patel",
+            "start": 8,
+            "end": 18,
+            "confidence": 0.99,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "PHONE",
+            "value": "09876543210",
+            "start": 25,
+            "end": 36
+          },
+          "predicted": {
+            "id": "phone-25-36",
+            "type": "PHONE",
+            "value": "09876543210",
+            "start": 25,
+            "end": 36,
+            "confidence": 0.96,
+            "detectionMethod": "rule_based",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Indian mobile number format"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Mumbai",
+            "start": 46,
+            "end": 52
+          },
+          "predicted": {
+            "id": "location-46-52",
+            "type": "LOCATION",
+            "value": "Mumbai",
+            "start": 46,
+            "end": 52,
+            "confidence": 0.998,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 86,
+      "text": "Taxpayer Sneha Rao verified her PAN BKZPR1234H with the department.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Sneha Rao",
+          "start": 9,
+          "end": 18
+        },
+        {
+          "type": "PAN",
+          "value": "BKZPR1234H",
+          "start": 36,
+          "end": 46
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-9-18",
+          "type": "PERSON",
+          "value": "Sneha Rao",
+          "start": 9,
+          "end": 18,
+          "confidence": 0.842,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "pan-36-46",
+          "type": "PAN",
+          "value": "BKZPR1234H",
+          "start": 36,
+          "end": 46,
+          "confidence": 0.99,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "government_id",
+            "panTaxpayerStatus": "Individual",
+            "validationDetails": "Verified PAN pattern (Status: Individual)"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Sneha Rao",
+            "start": 9,
+            "end": 18
+          },
+          "predicted": {
+            "id": "person-9-18",
+            "type": "PERSON",
+            "value": "Sneha Rao",
+            "start": 9,
+            "end": 18,
+            "confidence": 0.842,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "PAN",
+            "value": "BKZPR1234H",
+            "start": 36,
+            "end": 46
+          },
+          "predicted": {
+            "id": "pan-36-46",
+            "type": "PAN",
+            "value": "BKZPR1234H",
+            "start": 36,
+            "end": 46,
+            "confidence": 0.99,
+            "detectionMethod": "rule_based",
+            "metadata": {
+              "category": "government_id",
+              "panTaxpayerStatus": "Individual",
+              "validationDetails": "Verified PAN pattern (Status: Individual)"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 87,
+      "text": "Customer care phone 1800 123 4567 is toll free across India.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "PHONE",
+          "value": "1800 123 4567",
+          "start": 20,
+          "end": 33
+        },
+        {
+          "type": "LOCATION",
+          "value": "India",
+          "start": 54,
+          "end": 59
+        }
+      ],
+      "predicted": [
+        {
+          "id": "phone-20-33",
+          "type": "PHONE",
+          "value": "1800 123 4567",
+          "start": 20,
+          "end": 33,
+          "confidence": 0.9,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Standard telephone format"
+          }
+        },
+        {
+          "id": "location-54-59",
+          "type": "LOCATION",
+          "value": "India",
+          "start": 54,
+          "end": 59,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PHONE",
+            "value": "1800 123 4567",
+            "start": 20,
+            "end": 33
+          },
+          "predicted": {
+            "id": "phone-20-33",
+            "type": "PHONE",
+            "value": "1800 123 4567",
+            "start": 20,
+            "end": 33,
+            "confidence": 0.9,
+            "detectionMethod": "rule_based",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Standard telephone format"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "India",
+            "start": 54,
+            "end": 59
+          },
+          "predicted": {
+            "id": "location-54-59",
+            "type": "LOCATION",
+            "value": "India",
+            "start": 54,
+            "end": 59,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 88,
+      "text": "Send receipts to accounting@firm.com and copy director David.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "EMAIL",
+          "value": "accounting@firm.com",
+          "start": 17,
+          "end": 36
+        },
+        {
+          "type": "PERSON",
+          "value": "David",
+          "start": 55,
+          "end": 60
+        }
+      ],
+      "predicted": [
+        {
+          "id": "email-17-36",
+          "type": "EMAIL",
+          "value": "accounting@firm.com",
+          "start": 17,
+          "end": 36,
+          "confidence": 0.98,
+          "detectionMethod": "regex",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Valid domain: firm.com"
+          }
+        },
+        {
+          "id": "person-55-60",
+          "type": "PERSON",
+          "value": "David",
+          "start": 55,
+          "end": 60,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "EMAIL",
+            "value": "accounting@firm.com",
+            "start": 17,
+            "end": 36
+          },
+          "predicted": {
+            "id": "email-17-36",
+            "type": "EMAIL",
+            "value": "accounting@firm.com",
+            "start": 17,
+            "end": 36,
+            "confidence": 0.98,
+            "detectionMethod": "regex",
+            "metadata": {
+              "category": "contact",
+              "validationDetails": "Valid domain: firm.com"
+            }
+          }
+        },
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "David",
+            "start": 55,
+            "end": 60
+          },
+          "predicted": {
+            "id": "person-55-60",
+            "type": "PERSON",
+            "value": "David",
+            "start": 55,
+            "end": 60,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 89,
+      "text": "Card ending in 4111 1111 1111 1111 was charged USD 50.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "CREDIT_CARD",
+          "value": "4111 1111 1111 1111",
+          "start": 15,
+          "end": 34
+        }
+      ],
+      "predicted": [
+        {
+          "id": "card-15-34",
+          "type": "CREDIT_CARD",
+          "value": "4111 1111 1111 1111",
+          "start": 15,
+          "end": 34,
+          "confidence": 0.99,
+          "detectionMethod": "checksum_luhn",
+          "metadata": {
+            "category": "financial",
+            "cardBrand": "Visa",
+            "validationDetails": "Verified Visa with Luhn checksum"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "CREDIT_CARD",
+            "value": "4111 1111 1111 1111",
+            "start": 15,
+            "end": 34
+          },
+          "predicted": {
+            "id": "card-15-34",
+            "type": "CREDIT_CARD",
+            "value": "4111 1111 1111 1111",
+            "start": 15,
+            "end": 34,
+            "confidence": 0.99,
+            "detectionMethod": "checksum_luhn",
+            "metadata": {
+              "category": "financial",
+              "cardBrand": "Visa",
+              "validationDetails": "Verified Visa with Luhn checksum"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 90,
+      "text": "Verify identity using Aadhaar 4567 8901 2345 before registration.",
+      "category": "STRUCTURED_PII",
+      "expected": [
+        {
+          "type": "AADHAAR",
+          "value": "4567 8901 2345",
+          "start": 30,
+          "end": 44
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-22-29",
+          "type": "PERSON",
+          "value": "Aadhaar",
+          "start": 22,
+          "end": 29,
+          "confidence": 0.84,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "phone-30-44",
+          "type": "PHONE",
+          "value": "4567 8901 2345",
+          "start": 30,
+          "end": 44,
+          "confidence": 0.9,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Standard telephone format"
+          }
+        }
+      ],
+      "tp": [],
+      "fp": [
+        {
+          "id": "person-22-29",
+          "type": "PERSON",
+          "value": "Aadhaar",
+          "start": 22,
+          "end": 29,
+          "confidence": 0.84,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        },
+        {
+          "id": "phone-30-44",
+          "type": "PHONE",
+          "value": "4567 8901 2345",
+          "start": 30,
+          "end": 44,
+          "confidence": 0.9,
+          "detectionMethod": "rule_based",
+          "metadata": {
+            "category": "contact",
+            "validationDetails": "Standard telephone format"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "AADHAAR",
+          "value": "4567 8901 2345",
+          "start": 30,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "text": "The quick brown fox jumps over the lazy dog.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 92,
+      "text": "Monday morning standup is rescheduled to Friday afternoon.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 93,
+      "text": "Continuous integration and continuous deployment improve software velocity.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 94,
+      "text": "Please find the attached financial summary for the quarterly review.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 95,
+      "text": "Artificial intelligence transforms how developers write software.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 96,
+      "text": "The weather forecast predicts heavy showers throughout the evening.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 97,
+      "text": "Always remember to save your work before shutting down your computer.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 98,
+      "text": "Database normalization reduces redundancy and improves data integrity.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 99,
+      "text": "Regular physical exercise contributes to improved cardiovascular health.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 100,
+      "text": "Good morning to all participants attending todays symposium.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 101,
+      "text": "This recipe requires two cups of flour, sugar, and baking powder.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 102,
+      "text": "The symphony orchestra performed Beethoven Fifth Symphony beautifully.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 103,
+      "text": "Effective communication is essential for cross-functional project success.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 104,
+      "text": "Solar panels generate clean electrical energy during daylight hours.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 105,
+      "text": "Please review the pull request when you have a moment.",
+      "category": "NEGATIVE",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 106,
+      "text": "Apple announced strong quarterly iPhone shipments.",
+      "category": "AMBIGUOUS",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Apple",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "predicted": [
+        {
+          "id": "organization-0-5",
+          "type": "ORGANIZATION",
+          "value": "Apple",
+          "start": 0,
+          "end": 5,
+          "confidence": 0.999,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "organization",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "ORGANIZATION",
+            "value": "Apple",
+            "start": 0,
+            "end": 5
+          },
+          "predicted": {
+            "id": "organization-0-5",
+            "type": "ORGANIZATION",
+            "value": "Apple",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.999,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "organization",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 107,
+      "text": "I bought a fresh red apple from the market.",
+      "category": "AMBIGUOUS",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 108,
+      "text": "Michael Jordan led the team to six championship titles.",
+      "category": "AMBIGUOUS",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Michael Jordan",
+          "start": 0,
+          "end": 14
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-14",
+          "type": "PERSON",
+          "value": "Michael Jordan",
+          "start": 0,
+          "end": 14,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Michael Jordan",
+            "start": 0,
+            "end": 14
+          },
+          "predicted": {
+            "id": "person-0-14",
+            "type": "PERSON",
+            "value": "Michael Jordan",
+            "start": 0,
+            "end": 14,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 109,
+      "text": "The delegation traveled across the desert in Jordan.",
+      "category": "AMBIGUOUS",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Jordan",
+          "start": 45,
+          "end": 51
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-45-51",
+          "type": "LOCATION",
+          "value": "Jordan",
+          "start": 45,
+          "end": 51,
+          "confidence": 1,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Jordan",
+            "start": 45,
+            "end": 51
+          },
+          "predicted": {
+            "id": "location-45-51",
+            "type": "LOCATION",
+            "value": "Jordan",
+            "start": 45,
+            "end": 51,
+            "confidence": 1,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 110,
+      "text": "Deforestation in the Amazon rainforest threatens biodiversity.",
+      "category": "AMBIGUOUS",
+      "expected": [
+        {
+          "type": "LOCATION",
+          "value": "Amazon",
+          "start": 21,
+          "end": 27
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-21-27",
+          "type": "LOCATION",
+          "value": "Amazon",
+          "start": 21,
+          "end": 27,
+          "confidence": 0.937,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "LOCATION",
+            "value": "Amazon",
+            "start": 21,
+            "end": 27
+          },
+          "predicted": {
+            "id": "location-21-27",
+            "type": "LOCATION",
+            "value": "Amazon",
+            "start": 21,
+            "end": 27,
+            "confidence": 0.937,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "location",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 111,
+      "text": "I ordered new headphones from Amazon yesterday.",
+      "category": "AMBIGUOUS",
+      "expected": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Amazon",
+          "start": 30,
+          "end": 36
+        }
+      ],
+      "predicted": [
+        {
+          "id": "location-30-36",
+          "type": "LOCATION",
+          "value": "Amazon",
+          "start": 30,
+          "end": 36,
+          "confidence": 0.995,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [],
+      "fp": [
+        {
+          "id": "location-30-36",
+          "type": "LOCATION",
+          "value": "Amazon",
+          "start": 30,
+          "end": 36,
+          "confidence": 0.995,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "location",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "fn": [
+        {
+          "type": "ORGANIZATION",
+          "value": "Amazon",
+          "start": 30,
+          "end": 36
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "text": "May I ask you a quick question regarding the timeline?",
+      "category": "AMBIGUOUS",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 113,
+      "text": "May arrived early to prepare for the workshop.",
+      "category": "AMBIGUOUS",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "May",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": [
+        {
+          "type": "PERSON",
+          "value": "May",
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "text": "She spoke with grace and dignity during the speech.",
+      "category": "AMBIGUOUS",
+      "expected": [],
+      "predicted": [],
+      "tp": [],
+      "fp": [],
+      "fn": []
+    },
+    {
+      "id": 115,
+      "text": "Grace submitted her application for the scholarship.",
+      "category": "AMBIGUOUS",
+      "expected": [
+        {
+          "type": "PERSON",
+          "value": "Grace",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "predicted": [
+        {
+          "id": "person-0-5",
+          "type": "PERSON",
+          "value": "Grace",
+          "start": 0,
+          "end": 5,
+          "confidence": 0.997,
+          "detectionMethod": "ner",
+          "metadata": {
+            "category": "personal",
+            "modelProvider": "bert-base-ner-quantized",
+            "detectionMethod": "ner"
+          }
+        }
+      ],
+      "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Grace",
+            "start": 0,
+            "end": 5
+          },
+          "predicted": {
+            "id": "person-0-5",
+            "type": "PERSON",
+            "value": "Grace",
+            "start": 0,
+            "end": 5,
+            "confidence": 0.997,
+            "detectionMethod": "ner",
+            "metadata": {
+              "category": "personal",
+              "modelProvider": "bert-base-ner-quantized",
+              "detectionMethod": "ner"
+            }
+          }
+        }
+      ],
+      "fp": [],
+      "fn": []
+    }
+  ]
+}
