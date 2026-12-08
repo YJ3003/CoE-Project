@@ -36,8 +36,14 @@ export class TransformersEmbeddingProvider implements EmbeddingProvider {
     this.initPromise = (async () => {
       try {
         const { pipeline, env } = await import('@xenova/transformers');
-        env.allowLocalModels = true;
+        const isBrowser = typeof window !== 'undefined';
+        env.allowLocalModels = !isBrowser;
         env.allowRemoteModels = true;
+        env.useBrowserCache = typeof caches !== 'undefined';
+        if (typeof chrome !== 'undefined' && chrome.runtime?.getURL) {
+          env.backends.onnx.wasm.wasmPaths = chrome.runtime.getURL('wasm/');
+          env.backends.onnx.wasm.numThreads = 1;
+        }
 
         this.pipelineInstance = await pipeline(
           'feature-extraction',

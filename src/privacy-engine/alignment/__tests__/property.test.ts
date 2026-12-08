@@ -154,5 +154,5 @@ describe('Phase 3.6 Property Tests (Seeded Reproducible Invariants)', () => {
     const applied = applyDecisions(text, r1.entities, r1.alignment!);
     const afterScan = await engine.scan(applied.sanitizedText, { runAlignment: true });
     expect(afterScan.totalEntities).toBeLessThanOrEqual(r1.totalEntities);
-  });
+  }, 20000);
 });

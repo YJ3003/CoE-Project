@@ -211,3 +211,39 @@ The engine employs a **Hybrid Detection Architecture** combining deterministic r
 | **Phase 4** | Automated DOM Protection | Optional user-consented interception on AI chat boxes (ChatGPT, Claude, Gemini) with pre-submission confirmation banners. |
 | **Phase 5** | Reversible Workflow Extension | Encrypted local vault for mapping table persistence across browser restarts, allowing automated response de-pseudonymization. |
 
+---
+
+## 5. Phase 4 Engine Hosting Spike & Decision
+
+Before implementing Phase 4 submit-time interception, we evaluated where `PrivacyEngine` should execute:
+
+1. **Content Script (Rejected)**: ChatGPT (`chatgpt.com`), Claude (`claude.ai`), and Gemini (`gemini.google.com`) enforce strict page `Content-Security-Policy` headers that block `wasm-unsafe-eval`, inline/blob workers, and large WASM bundles. Bundling `@xenova/transformers` (~1 MB+) into every page content script also bloats page memory.
+2. **Offscreen Document (`chrome.offscreen`, Rejected)**: Would require adding the `"offscreen"` permission to `manifest.json`, violating the strict no-new-permissions constraint.
+3. **Background Service Worker (`src/background/index.ts`, Chosen)**:
+   - Runs under the extension's own `chrome-extension://` origin, completely isolated from target-site CSPs.
+   - Already bundles `PrivacyEngine` (`dist/background.js`) with zero new manifest permissions (`storage`, `activeTab`, `scripting` remain unchanged).
+   - Holds volatile per-tab pseudonymization sessions (`Map<tabId, sessionId>`) in service worker RAM, cleared on `chrome.tabs.onRemoved` (and naturally lost on browser restart/worker eviction).
+   - If ONNX/WASM initialization is unavailable in the service worker context, `PrivacyEngine` gracefully falls back to deterministic detectors + `FastLocalProvider` + `rules_only` alignment with `< 5 ms` latency.
+   - Content scripts communicate with the service worker via a typed `chrome.runtime.sendMessage` protocol (`src/content/guard/messaging.ts`) with a **3-second fail-open timeout**.
+
+
+
+### Phase 4 Submit-Time Data Flow & Permission Model
+
+- **Permissions**: Zero `host_permissions` at install; `optional_host_permissions` limited strictly to `https://chatgpt.com/*`, `https://claude.ai/*`, and `https://gemini.google.com/*`. Base `permissions` (`storage`, `activeTab`, `scripting`) remain unchanged.
+- **Per-Site Opt-In (`src/background/siteAccess.ts`)**: Enabling a site calls `chrome.permissions.request()`, registers `guard.js` via `chrome.scripting.registerContentScripts()`, injects `guard.js` into already-open matching tabs via `chrome.scripting.executeScript()`, and stores only enabled site IDs in `chrome.storage.local`.
+
+```
+User enables site in Popup (SiteProtection.tsx)
+   └─► chrome.permissions.request(siteOrigin)
+   └─► chrome.scripting.registerContentScripts(guard.js) + executeScript on open tabs
+
+User presses Enter (no Shift/IME) or clicks Send on enabled site
+   └─► submitInterceptor.ts (capture-phase) reads composer text ONCE
+   └─► messaging.ts (3s fail-open timeout) ──► background/index.ts (PrivacyEngine.scan)
+   └─► Shadow-DOM Banner (banner.ts): Keep / Pseudonymise / Mask + Why? + Override
+   └─► Send protected ──► background applies decisions (per-tab volatile session)
+   └─► adapter.writeText() + single programmatic re-submit
+   └─► responseRestorer.ts (MutationObserver on response container, text-node walk)
+         └─► restores <TYPE_N> locally with "Restored locally" tooltip (no innerHTML)
+```

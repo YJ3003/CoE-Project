@@ -1,0 +1,7 @@
+# Phase 4 Limitations
+
+1. **Site DOM Changes Can Break Adapters**: ChatGPT, Claude, and Gemini are third-party single-page applications whose DOM structure changes without notice. While Privacy Shield uses multi-strategy structural fallbacks (`div.ProseMirror`, `[contenteditable="true"]`, `[role="textbox"]`, `textarea`, and structural send-button lookup) and fails open, a major UI redesign can still cause an adapter to miss the composer until updated.
+2. **Volatile In-Memory Mapping Lost on Restart / Worker Eviction**: Per-tab pseudonym mappings (`<PERSON_1>` → original value) live strictly in background service worker RAM. A browser restart, extension reload, or MV3 service worker eviction drops the mapping; `responseRestorer` degrades gracefully by leaving tokens as-is without errors.
+3. **Limited to Three Opt-In Sites**: Phase 4 submit-time interception only supports `chatgpt.com`, `claude.ai`, and `gemini.google.com`. Other websites can still use the popup's manual **Import** / **Scan** workflow.
+4. **Approximated Test Fixtures**: Automated adapter tests run against small, hand-written HTML approximations of the three sites in `jsdom`, not against live authenticated sessions.
+5. **Not a Guarantee Against All Leaks**: PII detection and alignment are best-effort local heuristics + small on-device models. Users can always choose **Send original**, and novel formats, images, or file uploads are not inspected.

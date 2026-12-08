@@ -37,9 +37,15 @@ export class TransformersNerProvider implements NerModelProvider {
     try {
       const { pipeline, env } = await import('@xenova/transformers');
 
-      // Configure local-first environment settings
-      env.allowLocalModels = true;
-      env.allowRemoteModels = true; // Cached in browser IndexedDB/CacheStorage after initial download
+      // In browser/extension environments, disable /models/ local probe to avoid Failed to fetch errors
+      const isBrowser = typeof window !== 'undefined';
+      env.allowLocalModels = !isBrowser;
+      env.allowRemoteModels = true; // Cached in browser CacheStorage after initial download
+      env.useBrowserCache = typeof caches !== 'undefined';
+      if (typeof chrome !== 'undefined' && chrome.runtime?.getURL) {
+        env.backends.onnx.wasm.wasmPaths = chrome.runtime.getURL('wasm/');
+        env.backends.onnx.wasm.numThreads = 1;
+      }
 
       this.pipelineInstance = await pipeline('token-classification', 'Xenova/bert-base-NER', {
         quantized: true,

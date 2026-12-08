@@ -1,13 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { defaultPrivacyEngine, defaultEmbeddingProvider } from '../privacy-engine';
 import { ScanResult } from '../privacy-engine/types';
 import { Header } from './components/Header';
 import { ScanInput } from './components/ScanInput';
 import { ScanResultView } from './components/ScanResultView';
+import { SiteProtection } from './components/SiteProtection';
 import { ExamplePrompt } from './examples';
 import { Lock } from 'lucide-react';
 
-type ModelStatus = 'idle' | 'loading' | 'ready' | 'fallback';
+type ModelStatus = 'lightweight' | 'loading' | 'ready' | 'fallback';
 
 export const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
@@ -17,32 +18,24 @@ export const App: React.FC = () => {
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
+  // Stay lightweight by default (0MB download, <5ms rules_only + heuristics_only).
+  // Users can optionally load the ~23MB MiniLM model if desired.
   const [modelStatus, setModelStatus] = useState<ModelStatus>(
-    defaultEmbeddingProvider.isReady() ? 'ready' : 'loading'
+    defaultEmbeddingProvider.isReady() ? 'ready' : 'lightweight'
   );
 
-  useEffect(() => {
-    let cancelled = false;
-    if (defaultEmbeddingProvider.isReady()) {
-      setModelStatus('ready');
-      return;
-    }
-
+  const handleLoadSemanticModel = () => {
+    if (modelStatus === 'loading' || modelStatus === 'ready') return;
     setModelStatus('loading');
     defaultEmbeddingProvider
       .initialize()
       .then(() => {
-        if (cancelled) return;
         setModelStatus(defaultEmbeddingProvider.isReady() ? 'ready' : 'fallback');
       })
       .catch(() => {
-        if (!cancelled) setModelStatus('fallback');
+        setModelStatus('fallback');
       });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  };
 
   const runScanWithText = async (textToScan: string) => {
     if (!textToScan.trim()) {
@@ -52,6 +45,10 @@ export const App: React.FC = () => {
 
     setIsScanning(true);
     try {
+      // Keep popup lightweight unless semantic model was explicitly loaded
+      defaultPrivacyEngine.setContextualNerMode(
+        modelStatus === 'ready' ? 'hybrid' : 'heuristics_only'
+      );
       const result = await defaultPrivacyEngine.scan(textToScan, {
         masking: { style: 'token' },
         runAlignment: true,
@@ -106,13 +103,24 @@ export const App: React.FC = () => {
     <div className="ps-app">
       <Header onReset={handleReset} showReset={hasContent} />
 
+      {modelStatus === 'lightweight' && (
+        <div className="ps-model-notice" role="status">
+          <span className="ps-model-dot ps-model-dot-ready" />
+          <span>Lightweight fast mode active (0 MB).</span>
+          <button
+            type="button"
+            className="ps-inline-btn"
+            onClick={handleLoadSemanticModel}
+            title="Optional: download ~23MB on-device MiniLM intent model"
+          >
+            Load AI model
+          </button>
+        </div>
+      )}
       {modelStatus === 'loading' && (
         <div className="ps-model-notice" role="status">
           <span className="ps-model-dot ps-model-dot-loading" />
-          <span>
-            Loading alignment model (~23MB one-time download, cached locally). Scanning works in
-            rules-only mode.
-          </span>
+          <span>Loading MiniLM (~23MB one-time download)...</span>
         </div>
       )}
       {modelStatus === 'fallback' && (
@@ -141,6 +149,8 @@ export const App: React.FC = () => {
             onSessionCreated={setActiveSessionId}
           />
         )}
+
+        <SiteProtection />
       </main>
 
       <footer className="ps-footer">

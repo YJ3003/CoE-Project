@@ -20,7 +20,7 @@ async function buildExtension() {
   });
 
   console.log('[Privacy Shield] Bundling content script...');
-  // 2. Build content script as self-contained IIFE (no imports)
+  // 2. Build passive content script as self-contained IIFE (no imports)
   await build({
     configFile: false,
     build: {
@@ -31,6 +31,22 @@ async function buildExtension() {
         name: 'content',
         formats: ['iife'],
         fileName: () => 'content.js',
+      },
+    },
+  });
+
+  console.log('[Privacy Shield] Bundling Phase 4 submit-time guard script...');
+  // 2b. Build dynamic Phase 4 guard content script as self-contained IIFE
+  await build({
+    configFile: false,
+    build: {
+      emptyOutDir: false,
+      outDir: 'dist',
+      lib: {
+        entry: resolve('src/content/guard/index.ts'),
+        name: 'guard',
+        formats: ['iife'],
+        fileName: () => 'guard.js',
       },
     },
   });
@@ -51,6 +67,20 @@ async function buildExtension() {
       fs.copyFileSync(resolve(iconsSrcDir, file), resolve(iconsDestDir, file));
     }
     console.log('[Privacy Shield] Copied icons to dist/icons/');
+  }
+
+  // 4. Copy local ONNX Runtime WASM binaries so popup.html loads WASM 100% locally
+  const wasmSrcDir = resolve('node_modules/@xenova/transformers/dist');
+  const wasmDestDir = resolve('dist/wasm');
+  if (fs.existsSync(wasmSrcDir)) {
+    fs.mkdirSync(wasmDestDir, { recursive: true });
+    for (const wasmFile of ['ort-wasm.wasm', 'ort-wasm-simd.wasm']) {
+      const src = resolve(wasmSrcDir, wasmFile);
+      if (fs.existsSync(src)) {
+        fs.copyFileSync(src, resolve(wasmDestDir, wasmFile));
+      }
+    }
+    console.log('[Privacy Shield] Copied ONNX WASM binaries to dist/wasm/');
   }
 
   console.log('[Privacy Shield] Extension build completed successfully in ./dist/');

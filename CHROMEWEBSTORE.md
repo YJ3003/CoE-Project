@@ -33,15 +33,23 @@ Privacy Shield is a privacy-first browser extension designed to protect your sen
 
 | Permission | Justification |
 |---|---|
-| `storage` | Required to store user interface preferences locally within the browser. No user text or sensitive data is ever stored. |
-| `activeTab` | Used only when the user explicitly clicks the "Import Selection" button in the extension popup to retrieve text they have currently highlighted in their active tab. |
-| `scripting` | Used together with `activeTab` to extract user-highlighted text on-demand from the active tab without requiring broad host permissions. |
+| `storage` | Used to store user interface preferences and the list of opt-in enabled site IDs (`chatgpt`, `claude`, `gemini`) locally. No user text or sensitive data is ever stored. |
+| `activeTab` | Used only when the user explicitly clicks **Import** in the popup to retrieve highlighted text from the active tab, or runs **Run diagnostics** on the active tab. |
+| `scripting` | Used together with `activeTab` for on-demand selection extraction, and to dynamically register/inject the submit-time guard script only on sites where the user has explicitly granted optional host permission. |
+| `optional_host_permissions` (`chatgpt.com`, `claude.ai`, `gemini.google.com`) | Requested at runtime **only** when the user toggles on a specific site in **Site Protection**. Zero host permissions are requested at install. |
 
 ---
 
 ## Single Purpose Statement
 
 Privacy Shield has a single purpose: to inspect and sanitize user-provided text locally within the browser before it is submitted to external web services or AI chat interfaces.
+
+---
+
+## User-Facing Privacy Explanation
+
+> **Your text is read only when you press Send, and it never leaves your device.**  
+> Privacy Shield does not monitor keystrokes, does not read other pages, and has no servers or analytics. When you enable a site (ChatGPT, Claude, or Gemini), Privacy Shield checks your message only at the moment you submit it, lets you review or override every redaction, and restores any pseudonym tokens locally in your browser.
 
 ---
 
