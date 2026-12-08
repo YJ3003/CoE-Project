@@ -1,124 +1,158 @@
-# Privacy Shield — Phase Latest
+# Privacy Shield — Phase Latest (Complete Technical & Evolution Guide)
 
-**Privacy Shield** is a 100% local-first Manifest V3 browser extension and TypeScript privacy engine (`src/privacy-engine/`) that protects sensitive information before it leaves the browser—without telemetry, external API calls, or server-side processing.
+**Privacy Shield** is a 100% local-first Manifest V3 browser extension and TypeScript privacy engine (`src/privacy-engine/`) that protects sensitive information before it leaves the user's browser—with **zero telemetry, zero external API calls, and zero server-side processing**.
 
-This document explains how **Phase 3 (Context-Aware Alignment)**, **Phase 4 (Cross-Platform Submit-Time Guard)**, and **Phase 5 / Latest (Re-identification Combination Risk)** work, which models are used, verified test/evaluation results, and what makes the system novel.
+This document gives readers complete context on **what existed previously**, **why each new phase was added**, **what was improved**, **concrete before/after examples**, **models used**, **verified accuracy & test statistics**, and **what makes the system novel**.
 
 ---
 
-## 1. Models & Execution Modes Used
+## 1. Evolution Timeline: From Phase 1 to Phase Latest
 
-Privacy Shield supports both **zero-download lightweight execution** (used by default in the extension popup and MV3 background service worker) and **on-demand local ONNX/WASM AI models**:
+| Phase | Core Problem Solved | What Was Added | Key Improvement Over Previous Phase |
+|---|---|---|---|
+| **Phase 1** | Raw PII (PAN, Aadhaar, cards, emails, phones) leaked into AI prompts | Deterministic regex + **Verhoeff** (Aadhaar) & **Luhn** (Credit Card) checksums, `MaskingEngine`, in-memory `LocalSessionPseudonymizer`, React popup | Prevented invalid checksums (e.g. fake Aadhaar/card numbers) from causing false alarms; introduced reversible `<TYPE_N>` tokens |
+| **Phase 2** | Names, street addresses, cities, and employers cannot be caught by simple regex | `ContextualNerDetector` combining `Xenova/bert-base-NER` (~42 MB ONNX WASM), `FastLocalProvider`, and `AddressSynthesizer` | Caught unstructured `PERSON`, `ADDRESS`, `LOCATION`, and `ORGANIZATION` entities |
+| **Phase 3 → 3.6** | Blindly masking *every* entity breaks useful prompts (e.g. masking `"Bengaluru"` in a weather query) | **Data-Purpose Alignment Engine** (`alignment/`): hybrid intent classifier, `NECESSITY_MATRIX`, `scoreSyntacticCues()`, `applyDecisions()`, and per-entity override UI | Preserves task-necessary context (`KEEP`) while masking/pseudonymising personal disclosures; hybrid intent raised validation intent accuracy from **50%** (pure MiniLM) to **100%** |
+| **Phase 4** | Users had to manually copy text into the popup, scan, copy back, and paste replies | **Opt-in Cross-Platform Submit Guard** (`chatgpt.com`, `claude.ai`, `gemini.google.com`) with event-time composer resolution, pre-send banner, direct DOM replacement, and live reply restoration | Zero manual copy-paste; works directly inside React/ProseMirror editors with submit-time-only scanning (no keystroke logging) and lightweight `< 5 ms` background mode |
+| **Phase 4 Hardening** | Real-world testing exposed WASM CSP blocks, Aadhaar-as-phone collisions, and lowercase/adjective NER bugs | Lightweight default mode (`0 MB` forced download), Aadhaar rejection in `PhoneDetector`, case-insensitive `KNOWN_LOCATIONS`, and expanded `local_lookup` + syntactic cues | Eliminated startup model download errors, stopped Aadhaar numbers from masking as `PHONE`, and fixed lowercase queries like `"how is the weather in bangalore"` |
+| **Phase 5 (Latest)** | Prompts with **0 direct PII** can still uniquely identify one person via combined attributes | **Re-identification (Combination) Risk Module** (`reidentification/`): quasi-identifier detectors, heuristic combination scorer, leave-one-out suggestion, and one-click **Mask this detail** | Catches indirect identity leakage (e.g. age + role + employer + city) with **100% precision / 100% recall** on the 10-prompt held-out set |
 
-| Layer | Lightweight / Default Mode (Extension) | Full / On-Demand AI Mode |
+---
+
+## 2. Models & Execution Modes Used
+
+Privacy Shield separates **lightweight zero-download execution** (default in the MV3 extension popup and background service worker) from **optional on-demand local AI models**:
+
+| Component | Default / Lightweight Mode (Extension) | Full / On-Demand AI Mode |
 |---|---|---|
-| **Structured PII Detection** | Deterministic regex + checksum validators: **Verhoeff** (Aadhaar), **Luhn** (Credit Card), PAN, Email, Phone, URL (`src/privacy-engine/detection/detectors/`) | Same deterministic detectors (always take priority over NER spans) |
-| **Contextual NER** | `FastLocalProvider` + `AddressSynthesizer` (`heuristics_only` mode, 0 MB download, `< 5 ms`) | `Xenova/bert-base-NER` (~42 MB quantized ONNX WASM) + `FastLocalProvider` + `AddressSynthesizer` (`hybrid` mode) |
-| **Data-Purpose Alignment** | `rules_only` mode: weighted intent rules + `NECESSITY_MATRIX` + `scoreSyntacticCues()` (0 MB download) | Hybrid intent classifier: rules + `Xenova/all-MiniLM-L6-v2` (~23 MB quantized ONNX WASM) |
-| **Re-identification Risk** | Deterministic quasi-identifier regex/keyword detectors + heuristic combination scorer (`0 MB`, `< 1 ms`) | Same deterministic module (no extra model required) |
+| **Structured PII** | Deterministic regex + **Verhoeff** (Aadhaar) + **Luhn** (Credit Card) + PAN/Email/Phone/URL | Same (deterministic spans always take priority over NER) |
+| **Contextual NER** | `FastLocalProvider` + `AddressSynthesizer` (`heuristics_only`, **0 MB**, **`< 5 ms`**) | `Xenova/bert-base-NER` (~42 MB quantized ONNX WASM) + `FastLocalProvider` + `AddressSynthesizer` (`hybrid`) |
+| **Intent & Alignment** | `rules_only` weighted intent rules + `NECESSITY_MATRIX` + `scoreSyntacticCues()` (**0 MB**) | Hybrid: rules + `Xenova/all-MiniLM-L6-v2` (~23 MB quantized ONNX WASM) on entity-masked prompts |
+| **Re-identification Risk** | Deterministic quasi-identifier detectors + heuristic combination scorer (**0 MB**, **`< 1 ms`**) | Same deterministic module |
+
+### Why Lightweight Mode Is the Extension Default
+During live Chrome extension testing, eagerly loading `Xenova/all-MiniLM-L6-v2` and `Xenova/bert-base-NER` on popup open or inside the MV3 service worker caused:
+1. Forced ~23–42 MB model fetches on first open.
+2. `CompileError: WebAssembly.instantiateStreaming()` under Manifest V3's strict `script-src 'self'` CSP, and lack of DOM/worker support in MV3 service workers.
+
+Switching the background service worker (`src/background/index.ts`) and popup default (`src/popup/App.tsx`) to `heuristics_only` + `rules_only` keeps scans **instant (`< 5 ms`) and 100% CSP-safe**, while preserving an optional **"Load AI model"** button in the popup for on-demand semantic embeddings.
 
 ---
 
-## 2. Phase 3: Context-Aware Alignment — Why `"weather in bangalore"` Is NOT Masked
+## 3. Feature 3 (Context-Aware Alignment): Why `"weather in bangalore"` Is NOT Masked
 
-Traditional PII tools blindly mask every city or name. Privacy Shield's **Data-Purpose Alignment Engine** (`src/privacy-engine/alignment/`) decides **`KEEP`**, **`PSEUDONYMISE`**, or **`MASK`** per entity based on *whether the AI task genuinely needs that real value*.
+### The Problem Previously
+In Phase 2, every detected `LOCATION` was masked unconditionally (`"What is the weather in [LOCATION]?"`), making the AI unable to answer. Conversely, in Phase 3.5, pure embedding-based intent classification (`Xenova/all-MiniLM-L6-v2`) misclassified entity-heavy and Hinglish prompts as `general_qa` (scoring only **50%** intent accuracy on the 20-prompt held-out set).
 
-### Step-by-Step Trace for `"What is the weather in Bengaluru today?"`
-1. **Entity Detection**: `Bengaluru` is detected as `LOCATION` (sensitivity weight = `0.35`).
-2. **Intent Classification** (`intentClassifier.ts`): Keywords like `weather` classify the task as `local_lookup`.
-3. **Necessity Matrix Prior** (`necessityMatrix.ts`): `NECESSITY_MATRIX['local_lookup']['LOCATION'] = 0.90` (location is essential for a local weather lookup).
-4. **Syntactic Cue Scoring** (`syntacticCues.ts`): Inspects a ~6-token window around `Bengaluru`. The phrase `"weather in"` adds `+0.35` to the neutral `0.50` baseline, giving `cueScore = 0.85`.
-5. **Necessity Score Formula** (`alignmentEngine.ts` in `rules_only` mode):
-   $$\text{necessity} = 0.6 \times \text{matrixPrior} + 0.4 \times \text{cueScore} = 0.6(0.90) + 0.4(0.85) = 0.88$$
-6. **Decision Policy** (`config.ts`):
-   - `necessity (0.88) >= keepMinNecessity (0.65)` and `sensitivityWeight (0.35) <= keepMaxSensitivity (0.60)` $\rightarrow$ **`KEEP`**.
-   - Result: `Bengaluru` stays unmasked so the AI can answer the weather question.
+### How Phase 3.6 + Context Hardening Fixed It
+1. **Entity-Masked Hybrid Intent Classifier** (`src/privacy-engine/alignment/intentClassifier.ts`):
+   - Replaces entities with `[TYPE]` tokens before embedding so names/cities don't wash out task intent, and combines weighted keyword/Hinglish rules with MiniLM similarity (`rules_only` uses the weighted rule bank directly).
+   - Prompts containing `weather`, `weather like`, `raining`, `forecast`, `temperature`, `aqi`, `traffic`, `flights from/to`, `cafes in`, `mausam`, etc. classify as `local_lookup`.
+2. **Intent × Entity Necessity Matrix** (`src/privacy-engine/alignment/necessityMatrix.ts`):
+   - `NECESSITY_MATRIX['local_lookup']['LOCATION'] = 0.90`.
+3. **Syntactic Cue Window** (`src/privacy-engine/alignment/syntacticCues.ts`):
+   - Inspects ~6 tokens before and after the entity.
+   - `"weather in"` adds `+0.35` to the `0.50` neutral baseline $\rightarrow$ `cueScore = 0.85`.
+4. **Necessity Formula & Policy** (`src/privacy-engine/alignment/alignmentEngine.ts`, `config.ts`):
+   - In `rules_only` mode (and in `full` mode after Phase 3.6 ablation showed drift did not help, setting `weights.full.drift = 0`):
+     $$\text{necessity} = 0.6 \times \text{matrixPrior} + 0.4 \times \text{cueScore} = 0.6(0.90) + 0.4(0.85) = 0.88$$
+   - Because `0.88 >= keepMinNecessity (0.65)` and `LOCATION` sensitivity (`0.35`) `<= keepMaxSensitivity (0.60)`, the decision is **`KEEP`**.
 
-### Contrast: Personal Disclosures & High-Sensitivity IDs
-- `"I live in Bengaluru"` $\rightarrow$ negative cue (`"I live in"`, `-0.35`) lowers necessity, so `Bengaluru` is **`PSEUDONYMISE`**d (`<LOCATION_1>`).
-- `AADHAAR`, `CREDIT_CARD`, and `PAN` are in `ALIGNMENT_CONFIG.neverAutoKeep` and are **always `MASK`**ed, even in validation prompts like `"Is ABCDE1234F a valid PAN format?"`.
+### Before vs. After Examples (Feature 3 & Lightweight NER)
+
+| Prompt | Before Fix | After Fix |
+|---|---|---|
+| `"how is the weather in bangalore"` | Missed `bangalore` (lowercase required `[A-Z]`) or masked in generic mode | Detects `LOCATION: bangalore` $\rightarrow$ `local_lookup` $\rightarrow$ **`KEEP`** |
+| `"I am Looking for restaurants in bangalore"` | Falsely tagged `"Looking"` as `PERSON` | Rejects `"Looking"` via `COMMON_NON_PERSON_WORDS`; detects `bangalore` $\rightarrow$ **`KEEP`** |
+| `"I live in bangalore"` | Treated identically to public lookup if missed | Negative cue (`"I live in"`, `-0.35`) $\rightarrow$ **`PSEUDONYMISE`** (`<LOCATION_1>`) |
+| `"My Aadhaar is 2345 6789 0125"` | Misclassified as `PHONE` (12 digits) | `PhoneDetector` rejects Aadhaar format/context $\rightarrow$ not tagged as `PHONE` |
+| `"Is ABCDE1234F a valid PAN?"` | Risk of keeping during validation | `neverAutoKeep` invariant forces **`MASK`** (`dummy value suffices`) |
 
 ---
 
-## 3. Phase 4: Automatic Cross-Platform Replacement (ChatGPT, Claude, Gemini)
+## 4. Phase 4: Automatic Cross-Platform Replacement (ChatGPT, Claude, Gemini)
 
-*(Implemented on branch `phase4`)*
+### Why It Was Added
+Previously, users had to switch to the extension popup, paste their prompt, click Scan, copy sanitized text, paste it into ChatGPT/Claude/Gemini, and paste the AI's reply back to restore `<TYPE_N>` tokens.
 
-Phase 4 protects prompts directly inside **ChatGPT** (`chatgpt.com`), **Claude** (`claude.ai`), and **Gemini** (`gemini.google.com`) without manual copy-paste:
-
-1. **Opt-In Runtime Permissions** (`src/background/siteAccess.ts`):
-   - Uses `optional_host_permissions` (zero host permissions at install).
-   - When the user enables a site in the popup, `chrome.permissions.request()` grants access and `chrome.scripting.registerContentScripts` dynamically registers `guard.js`.
-2. **Submit-Time Only Interception** (`src/content/guard/submitInterceptor.ts` & `src/content/sites/adapters.ts`):
-   - **Never** listens to `input`/`keyup`/`paste` or polls the text box.
+### How Text Is Replaced Automatically Without Manual Copy-Paste
+1. **Opt-In Runtime Host Permissions** (`src/background/siteAccess.ts`):
+   - `public/manifest.json` requests **zero host permissions at install**.
+   - Enabling ChatGPT, Claude, or Gemini in the popup (`SiteProtection.tsx`) requests `optional_host_permissions` via `chrome.permissions.request()` and dynamically registers `guard.js` via `chrome.scripting.registerContentScripts`.
+2. **Submit-Time-Only Interception** (`src/content/guard/submitInterceptor.ts`, `src/content/sites/adapters.ts`):
+   - **Never** reads the composer on keystrokes, `input` events, or timers.
    - Attaches single capture-phase `keydown` (Enter without Shift/IME) and `click` listeners on `document`.
-   - Resolves the main visible composer at event time (`div.ProseMirror`, `[contenteditable="true"]`, `[role="textbox"]`, or `textarea`) so React re-renders never detach the guard.
-3. **Local Background Scan & Pre-Send Banner** (`src/background/index.ts`, `src/content/guard/banner.ts`):
-   - Sends `PRIVACY_SHIELD_GUARD_SCAN` to the MV3 service worker (running in fast `heuristics_only` mode, `< 5 ms`).
-   - Shows an in-page Shadow DOM banner with per-entity decisions (`Keep` / `Pseudonymise` / `Mask`).
-4. **Automatic In-Page Text Replacement & Submission**:
-   - Clicking **Send Protected** calls `applyDecisions()` in a single reverse-order pass, writes `sanitizedText` directly into the page editor via `adapter.writeText(composer, sanitizedText)` (updating ProseMirror/React state and dispatching `input`), waits `40 ms` for the framework to flush, and programmatically triggers Send.
-5. **Automatic AI Reply Restoration** (`src/content/guard/responseRestorer.ts`):
-   - Watches AI response elements and restores `<TYPE_N>` pseudonym tokens back to the original values on screen using the volatile per-tab `LocalSessionPseudonymizer` in background memory.
-   - **Fail-open & visible**: If any step errors, `showFailOpenNotice()` notifies the user and allows normal submission.
+   - Resolves the main visible composer **at event time** (`div.ProseMirror`, `[contenteditable="true"]`, `[role="textbox"]`, or `textarea`) so React re-renders never break the listener.
+3. **Pre-Send Review & Direct DOM Replacement** (`src/content/guard/banner.ts`):
+   - Sends `PRIVACY_SHIELD_GUARD_SCAN` to `src/background/index.ts` (`heuristics_only` mode).
+   - Displays a Shadow DOM pre-send banner where the user can review or toggle `Keep` / `Pseudonymise` / `Mask`.
+   - When the user clicks **Send Protected**, `applyDecisions()` builds `sanitizedText` in a single reverse-order pass, `adapter.writeText(composer, sanitizedText)` updates the editor DOM and dispatches `input` (so ProseMirror/React/Quill state syncs), waits `40 ms`, and programmatically submits.
+4. **Automatic In-Page AI Reply Restoration** (`src/content/guard/responseRestorer.ts`):
+   - A `MutationObserver` watches assistant reply elements and swaps `<TYPE_N>` tokens back to their original values on screen using the volatile per-tab `LocalSessionPseudonymizer` in background memory (cleared automatically when the tab closes).
+   - **Fail-open & visible**: If anything errors, `showFailOpenNotice()` warns the user and lets the message submit normally.
 
 ---
 
-## 4. Phase 5 (Latest): Re-identification (Combination) Risk Module
+## 5. Phase 5 (Latest): Re-identification (Combination) Risk Module
 
-*(Implemented on branch `reid` from `phase3.6-frozen`)*
+### Why It Was Added
+Direct identifiers are not the only way to identify someone. A prompt with **zero direct PII**—such as *"Born on 12 March 1996, pincode 560059, I work as a pharmacist."*—contains three quasi-identifiers that together narrow down a single individual.
 
-### Why It Exists
-Even when a prompt contains **zero direct identifiers** (`PERSON`, `PAN`, `AADHAAR`, `EMAIL`, `PHONE`), combining harmless-looking attributes—such as age, job role, employer, city, date of birth, or pincode—can uniquely narrow down one person.
-
-### How It Works (`src/privacy-engine/reidentification/`)
-1. **Pipeline Position** (`src/privacy-engine/index.ts`):
-   - `assessReidentification(text, entities)` runs inside `PrivacyEngine.scan()` immediately after entity detection (parallel to `AlignmentEngine`) and attaches `ScanResult.reidentification`.
-   - It **never** modifies detected entities, alignment decisions, or `riskAssessment`.
+### Architecture & Scoring (`src/privacy-engine/reidentification/`)
+1. **Non-Intrusive Integration** (`src/privacy-engine/index.ts`):
+   - Runs `assessReidentification(text, entities)` inside `PrivacyEngine.scan()` immediately after entity detection, parallel to `AlignmentEngine`.
+   - Attaches `ScanResult.reidentification` without changing detected entities, alignment decisions, or `riskAssessment`.
 2. **Quasi-Identifier Extraction** (`quasiDetectors.ts`):
-   - Reuses NER entities (`LOCATION`, `ADDRESS`, `ORGANIZATION` with `source: 'entity'`).
-   - Runs pure deterministic regex/keyword detectors (`source: 'pattern'`) for:
-     - `AGE`: English (`"29-year-old"`, `"I am 29"`, `"aged 29"`) and Hinglish (`"meri umar 29 saal hai"`), bounded to `1..120` and ignoring percentages.
+   - **From NER entities**: `LOCATION`, `ADDRESS`, `ORGANIZATION` (`source: 'entity'`).
+   - **From deterministic regex/keyword detectors** (`source: 'pattern'`, exact UTF-16 offsets, never overlapping existing entity spans):
+     - `AGE`: English (`"29-year-old"`, `"I am 29"`, `"aged 29"`) and Hinglish (`"meri umar 29 saal hai"`), bounded `1..120`, ignoring percentages.
      - `DATE_OF_BIRTH`: `"born on 12 March 1996"`, `"DOB 12/03/1996"`, `"born in 1996"`.
-     - `PINCODE`: 6-digit Indian pincodes (`[1-9]\d{5}`) **only** within 50 chars of address/city/pincode cues, and never overlapping `PHONE`/`AADHAAR`/`CREDIT_CARD`.
+     - `PINCODE`: 6-digit Indian pincode (`[1-9]\d{5}`) **only** within 50 chars of address/city/pincode cues (prevents false positives on ticket/order IDs or phone numbers).
      - `JOB_ROLE`: ~85 configurable titles (`data scientist`, `software engineer`, `pharmacist`, `CA`, `doctor`, `lawyer`, etc.).
-     - `GENDER`: explicit demographic framing (`"41-year-old woman"`, `"I am a woman"`, `"gender: female"`, etc.).
-3. **Combination Scoring Formula** (`config.ts`, `scorer.ts`):
-   - Each quasi-identifier kind has a narrowing weight $w_i$ (`DATE_OF_BIRTH: 0.9`, `ADDRESS: 0.85`, `PINCODE: 0.8`, `ORGANIZATION: 0.6`, `RARE_ATTRIBUTE: 0.5`, `JOB_ROLE: 0.4`, `AGE: 0.35`, `LOCATION: 0.3`, `GENDER: 0.1`).
-   - Base score combines weights via:
+     - `GENDER`: explicit demographic framing (`"41-year-old woman"`, `"I am a woman"`, `"gender: female"`).
+3. **Combination Formula & Guardrails** (`config.ts`, `scorer.ts`):
+   - Narrowing weights: `DATE_OF_BIRTH (0.90)`, `ADDRESS (0.85)`, `PINCODE (0.80)`, `ORGANIZATION (0.60)`, `RARE_ATTRIBUTE (0.50)`, `JOB_ROLE (0.40)`, `AGE (0.35)`, `LOCATION (0.30)`, `GENDER (0.10)`.
+   - Complementary combination score + bonus rules (e.g. `ORGANIZATION + LOCATION + JOB_ROLE` adds `+0.12`):
      $$\text{score} = \min\Big(1,\; 1 - \prod_{i}(1 - w_i) + \sum_{\text{matched rules}} \text{bonus}\Big)$$
-     with bonus rules for high-risk combinations (e.g., `ORGANIZATION + LOCATION + JOB_ROLE` adds `+0.12`).
-   - **Guardrails**:
-     - Requires **at least 2 distinct quasi-identifier kinds** before `level` can exceed `'low'`.
-     - `directIdentifierPresent` flags if `PERSON`, `AADHAAR`, `PAN`, `EMAIL`, or `PHONE` is present, without double-counting into `score`.
-     - Explicitly labeled **`"Estimated combination risk (heuristic)"`** (never presented as a probability or formal $k$-anonymity guarantee).
-4. **Leave-One-Out Suggestion & One-Click Masking** (`scorer.ts`, `ScanResultView.tsx`):
-   - Runs leave-one-out counterfactual scoring on each contributing attribute and suggests the single detail whose removal reduces `score` the most.
-   - The popup renders a **Combination risk** card (hidden when `level === 'none'`) with the level badge, contributing chips, plain-English explanation, and a one-click **Mask this detail** button that masks the suggested attribute in `Sanitized text`.
+   - **Thresholds**: `none` ($\le 0.05$ or empty), `low` ($\le 0.59$ or $< 2$ distinct kinds), `medium` ($0.60\text{–}0.79$), `high` ($\ge 0.80$).
+   - **Direct Identifier Flag**: Sets `directIdentifierPresent: true` if `PERSON`, `AADHAAR`, `PAN`, `EMAIL`, or `PHONE` is present, without double-counting into `score`.
+   - **Honest Framing**: Explicitly labeled **`"Estimated combination risk (heuristic)"`** (not a formal $k$-anonymity or census probability).
+4. **Leave-One-Out Suggestion & Popup Card** (`scorer.ts`, `ScanResultView.tsx`):
+   - Computes `score - scoreWithout(item)` for every contributing attribute and recommends masking the single detail that drops risk the most.
+   - The popup renders a **Combination risk** card (hidden when `level === 'none'`) with the level badge, contributing chips, plain-English explanation, and a one-click **Mask this detail** button that masks the suggested detail directly in `Sanitized text`.
+
+### Re-identification Examples (Also Added to Popup `Examples` Dropdown)
+- `"I am a 29-year-old data scientist at RV College of Engineering in Bengaluru."` $\rightarrow$ **`high`** (Age + Job Role + Organization + Location; suggests masking `ORGANIZATION`).
+- `"I live in Bengaluru."` $\rightarrow$ **`low`** (1 distinct kind, capped at `low`).
+- `"My manager at Infosys in Mysuru, a 41-year-old woman, approved my leave."` $\rightarrow$ **`medium`** or **`high`** (Job Role + Age + Gender + Location/Org).
+- `"Born on 12 March 1996, pincode 560059, I work as a pharmacist."` $\rightarrow$ **`high`** (DOB + Pincode + Job Role; 0 direct PII yet high combination risk).
 
 ---
 
-## 5. Test Results, Reliability & Honest Evaluation
+## 6. Verified Accuracy, Reliability & Test Results
 
-All verification on branch `reid` (with `git diff phase3.6-frozen -- src/privacy-engine/alignment/` completely empty):
+All checks below were run on the unified `main` (`d3b3328`) codebase:
 
-- **Full Test Suite (`npm test`)**: **22 test files passed, 104 tests passed** (`0` failures).
-- **Extension Build (`npm run build`)**: Exited with code `0`, producing `./dist/` with no new manifest permissions.
-- **Re-identification Unit, Scorer & Invariant Tests** (`reidentification.test.ts`): **10/10 passed** (monotonicity, determinism, leave-one-out suggestion, UTF-16 offset accuracy after Unicode/Devanagari/emoji, 10,000-char safety, `< 2` distinct kinds capped at `low`).
-- **Held-Out Evaluation (10 prompts, written before tuning, untuned)** (`evaluation.test.ts`):
+- **Full Automated Test Suite (`npm test`)**: **27 / 27 test files passed, 129 / 129 tests passed** (`0` failures).
+- **Production MV3 Build (`npm run build`)**: Exited with code `0`, producing `./dist/` (`popup.html`, `background.js`, `content.js`, `guard.js`, `wasm/`) with no extra manifest permissions.
+- **Phase 3 Alignment Benchmark** (`alignment.benchmark.test.ts` with `MockHashEmbeddingProvider`):
+  - **Overall Entity Decision Accuracy**: **98.5% (`64/65`)**
+  - **Per-Intent**: `100.0%` on 12 of 13 intents (`local_lookup` `7/7`, `summarize` `8/8`, `data_validation` `4/4`, etc.); `80.0%` (`4/5`) on `translate`.
+  - **Per-Entity**: `100.0%` on `PERSON`, `PAN`, `ORGANIZATION`, `EMAIL`, `PHONE`, `ADDRESS`, `URL`, `AADHAAR`, `CREDIT_CARD`; `92.9%` (`13/14`) on `LOCATION`.
+- **Re-identification Unit, Scorer & Invariant Tests** (`reidentification.test.ts`): **10 / 10 passed** (monotonicity, determinism, leave-one-out suggestion, exact UTF-16 offsets after Devanagari + emoji, 10,000-char input safety, `< 2` distinct kinds capped at `low`).
+- **Re-identification Held-Out Evaluation** (`evaluation.test.ts`, 10 prompts written upfront, **untuned**):
   - `TP=5, FP=0, FN=0, TN=5` $\rightarrow$ **Precision: 100.0%, Recall: 100.0%**.
-- **Internal Labelled Evaluation (30 prompts: 10 should-warn, 10 should-not-warn, 10 borderline)**:
+- **Re-identification Internal Labelled Evaluation** (`evaluation.test.ts`, 30 prompts: 10 should-warn, 10 should-not-warn, 10 borderline):
   - `TP=16, FP=2, FN=0, TN=12` $\rightarrow$ **Precision: 88.9%, Recall: 100.0%**.
-  - Wrong cases (both borderline false positives):
+  - **Wrong cases (honest error analysis — both borderline false positives)**:
     1. `"I am a 29-year-old software engineer."` — expected non-warn, got `medium` (`score = 0.61`).
     2. `"A female teacher in Delhi."` — expected non-warn, got `medium` (`score = 0.622`).
-- **Phase 3 Alignment Benchmark** (`alignment.benchmark.test.ts`, `MockHashEmbeddingProvider`): **98.5% (`64/65`)** overall entity decision accuracy (`100.0%` on `local_lookup`).
 
 ---
 
-## 6. What Makes Privacy Shield Novel
+## 7. What Makes Privacy Shield Novel
 
-1. **Task-Aware Selective Redaction (Utility + Privacy)**: Instead of breaking AI prompts by masking every city or organization, Privacy Shield preserves task-necessary context (like `"Bengaluru"` for weather) while still enforcing strict `neverAutoKeep` invariants on high-sensitivity IDs (`AADHAAR`, `PAN`, `CREDIT_CARD`).
-2. **100% Local-First MV3 Architecture**: Zero servers, zero telemetry, optional per-site host permissions, submit-time-only inspection (no keystroke logging), and volatile in-memory pseudonym restoration inside AI chat pages.
-3. **Combination / Quasi-Identifier Risk with Counterfactual Advice**: Detects indirect re-identification risk even when zero direct PII is present, explains *why* the attributes combine, and recommends the single highest-impact detail to mask via leave-one-out scoring.
-4. **Honest, Transparent Heuristics**: Every decision is accompanied by a human-readable reason, and combination risk is explicitly surfaced as an explainable heuristic estimate rather than an overstated statistical guarantee.
+1. **Task-Aware Selective Privacy (Utility + Protection)**: Preserves task-necessary context (`"Bengaluru"` for weather) while enforcing strict `neverAutoKeep` invariants on high-sensitivity IDs (`AADHAAR`, `PAN`, `CREDIT_CARD`).
+2. **100% Local-First MV3 Architecture with Live DOM Guard**: Zero servers, zero telemetry, optional per-site host permissions, submit-time-only scanning, and automatic in-page reply restoration inside ChatGPT, Claude, and Gemini.
+3. **Quasi-Identifier Combination Risk with Counterfactual Advice**: Detects indirect re-identification even with zero direct PII, explains *why* attributes combine, and gives a one-click leave-one-out **Mask this detail** action.
+4. **Honest, Bounded Engineering**: Every decision is explainable, lightweight mode runs in `< 5 ms` with `0 MB` forced downloads, and heuristic scores are transparently labeled rather than overstated as formal $k$-anonymity.
