@@ -103,15 +103,24 @@ In **Phase 3**, Privacy Shield moves beyond binary "redact everything" detection
 
 ---
 
+## Phase 4 — Opt-In Submit-Time Protection (ChatGPT, Claude, Gemini)
+
+In **Phase 4**, Privacy Shield adds an opt-in, per-site submit-time guard for `chatgpt.com`, `claude.ai`, and `gemini.google.com`:
+- **Optional Host Permissions**: Zero host permissions are requested at install. Enabling a site in **Site Protection (Send Guard)** requests permission only for that domain and injects `guard.js` immediately (no reload required).
+- **Submit-Time Only**: Composer text is read **only** when you press **Enter** (without `Shift` or IME composition) or click **Send** — never on keystrokes, input, or paste.
+- **Shadow-DOM Pre-Send Banner**: Shows detected task, entity decisions (`Keep` / `Pseudonymise` / `Mask`), `Why?` reasons, per-entity overrides, and **Send protected** / **Send original** / **Cancel**.
+- **In-Page Local Restore**: `responseRestorer.ts` watches only the assistant response container and restores `<PERSON_1>`-style tokens locally by walking text nodes (no `innerHTML`).
+- **Fail-Open**: Any selector change, timeout (>3s), or error lets the original message send with a non-blocking notice.
+
+---
+
 ## What is Intentionally NOT Implemented Yet
 
 To adhere to deliberate architectural staging, the following components belong to later phases and are intentionally deferred:
 
 | Feature | Deferred Phase | Rationale |
 |---|---|---|
-| **Continuous Keystroke Interception** | Phase 4 | Scanning is strictly user-triggered to avoid keylogger-like risks. |
-| **Automated DOM Mutation on AI Sites** | Phase 4 | Requires mature alignment to avoid breaking third-party chat interfaces. |
-| **Encrypted Persistent Vault** | Phase 5 | In Phases 1–3, pseudonymization mappings remain in volatile memory for strict security. |
+| **Encrypted Persistent Vault** | Phase 5 | In Phases 1–4, pseudonymization mappings remain in volatile memory for strict security (lost on browser restart or worker eviction). |
 
 ---
 

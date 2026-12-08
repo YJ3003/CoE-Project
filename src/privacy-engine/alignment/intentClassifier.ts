@@ -17,14 +17,14 @@ interface WeightedPattern {
 
 const INTENT_RULE_BANK: Record<TaskIntent, WeightedPattern[]> = {
   data_validation: [
-    { pattern: /\b(valid(?:ate)?|format\s+of|check\s+if(?:\s+this)?|verify|checksum|syntax)\b/i, weight: 0.75 },
-    { pattern: /\b(check\s+this|properly\s+formatted|valid\s+(?:pan|aadhaar|email|phone|url|card))\b/i, weight: 0.8 },
+    { pattern: /\b(valid(?:ate)?|format\s+of|check\s+(?:if|whether)(?:\s+this)?|verify|checksum|syntax)\b/i, weight: 0.75 },
+    { pattern: /\b(check\s+this|is\s+(?:this|it)\s+(?:a\s+)?valid|properly\s+formatted|valid\s+(?:pan|aadhaar|email|phone|url|card))\b/i, weight: 0.8 },
     { pattern: /\b(check\s+karo|valid\s+hai(?:\s+ya\s+nahi)?)\b/i, weight: 0.85 },
   ],
   local_lookup: [
-    { pattern: /\b(weather|temperature|forecast|near\s+me|how\s+far|distance\s+(?:to|from|between)|directions?\s+to|route\s+to)\b/i, weight: 0.85 },
-    { pattern: /\b(hotels?\s+in|restaurants?\s+in|coffee\s+shops?\s+near|current\s+local\s+time|time\s+in|weekend\s+trip\s+ideas?\s+near)\b/i, weight: 0.85 },
-    { pattern: /\b(weather\s+kaisa\s+hai|weather\s+batao|distance\s+kitna\s+hai|kitna\s+door\s+hai|route\s+batao|batao)\b/i, weight: 0.75 },
+    { pattern: /\b(weather(?:\s+like)?|temperature|forecast|raining|rain\s+in|aqi|pollution|humidity|climate|traffic\s+(?:in|near|on)|near\s+me|how\s+far|distance\s+(?:to|from|between)|directions?\s+to|route\s+to)\b/i, weight: 0.85 },
+    { pattern: /\b(hotels?\s+in|restaurants?\s+in|cafes?\s+in|coffee\s+shops?\s+near|places\s+to\s+visit|things\s+to\s+do|tourist\s+(?:places|spots|attractions)|cost\s+of\s+living|rent\s+in|flights?\s+(?:to|from)|trains?\s+(?:to|from)|bus(?:es)?\s+(?:to|from)|metro\s+(?:in|to|from)|current\s+local\s+time|time\s+in|timezone|sunrise|sunset|pin\s*code\s+of|pincode\s+of|zip\s*code\s+of|weekend\s+trip\s+(?:ideas?|to)\s*(?:near)?)\b/i, weight: 0.85 },
+    { pattern: /\b(weather\s+kaisa\s+hai|weather\s+batao|mausam|distance\s+kitna\s+hai|kitna\s+door\s+hai|route\s+batao|kahan\s+hai|batao)\b/i, weight: 0.75 },
   ],
   summarize: [
     { pattern: /\b(summari[sz]e|summary|tl;?dr|shorten|condense|key\s+takeaways|key\s+advantages)\b/i, weight: 0.85 },

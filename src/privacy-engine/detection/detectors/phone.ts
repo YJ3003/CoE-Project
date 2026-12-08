@@ -106,6 +106,22 @@ export class PhoneDetector implements Detector {
       return false;
     }
 
+    // Exclude 12-digit Aadhaar-like numbers (4-4-4 format or bare 12 digits without +/00 or 91[6-9] prefix)
+    if (digitCount === 12 && !raw.startsWith('+') && !raw.startsWith('00')) {
+      if (/^\d{4}[\s-]\d{4}[\s-]\d{4}$/.test(raw)) {
+        return false;
+      }
+      if (!/^91[6-9]\d{9}$/.test(digitsOnly)) {
+        return false;
+      }
+    }
+
+    // Exclude numbers explicitly introduced as Aadhaar / UIDAI
+    const widerPrefix = fullText.slice(Math.max(0, start - 30), start);
+    if (/\b(?:aadhaar|aadhar|uidai)\b/i.test(widerPrefix)) {
+      return false;
+    }
+
     // Exclude date patterns (e.g. 2026-10-15 or 15-10-2026)
     if (/^\d{4}[-/.]\d{2}[-/.]\d{2}$/.test(raw) || /^\d{2}[-/.]\d{2}[-/.]\d{4}$/.test(raw)) {
       return false;

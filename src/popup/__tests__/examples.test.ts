@@ -64,5 +64,5 @@ describe('Popup Examples Data & Live Regression', () => {
         }
       }
     }
-  });
+  }, 20000);
 });

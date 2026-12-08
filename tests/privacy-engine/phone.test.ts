@@ -50,6 +50,8 @@ describe('PhoneDetector', () => {
       'IP address 192.168.1.1 is local.',
       'Sequential dummy digits: 1234567890',
       'All repeating digits: 0000000000 or 9999999999',
+      'Aadhaar 1234 5678 9012 should not be phone.',
+      'My Aadhaar is 2345 6789 0125.',
     ];
 
     for (const testCase of negativeCases) {
