@@ -2,11 +2,14 @@ import { DetectedEntity, PiiType } from './entity';
 import { MaskingOptions, SanitizationResult } from './anonymizer';
 import { RiskAssessment } from './risk';
 import { ContextAnalysis } from './context';
+import { AlignmentResult, EmbeddingProvider } from '../alignment/types';
 
 export interface ScanOptions {
   masking?: MaskingOptions;
   enabledTypes?: PiiType[];
   contextMetadata?: Record<string, unknown>;
+  embeddingProvider?: EmbeddingProvider;
+  runAlignment?: boolean;
 }
 
 export interface ScanResult {
@@ -19,6 +22,7 @@ export interface ScanResult {
   riskAssessment: RiskAssessment;
   contextAnalysis?: ContextAnalysis;
   sanitization: SanitizationResult;
+  alignment?: AlignmentResult;
   durationMs: number;
   timestamp: string;
 }

@@ -24,6 +24,7 @@ Privacy Shield is a privacy-first browser extension designed to protect your sen
   * Sensitive Web URLs (Flags authentication tokens and credentials in links)
 - Instant Local Masking: Choose between standard `[TYPE]`, descriptive `[REDACTED: TYPE]`, or indexed `[TYPE_1]` tokens.
 - Reversible In-Memory Pseudonymisation: Scoped tokens with local volatile restoration without storing sensitive mappings to disk.
+- Phase 3 Data-Purpose Alignment: Evaluates whether each detected entity is needed for the user's inferred task (`Keep`, `Pseudonymise`, or `Mask`) with a one-time ~23MB local model download (`Xenova/all-MiniLM-L6-v2` from Hugging Face CDN, cached in browser CacheStorage; permissions remain unchanged).
 - Non-Intrusive Design: Scanning is strictly triggered by user action — no continuous background keylogging.
 
 ---

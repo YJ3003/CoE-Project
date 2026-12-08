@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
-import { Copy, Check, AlertTriangle, CheckCircle2 } from 'lucide-react';
-import { DetectedEntity, ScanResult } from '../../privacy-engine/types';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Copy, Check, AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, RotateCw } from 'lucide-react';
+import { applyDecisions, defaultPrivacyEngine } from '../../privacy-engine';
+import { AlignmentDecision, DetectedEntity, ScanResult, TaskIntent } from '../../privacy-engine/types';
 
 interface ScanResultViewProps {
   result: ScanResult;
+  onSessionCreated?: (sessionId: string | null) => void;
 }
 
 const TYPE_DISPLAY_NAMES: Record<string, string> = {
@@ -19,7 +21,30 @@ const TYPE_DISPLAY_NAMES: Record<string, string> = {
   ORGANIZATION: 'Organization',
 };
 
-// Formats sensitive values into clean, professional previews matching the Phase 2 specification
+const INTENT_LABELS: Record<TaskIntent, string> = {
+  summarize: 'Summarize document',
+  rewrite_edit: 'Rewrite / edit text',
+  translate: 'Translate text',
+  code_debug: 'Debug code',
+  resume_career: 'Resume / career',
+  email_draft: 'Draft email',
+  medical_query: 'Medical query',
+  legal_query: 'Legal query',
+  financial_calc: 'Financial calculation',
+  local_lookup: 'Local / geo lookup',
+  form_filling: 'Form filling',
+  data_validation: 'Data validation',
+  general_qa: 'General Q&A',
+};
+
+const DECISION_ORDER: AlignmentDecision[] = ['KEEP', 'PSEUDONYMISE', 'MASK'];
+
+const DECISION_LABELS: Record<AlignmentDecision, string> = {
+  KEEP: 'Keep',
+  PSEUDONYMISE: 'Pseudonymise',
+  MASK: 'Mask',
+};
+
 function formatMaskedPreview(entity: DetectedEntity): string {
   const val = entity.value.trim();
 
@@ -28,7 +53,6 @@ function formatMaskedPreview(entity: DetectedEntity): string {
     case 'ADDRESS':
     case 'LOCATION':
     case 'ORGANIZATION':
-      // Clear, concise display as requested in Phase 2
       return val;
 
     case 'EMAIL': {
@@ -83,12 +107,69 @@ function formatMaskedPreview(entity: DetectedEntity): string {
   }
 }
 
-export const ScanResultView: React.FC<ScanResultViewProps> = ({ result }) => {
+export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessionCreated }) => {
   const [copied, setCopied] = useState(false);
+  const [overrides, setOverrides] = useState<Record<string, AlignmentDecision>>({});
+  const [expandedReasons, setExpandedReasons] = useState<Record<string, boolean>>({});
+  const [aiOutputText, setAiOutputText] = useState('');
+  const [restoredText, setRestoredText] = useState<string | null>(null);
+
+  useEffect(() => {
+    setOverrides({});
+    setExpandedReasons({});
+    setAiOutputText('');
+    setRestoredText(null);
+  }, [result]);
+
+  const alignmentById = useMemo(() => {
+    const map = new Map<string, { decision: AlignmentDecision; reason: string }>();
+    if (result.alignment) {
+      for (const item of result.alignment.perEntity) {
+        map.set(item.entityId, { decision: item.decision, reason: item.reason });
+      }
+    }
+    return map;
+  }, [result.alignment]);
+
+  const effectiveDecisions = useMemo(() => {
+    const map: Record<string, AlignmentDecision> = {};
+    for (const entity of result.entities) {
+      map[entity.id] =
+        overrides[entity.id] ?? alignmentById.get(entity.id)?.decision ?? 'MASK';
+    }
+    return map;
+  }, [result.entities, overrides, alignmentById]);
+
+  const applied = useMemo(() => {
+    if (!result.hasPii || result.entities.length === 0) {
+      return null;
+    }
+    return applyDecisions(
+      result.originalText,
+      result.entities,
+      effectiveDecisions,
+      defaultPrivacyEngine.getPseudonymizer()
+    );
+  }, [result, effectiveDecisions]);
+
+  useEffect(() => {
+    onSessionCreated?.(applied?.sessionId ?? null);
+  }, [applied?.sessionId, onSessionCreated]);
+
+  const residualRisk = useMemo(() => {
+    if (!result.hasPii || result.entities.length === 0) {
+      return result.riskAssessment.residualRisk;
+    }
+    return defaultPrivacyEngine
+      .getRiskEngine()
+      .computeResidualRisk(result.entities, effectiveDecisions);
+  }, [result, effectiveDecisions]);
+
+  const displaySanitizedText = applied?.sanitizedText ?? result.sanitizedText;
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(result.sanitizedText);
+      await navigator.clipboard.writeText(displaySanitizedText);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
@@ -96,7 +177,22 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result }) => {
     }
   };
 
-  // Safe state: No PII found
+  const toggleDecision = (entityId: string) => {
+    const current = effectiveDecisions[entityId] ?? 'MASK';
+    const next = DECISION_ORDER[(DECISION_ORDER.indexOf(current) + 1) % DECISION_ORDER.length];
+    setOverrides((prev) => ({ ...prev, [entityId]: next }));
+  };
+
+  const toggleReason = (entityId: string) => {
+    setExpandedReasons((prev) => ({ ...prev, [entityId]: !prev[entityId] }));
+  };
+
+  const handleRestore = () => {
+    if (!applied?.sessionId || !aiOutputText.trim()) return;
+    const restored = defaultPrivacyEngine.depseudonymize(aiOutputText, applied.sessionId);
+    setRestoredText(restored);
+  };
+
   if (!result.hasPii || result.entities.length === 0) {
     return (
       <div className="ps-clean-state">
@@ -111,6 +207,8 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result }) => {
 
   const count = result.entities.length;
   const countLabel = count === 1 ? '1 sensitive item found' : `${count} sensitive items found`;
+  const rawPct = Math.round(result.riskAssessment.overallScore * 100);
+  const resPct = Math.round((residualRisk?.overallScore ?? 0) * 100);
 
   return (
     <div className="ps-results">
@@ -120,26 +218,87 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result }) => {
         <span className="ps-alert-text">{countLabel}</span>
       </div>
 
-      {/* Concise entities list */}
+      {/* Detected Task & Source/Confidence Mode */}
+      {result.alignment && (
+        <div className="ps-task-bar">
+          <span className="ps-task-label">
+            Task: {INTENT_LABELS[result.alignment.intent] ?? result.alignment.intent}
+          </span>
+          <span className="ps-task-mode" title="Intent classification source & confidence">
+            {result.alignment.intentSource ?? result.alignment.mode} ·{' '}
+            {Math.round(result.alignment.intentConfidence * 100)}%
+          </span>
+        </div>
+      )}
+
+      {/* Before / After Risk Meter */}
+      <div className="ps-risk-meter">
+        <div className="ps-risk-row">
+          <span className="ps-risk-label">Raw risk: {rawPct}% ({result.riskAssessment.level})</span>
+          <span className="ps-risk-label ps-risk-after">
+            After: {resPct}% ({residualRisk?.level ?? 'safe'})
+          </span>
+        </div>
+        <div className="ps-risk-track">
+          <div className="ps-risk-fill-raw" style={{ width: `${rawPct}%` }} />
+          <div className="ps-risk-fill-after" style={{ width: `${resPct}%` }} />
+        </div>
+      </div>
+
+      {/* Entities list with per-entity decision toggle + Why? */}
       <div className="ps-entity-table">
-        {result.entities.map((entity) => (
-          <div key={entity.id} className="ps-entity-row">
-            <span className="ps-entity-type">
-              {TYPE_DISPLAY_NAMES[entity.type] || entity.type}
-            </span>
-            <span className="ps-entity-value">
-              {formatMaskedPreview(entity)}
-            </span>
-          </div>
-        ))}
+        {result.entities.map((entity) => {
+          const decision = effectiveDecisions[entity.id] ?? 'MASK';
+          const reason =
+            alignmentById.get(entity.id)?.reason ??
+            'Masked by default privacy policy.';
+          const isExpanded = Boolean(expandedReasons[entity.id]);
+
+          return (
+            <div key={entity.id} className="ps-entity-item">
+              <div className="ps-entity-row">
+                <div className="ps-entity-left">
+                  <span className="ps-entity-type">
+                    {TYPE_DISPLAY_NAMES[entity.type] || entity.type}
+                  </span>
+                  <span className="ps-entity-value">
+                    {formatMaskedPreview(entity)}
+                  </span>
+                </div>
+
+                <div className="ps-entity-actions">
+                  <button
+                    type="button"
+                    className={`ps-decision-badge ps-decision-${decision.toLowerCase()}`}
+                    onClick={() => toggleDecision(entity.id)}
+                    title="Click to override decision (Keep / Pseudonymise / Mask)"
+                  >
+                    {DECISION_LABELS[decision]}
+                  </button>
+                  <button
+                    type="button"
+                    className="ps-why-btn"
+                    onClick={() => toggleReason(entity.id)}
+                    aria-expanded={isExpanded}
+                  >
+                    <span>Why?</span>
+                    {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                  </button>
+                </div>
+              </div>
+
+              {isExpanded && (
+                <div className="ps-entity-reason">{reason}</div>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       {/* Sanitized Text section */}
       <div className="ps-sanitized-section">
         <div className="ps-section-heading">Sanitized text</div>
-        <div className="ps-sanitized-box">
-          {result.sanitizedText}
-        </div>
+        <div className="ps-sanitized-box">{displaySanitizedText}</div>
       </div>
 
       {/* Primary copy button */}
@@ -160,6 +319,32 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result }) => {
           </>
         )}
       </button>
+
+      {/* Restore AI Output (shown when at least one entity is pseudonymised) */}
+      {applied?.sessionId && (
+        <div className="ps-restore-section">
+          <div className="ps-section-heading">Restore AI output</div>
+          <textarea
+            className="ps-restore-input"
+            rows={2}
+            placeholder="Paste AI response containing <TYPE_1> tokens..."
+            value={aiOutputText}
+            onChange={(e) => setAiOutputText(e.target.value)}
+          />
+          <button
+            type="button"
+            className="ps-btn-secondary ps-restore-btn"
+            onClick={handleRestore}
+            disabled={!aiOutputText.trim()}
+          >
+            <RotateCw size={12} />
+            <span>Restore</span>
+          </button>
+          {restoredText !== null && (
+            <div className="ps-sanitized-box">{restoredText}</div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

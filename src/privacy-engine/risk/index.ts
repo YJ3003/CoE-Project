@@ -1,4 +1,6 @@
-import { ContextAnalysis, DetectedEntity, PrivacyAction, RiskAssessment, RiskEngine, RiskFactor, RiskLevel } from '../types';
+import { ContextAnalysis, DetectedEntity, PrivacyAction, ResidualRiskAssessment, RiskAssessment, RiskEngine, RiskFactor, RiskLevel } from '../types';
+import { AlignmentDecision, AlignmentResult } from '../alignment/types';
+import { getEntitySensitivityWeight } from '../alignment/alignmentEngine';
 
 /**
  * Baseline Risk Engine (Phase 1 Foundation)
@@ -9,7 +11,11 @@ export class BaselineRiskEngine implements RiskEngine {
   readonly id = 'baseline-risk-engine';
   readonly name = 'Baseline Privacy Risk Engine';
 
-  assess(entities: DetectedEntity[], context?: ContextAnalysis): RiskAssessment {
+  assess(
+    entities: DetectedEntity[],
+    context?: ContextAnalysis,
+    alignment?: AlignmentResult
+  ): RiskAssessment {
     if (entities.length === 0) {
       return {
         overallScore: 0.0,
@@ -17,6 +23,14 @@ export class BaselineRiskEngine implements RiskEngine {
         recommendedAction: 'allow',
         riskFactors: [],
         reasons: ['No personal or sensitive information detected.'],
+        residualRisk: alignment
+          ? {
+              overallScore: 0.0,
+              level: 'safe',
+              remainingExposedCount: 0,
+              summary: 'No sensitive entities to expose.',
+            }
+          : undefined,
         evaluatedAt: new Date().toISOString(),
       };
     }
@@ -183,13 +197,84 @@ export class BaselineRiskEngine implements RiskEngine {
       reasons.push('Elevated recommendation because destination is an external public AI.');
     }
 
+    const residualRisk = alignment
+      ? this.computeResidualRisk(entities, alignment)
+      : undefined;
+
     return {
       overallScore,
       level,
       recommendedAction,
       riskFactors,
       reasons,
+      residualRisk,
       evaluatedAt: new Date().toISOString(),
+    };
+  }
+
+  /**
+   * Compute residual risk after applying Phase 3 alignment decisions (KEEP / PSEUDONYMISE / MASK).
+   */
+  computeResidualRisk(
+    entities: DetectedEntity[],
+    alignmentOrMap: AlignmentResult | Record<string, AlignmentDecision>
+  ): ResidualRiskAssessment {
+    if (entities.length === 0) {
+      return {
+        overallScore: 0.0,
+        level: 'safe',
+        remainingExposedCount: 0,
+        summary: 'No sensitive entities detected.',
+      };
+    }
+
+    const decisionMap: Record<string, AlignmentDecision> =
+      'perEntity' in alignmentOrMap
+        ? Object.fromEntries(alignmentOrMap.perEntity.map((p) => [p.entityId, p.decision]))
+        : alignmentOrMap;
+
+    let maxResidual = 0;
+    let remainingExposedCount = 0;
+    let nonMaskedCount = 0;
+
+    for (const entity of entities) {
+      const decision = decisionMap[entity.id] ?? 'MASK';
+      const baseWeight = getEntitySensitivityWeight(entity);
+
+      if (decision === 'KEEP') {
+        remainingExposedCount++;
+        nonMaskedCount++;
+        maxResidual = Math.max(maxResidual, baseWeight);
+      } else if (decision === 'PSEUDONYMISE') {
+        nonMaskedCount++;
+        // Reversible session tokens greatly reduce exposure (only structural/contextual linkability remains)
+        maxResidual = Math.max(maxResidual, baseWeight * 0.15);
+      }
+      // MASK contributes 0 residual risk
+    }
+
+    const volumeMultiplier =
+      nonMaskedCount > 0 ? Math.min(1.0, 1.0 + (nonMaskedCount - 1) * 0.05) : 1.0;
+    const residualScore = Math.min(1.0, Number((maxResidual * volumeMultiplier).toFixed(2)));
+
+    let level: RiskLevel = 'safe';
+    if (residualScore >= 0.85) level = 'critical';
+    else if (residualScore >= 0.65) level = 'high';
+    else if (residualScore >= 0.35) level = 'medium';
+    else if (residualScore > 0) level = 'low';
+
+    const summary =
+      remainingExposedCount === 0 && nonMaskedCount === 0
+        ? 'All sensitive entities are masked.'
+        : remainingExposedCount === 0
+        ? 'All sensitive values are masked or pseudonymised.'
+        : `${remainingExposedCount} necessary low-risk ${remainingExposedCount === 1 ? 'entity' : 'entities'} kept.`;
+
+    return {
+      overallScore: residualScore,
+      level,
+      remainingExposedCount,
+      summary,
     };
   }
 }

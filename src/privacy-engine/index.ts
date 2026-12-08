@@ -1,6 +1,8 @@
 import {
+  AlignmentResult,
   DetectedEntity,
   Detector,
+  EmbeddingProvider,
   MaskingOptions,
   PiiType,
   PseudonymizationResult,
@@ -12,12 +14,18 @@ import { MaskingEngine } from './anonymization/masking';
 import { LocalSessionPseudonymizer } from './anonymization/pseudonymizer';
 import { BaselineContextAnalyzer } from './context';
 import { BaselineRiskEngine } from './risk';
+import { AlignmentEngine } from './alignment/alignmentEngine';
 
 export * from './types';
 export * from './detection';
 export * from './anonymization';
 export * from './context';
 export * from './risk';
+export * from './alignment';
+
+export interface PrivacyEngineOptions {
+  embeddingProvider?: EmbeddingProvider;
+}
 
 export class PrivacyEngine {
   private registry: DetectionRegistry;
@@ -25,13 +33,33 @@ export class PrivacyEngine {
   private pseudonymizer: LocalSessionPseudonymizer;
   private contextAnalyzer: BaselineContextAnalyzer;
   private riskEngine: BaselineRiskEngine;
+  private alignmentEngine: AlignmentEngine;
+  private embeddingProvider?: EmbeddingProvider;
 
-  constructor() {
+  constructor(options: PrivacyEngineOptions = {}) {
     this.registry = new DetectionRegistry();
     this.maskingEngine = new MaskingEngine();
     this.pseudonymizer = new LocalSessionPseudonymizer();
     this.contextAnalyzer = new BaselineContextAnalyzer();
     this.riskEngine = new BaselineRiskEngine();
+    this.alignmentEngine = new AlignmentEngine();
+    this.embeddingProvider = options.embeddingProvider;
+  }
+
+  setEmbeddingProvider(provider?: EmbeddingProvider): void {
+    this.embeddingProvider = provider;
+  }
+
+  getEmbeddingProvider(): EmbeddingProvider | undefined {
+    return this.embeddingProvider;
+  }
+
+  getPseudonymizer(): LocalSessionPseudonymizer {
+    return this.pseudonymizer;
+  }
+
+  getRiskEngine(): BaselineRiskEngine {
+    return this.riskEngine;
   }
 
   /**
@@ -47,13 +75,20 @@ export class PrivacyEngine {
     // 2. Context Analysis (structural destination context)
     const contextAnalysis = await this.contextAnalyzer.analyzeContext(text, options.contextMetadata);
 
-    // 3. Risk Assessment
-    const riskAssessment = this.riskEngine.assess(entities, contextAnalysis);
+    // 3. Optional Phase 3 Data-Purpose Alignment (when EmbeddingProvider is configured or runAlignment is true)
+    const activeEmbedder = options.embeddingProvider ?? this.embeddingProvider;
+    let alignment: AlignmentResult | undefined;
+    if (activeEmbedder || options.runAlignment) {
+      alignment = await this.alignmentEngine.align(text, entities, contextAnalysis, activeEmbedder);
+    }
 
-    // 4. Sanitization / Masking
+    // 4. Risk Assessment (raw + residual risk when alignment is present)
+    const riskAssessment = this.riskEngine.assess(entities, contextAnalysis, alignment);
+
+    // 5. Sanitization / Masking
     const sanitization = this.maskingEngine.mask(text, entities, options.masking);
 
-    // 5. Aggregate statistics
+    // 6. Aggregate statistics
     const entityCountsByType: Record<string, number> = {};
     for (const entity of entities) {
       entityCountsByType[entity.type] = (entityCountsByType[entity.type] || 0) + 1;
@@ -71,6 +106,7 @@ export class PrivacyEngine {
       riskAssessment,
       contextAnalysis,
       sanitization,
+      alignment,
       durationMs,
       timestamp: new Date().toISOString(),
     };

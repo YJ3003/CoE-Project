@@ -71,16 +71,47 @@ export interface NerConfidenceThresholds {
 
 ---
 
+## Phase 3 — Data–Purpose Alignment (Necessity-by-Ablation)
+
+In **Phase 3**, Privacy Shield moves beyond binary "redact everything" detection by evaluating **whether the user's inferred task actually needs each entity's real value**. Every detected entity is assigned one of three decisions: **`KEEP`**, **`PSEUDONYMISE`**, or **`MASK`**.
+
+### How Necessity Is Computed
+1. **Intent Classification (`intentPrototypes.ts`, `alignmentEngine.ts`)**:
+   - The prompt is embedded using quantized `Xenova/all-MiniLM-L6-v2` (~23MB ONNX INT8 via `@xenova/transformers` WASM) and compared via cosine similarity against 13 cached intent prototypes (`summarize`, `rewrite_edit`, `translate`, `code_debug`, `resume_career`, `email_draft`, `medical_query`, `legal_query`, `financial_calc`, `local_lookup`, `form_filling`, `data_validation`, `general_qa`).
+   - Softmax confidence below `0.35` falls back to `general_qa`.
+2. **Necessity-by-Ablation Drift (`ablationScorer.ts`)**:
+   - For each entity (capped at 12 per prompt), a single-entity ablated variant is constructed with `[TYPE]` replacing only that entity.
+   - Original + variants are batch-embedded in **one** `embed()` call, and semantic drift `1 - cosine(original, variant)` is normalized per prompt.
+3. **Combined Necessity Score**:
+   - **Full mode**: `necessity = 0.5 * drift + 0.3 * matrixPrior + 0.2 * cueScore`
+   - **Rules-only fallback mode** (while the ~23MB model loads or when offline): `necessity = 0.6 * matrixPrior + 0.4 * cueScore`
+   - `matrixPrior` comes from the configurable `NECESSITY_MATRIX` (`necessityMatrix.ts`), and `cueScore` comes from a ~6-token regex cue window (`syntacticCues.ts`).
+
+### Configurable Decision Policy (`src/privacy-engine/alignment/config.ts`)
+- **`neverAutoKeep`**: `['AADHAAR', 'CREDIT_CARD', 'PAN']` — high-sensitivity financial and government IDs are **never** automatically kept, even for validation questions (e.g., *"Is ABCDE1234F a valid PAN format?"* → `MASK` with an explanation that a dummy value suffices).
+- **Exposure Risk**: `exposureRisk = sensitivityWeight * (1 - necessity) * destinationMultiplier`
+- **Thresholds (`ALIGNMENT_CONFIG.thresholds`)**:
+  - `KEEP`: `necessity >= 0.65`, entity not in `neverAutoKeep`, and `sensitivityWeight <= 0.60`
+  - `PSEUDONYMISE`: `necessity >= 0.35` or entity is `PERSON` / `ORGANIZATION` / `LOCATION` / `ADDRESS` (reversible in-memory `<TYPE_N>` token)
+  - `MASK`: otherwise (`[TYPE]`)
+- **Residual Risk**: The risk engine computes both raw risk and **residual risk** after applying the recommended (or user-overridden) decisions.
+
+### Known Limitations & Honest Benchmark Disclaimer
+1. **Embedding Drift Is a Proxy, Not Formal Proof**: Semantic similarity shift approximates whether a task depends on an entity, and can be influenced by token length or phrasing.
+2. **Multilingual / Hinglish Prompts**: Prompts mixing Hindi/regional languages with English may have lower prototype similarity and gracefully degrade to `rules_only` / `general_qa` confidence.
+3. **Internal Benchmark Disclaimer**: Phase 3 is evaluated on an internal 42-prompt labelled dataset (`src/privacy-engine/alignment/__tests__/alignment.benchmark.test.ts`) using a deterministic mock embedder for CI. This is an internal engineering evaluation, not a scientifically validated academic benchmark.
+
+---
+
 ## What is Intentionally NOT Implemented Yet
 
 To adhere to deliberate architectural staging, the following components belong to later phases and are intentionally deferred:
 
 | Feature | Deferred Phase | Rationale |
 |---|---|---|
-| **Data–Purpose Alignment Engine** | Phase 3 | Requires comparing detected entities against inferred user prompt objectives. |
 | **Continuous Keystroke Interception** | Phase 4 | Scanning is strictly user-triggered to avoid keylogger-like risks. |
 | **Automated DOM Mutation on AI Sites** | Phase 4 | Requires mature alignment to avoid breaking third-party chat interfaces. |
-| **Encrypted Persistent Vault** | Phase 5 | In Phase 2, pseudonymization mappings remain in volatile memory for strict security. |
+| **Encrypted Persistent Vault** | Phase 5 | In Phases 1–3, pseudonymization mappings remain in volatile memory for strict security. |
 
 ---
 

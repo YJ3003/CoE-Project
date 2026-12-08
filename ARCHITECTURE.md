@@ -78,9 +78,20 @@ src/
     │   ├── utils/
     │   │   └── overlap.ts       # Deterministic span overlap resolution
     │   └── registry.ts          # Extensible detector registry
+    ├── alignment/                 # Data-Purpose Alignment (Phase 3: Necessity-by-Ablation)
+    │   ├── types.ts             # TaskIntent, AlignmentDecision, EmbeddingProvider
+    │   ├── config.ts            # Exported thresholds, weights, neverAutoKeep, multipliers
+    │   ├── intentPrototypes.ts  # 13 task intents + cached prototype embeddings
+    │   ├── necessityMatrix.ts   # Configurable intent × entityType prior table
+    │   ├── syntacticCues.ts     # ~6-token regex cue scorer around entity spans
+    │   ├── ablationScorer.ts    # Single-pass batch embedding drift scorer
+    │   ├── alignmentEngine.ts   # Intent classifier, necessity combiner & decision policy
+    │   ├── transformersEmbeddingProvider.ts # Lazy Xenova/all-MiniLM-L6-v2 (~23MB WASM)
+    │   └── index.ts             # Public alignEntities() API
     ├── anonymization/           # Sanitization & Transformation subsystem
     │   ├── masking.ts           # Token, Descriptive, and Indexed masking
-    │   └── pseudonymizer.ts     # In-memory volatile session pseudonymizer
+    │   ├── pseudonymizer.ts     # In-memory volatile session pseudonymizer
+    │   └── applyDecisions.ts    # Single reverse-order KEEP/PSEUDONYMISE/MASK pass
     ├── context/                 # Context & Purpose Understanding (Phase 1 Baseline)
     │   └── index.ts             # Destination category classifier
     ├── risk/                    # Privacy Risk Assessment (Phase 1 Baseline)
@@ -171,6 +182,16 @@ The engine employs a **Hybrid Detection Architecture** combining deterministic r
   - URL: 0.25
 - Combines weighted severity with entity volume to compute risk tiers (`safe`, `low`, `medium`, `high`, `critical`) and actionable recommendations.
 
+### E. Data–Purpose Alignment Engine (`src/privacy-engine/alignment/`)
+- **Necessity-by-Ablation**: Combines batch sentence-embedding drift (`Xenova/all-MiniLM-L6-v2`, ~23MB quantized ONNX WASM), `NECESSITY_MATRIX` priors, and `scoreSyntacticCues()` (~6-token window):
+  $$\text{necessity}_{\text{full}} = 0.5 \cdot \text{drift} + 0.3 \cdot \text{matrixPrior} + 0.2 \cdot \text{cueScore}$$
+  $$\text{necessity}_{\text{rules\_only}} = 0.6 \cdot \text{matrixPrior} + 0.4 \cdot \text{cueScore}$$
+- **Decision Policy (`ALIGNMENT_CONFIG`)**:
+  - `neverAutoKeep`: `AADHAAR`, `CREDIT_CARD`, `PAN` are always `MASK`.
+  - `exposureRisk = sensitivityWeight * (1 - necessity) * destinationMultiplier`.
+  - `KEEP` if `necessity >= 0.65` and `sensitivityWeight <= 0.60`; `PSEUDONYMISE` if `necessity >= 0.35` or entity is `PERSON`/`ORGANIZATION`/`LOCATION`/`ADDRESS`; `MASK` otherwise.
+- **`applyDecisions()` (`anonymization/applyDecisions.ts`)**: Applies `KEEP` (no-op), `PSEUDONYMISE` (`<TYPE_N>` via `LocalSessionPseudonymizer`), and `MASK` (`[TYPE]`) in a single reverse-order pass, and `BaselineRiskEngine.computeResidualRisk()` computes after-action risk.
+
 ---
 
 ## 4. Phase Evolution Strategy
@@ -178,8 +199,8 @@ The engine employs a **Hybrid Detection Architecture** combining deterministic r
 | Phase | Focus | Implementation Strategy |
 |---|---|---|
 | **Phase 1** | Deterministic Foundation | Regex + Luhn/Verhoeff checksums, modular types, local UI, in-memory pseudonymization, 0 telemetry. (Completed) |
-| **Phase 2 (Current)** | Contextual NER | Hybrid pipeline: On-device quantized BERT-NER (~42MB ONNX WASM) + syntactic address parser for PERSON, ADDRESS, LOCATION, and ORGANIZATION. 100% on-device. (Completed) |
-| **Phase 3** | Data-Purpose Alignment | Semantic alignment engine comparing detected PII categories against inferred user prompt objectives. |
+| **Phase 2** | Contextual NER | Hybrid pipeline: On-device quantized BERT-NER (~42MB ONNX WASM) + syntactic address parser for PERSON, ADDRESS, LOCATION, and ORGANIZATION. 100% on-device. (Completed) |
+| **Phase 3 (Current)** | Data-Purpose Alignment | Necessity-by-Ablation using `Xenova/all-MiniLM-L6-v2` (~23MB ONNX WASM) + matrix priors + syntactic cues, per-entity KEEP/PSEUDONYMISE/MASK decisions, residual risk, and UI override/restore. (Completed) |
 | **Phase 4** | Automated DOM Protection | Optional user-consented interception on AI chat boxes (ChatGPT, Claude, Gemini) with pre-submission confirmation banners. |
 | **Phase 5** | Reversible Workflow Extension | Encrypted local vault for mapping table persistence across browser restarts, allowing automated response de-pseudonymization. |
 

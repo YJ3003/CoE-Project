@@ -76,6 +76,40 @@ export class LocalSessionPseudonymizer implements Pseudonymizer {
     };
   }
 
+  createSession(): string {
+    const sessionId = this.generateSessionId();
+    this.sessions.set(sessionId, {
+      tokenToOriginal: new Map(),
+      originalToToken: new Map(),
+      typeCounters: {},
+      createdAt: Date.now(),
+    });
+    return sessionId;
+  }
+
+  getOrCreateToken(sessionId: string, entity: DetectedEntity): string {
+    let session = this.sessions.get(sessionId);
+    if (!session) {
+      session = {
+        tokenToOriginal: new Map(),
+        originalToToken: new Map(),
+        typeCounters: {},
+        createdAt: Date.now(),
+      };
+      this.sessions.set(sessionId, session);
+    }
+
+    let token = session.originalToToken.get(entity.value);
+    if (!token) {
+      const count = (session.typeCounters[entity.type] || 0) + 1;
+      session.typeCounters[entity.type] = count;
+      token = `<${entity.type}_${count}>`;
+      session.originalToToken.set(entity.value, token);
+      session.tokenToOriginal.set(token, entity.value);
+    }
+    return token;
+  }
+
   depseudonymize(pseudonymizedText: string, sessionId: string): string {
     const session = this.sessions.get(sessionId);
     if (!session || !pseudonymizedText) {

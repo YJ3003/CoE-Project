@@ -1,0 +1,492 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Phase 3.6 Regression Snapshots (Tuning & Validation Sets) > matches full decision snapshot for TUNING_CASES and VALIDATION_CASES 1`] = `
+[
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 1,
+    "intent": "summarize",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 2,
+    "intent": "local_lookup",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 3,
+    "intent": "data_validation",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 4,
+    "intent": "email_draft",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 5,
+    "intent": "summarize",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 6,
+    "intent": "summarize",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+    ],
+    "id": 7,
+    "intent": "summarize",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 8,
+    "intent": "rewrite_edit",
+  },
+  {
+    "decisions": [
+      "MASK",
+      "MASK",
+    ],
+    "id": 9,
+    "intent": "rewrite_edit",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 10,
+    "intent": "rewrite_edit",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "KEEP",
+    ],
+    "id": 11,
+    "intent": "translate",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 12,
+    "intent": "translate",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+    ],
+    "id": 13,
+    "intent": "translate",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 14,
+    "intent": "code_debug",
+  },
+  {
+    "decisions": [
+      "MASK",
+      "MASK",
+    ],
+    "id": 15,
+    "intent": "code_debug",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 16,
+    "intent": "code_debug",
+  },
+  {
+    "decisions": [
+      "KEEP",
+      "PSEUDONYMISE",
+    ],
+    "id": 17,
+    "intent": "resume_career",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+      "MASK",
+    ],
+    "id": 18,
+    "intent": "resume_career",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 19,
+    "intent": "resume_career",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+    ],
+    "id": 20,
+    "intent": "email_draft",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 21,
+    "intent": "email_draft",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+    ],
+    "id": 22,
+    "intent": "email_draft",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 23,
+    "intent": "medical_query",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 24,
+    "intent": "medical_query",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 25,
+    "intent": "medical_query",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+    ],
+    "id": 26,
+    "intent": "legal_query",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+    ],
+    "id": 27,
+    "intent": "legal_query",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 28,
+    "intent": "legal_query",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 29,
+    "intent": "financial_calc",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 30,
+    "intent": "financial_calc",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 31,
+    "intent": "financial_calc",
+  },
+  {
+    "decisions": [
+      "KEEP",
+      "KEEP",
+    ],
+    "id": 32,
+    "intent": "local_lookup",
+  },
+  {
+    "decisions": [
+      "KEEP",
+      "KEEP",
+    ],
+    "id": 33,
+    "intent": "local_lookup",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 34,
+    "intent": "local_lookup",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 35,
+    "intent": "form_filling",
+  },
+  {
+    "decisions": [
+      "MASK",
+      "MASK",
+    ],
+    "id": 36,
+    "intent": "form_filling",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 37,
+    "intent": "data_validation",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 38,
+    "intent": "data_validation",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 39,
+    "intent": "data_validation",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 40,
+    "intent": "general_qa",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 41,
+    "intent": "code_debug",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 42,
+    "intent": "local_lookup",
+  },
+]
+`;
+
+exports[`Phase 3.6 Regression Snapshots (Tuning & Validation Sets) > matches full decision snapshot for TUNING_CASES and VALIDATION_CASES 2`] = `
+[
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 101,
+    "intent": "local_lookup",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 102,
+    "intent": "data_validation",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 103,
+    "intent": "email_draft",
+  },
+  {
+    "decisions": [
+      "KEEP",
+      "KEEP",
+    ],
+    "id": 104,
+    "intent": "local_lookup",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 105,
+    "intent": "summarize",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "MASK",
+      "MASK",
+    ],
+    "id": 106,
+    "intent": "summarize",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "MASK",
+      "MASK",
+    ],
+    "id": 107,
+    "intent": "email_draft",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "KEEP",
+      "PSEUDONYMISE",
+      "MASK",
+      "MASK",
+    ],
+    "id": 108,
+    "intent": "resume_career",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "PSEUDONYMISE",
+      "MASK",
+    ],
+    "id": 109,
+    "intent": "legal_query",
+  },
+  {
+    "decisions": [
+      "KEEP",
+      "KEEP",
+      "MASK",
+    ],
+    "id": 110,
+    "intent": "data_validation",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 111,
+    "intent": "local_lookup",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 112,
+    "intent": "code_debug",
+  },
+  {
+    "decisions": [
+      "KEEP",
+      "PSEUDONYMISE",
+    ],
+    "id": 113,
+    "intent": "translate",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 114,
+    "intent": "financial_calc",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 115,
+    "intent": "medical_query",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 116,
+    "intent": "resume_career",
+  },
+  {
+    "decisions": [
+      "MASK",
+    ],
+    "id": 117,
+    "intent": "rewrite_edit",
+  },
+  {
+    "decisions": [
+      "MASK",
+      "MASK",
+    ],
+    "id": 118,
+    "intent": "form_filling",
+  },
+  {
+    "decisions": [
+      "PSEUDONYMISE",
+    ],
+    "id": 119,
+    "intent": "general_qa",
+  },
+  {
+    "decisions": [
+      "KEEP",
+    ],
+    "id": 120,
+    "intent": "data_validation",
+  },
+]
+`;

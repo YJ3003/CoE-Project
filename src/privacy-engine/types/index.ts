@@ -4,3 +4,4 @@ export * from './context';
 export * from './risk';
 export * from './anonymizer';
 export * from './engine';
+export * from '../alignment/types';

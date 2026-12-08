@@ -1,20 +1,33 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, ArrowDownToLine, Clipboard, Trash2 } from 'lucide-react';
+import { ArrowRight, ArrowDownToLine, Clipboard, Trash2, X } from 'lucide-react';
+import { ExamplePrompt } from '../examples';
+import { ExamplesMenu } from './ExamplesMenu';
 
 interface ScanInputProps {
+  textareaRef?: React.RefObject<HTMLTextAreaElement | null>;
   text: string;
   onChangeText: (value: string) => void;
   onScan: () => void;
   isScanning: boolean;
+  onSelectExample: (example: ExamplePrompt) => void;
+  selectedExample: ExamplePrompt | null;
+  onDismissHint: () => void;
+  onClear: () => void;
 }
 
 export const ScanInput: React.FC<ScanInputProps> = ({
+  textareaRef: externalRef,
   text,
   onChangeText,
   onScan,
   isScanning,
+  onSelectExample,
+  selectedExample,
+  onDismissHint,
+  onClear,
 }) => {
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const internalRef = useRef<HTMLTextAreaElement>(null);
+  const textareaRef = externalRef ?? internalRef;
   const [importStatus, setImportStatus] = useState<string | null>(null);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -38,7 +51,6 @@ export const ScanInput: React.FC<ScanInputProps> = ({
   const handleImportSelection = async () => {
     setImportStatus(null);
 
-    // If not in a chrome extension environment (e.g. running in standalone dev server)
     if (typeof chrome === 'undefined' || !chrome.tabs?.query) {
       setImportStatus('Available when running as Chrome extension');
       setTimeout(() => setImportStatus(null), 2500);
@@ -53,23 +65,21 @@ export const ScanInput: React.FC<ScanInputProps> = ({
         return;
       }
 
-      // Check if page is restricted (e.g. chrome://, edge://, about:blank)
-      if (tab.url?.startsWith('chrome://') || tab.url?.startsWith('edge://') || tab.url?.startsWith('chrome-extension://')) {
+      if (
+        tab.url?.startsWith('chrome://') ||
+        tab.url?.startsWith('edge://') ||
+        tab.url?.startsWith('chrome-extension://')
+      ) {
         setImportStatus('Cannot access browser internal pages');
         setTimeout(() => setImportStatus(null), 2500);
         return;
       }
 
-      // Helper function to extract selection from page
       const extractSelectionInPage = () => {
-        // 1. Standard window text selection
         const sel = window.getSelection();
         const str = sel ? sel.toString() : '';
-        if (str && str.trim().length > 0) {
-          return str;
-        }
+        if (str && str.trim().length > 0) return str;
 
-        // 2. Active input/textarea selection
         const active = document.activeElement;
         if (active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement) {
           const start = active.selectionStart;
@@ -78,19 +88,15 @@ export const ScanInput: React.FC<ScanInputProps> = ({
             return active.value.substring(start, end);
           }
         }
-
         return '';
       };
 
-      // 1. First try messaging the registered content script
       chrome.tabs.sendMessage(
         tab.id,
         { type: 'PRIVACY_SHIELD_GET_SELECTION' },
         async (response) => {
           let selectedText = response?.selectedText || '';
 
-          // 2. Fallback: If content script was not ready (e.g. page was open before extension reloaded),
-          // inject using chrome.scripting.executeScript
           if (chrome.runtime.lastError || !selectedText) {
             try {
               if (chrome.scripting?.executeScript && tab.id) {
@@ -156,8 +162,8 @@ export const ScanInput: React.FC<ScanInputProps> = ({
               <button
                 type="button"
                 className="ps-inline-btn"
-                onClick={() => onChangeText('')}
-                title="Clear text"
+                onClick={onClear}
+                title="Clear input and results"
               >
                 <Trash2 size={11} />
                 <span>Clear</span>
@@ -167,6 +173,31 @@ export const ScanInput: React.FC<ScanInputProps> = ({
         </div>
       </div>
 
+      {selectedExample && (
+        <div className="ps-example-hint" role="note">
+          <span className="ps-example-hint-text">{selectedExample.hint}</span>
+          <div className="ps-example-hint-actions">
+            <button
+              type="button"
+              className="ps-scan-now-btn"
+              onClick={onScan}
+              disabled={isScanning}
+            >
+              Scan now
+            </button>
+            <button
+              type="button"
+              className="ps-hint-dismiss-btn"
+              onClick={onDismissHint}
+              aria-label="Dismiss hint"
+              title="Dismiss hint"
+            >
+              <X size={11} />
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="ps-action-row">
         <button
           type="button"
@@ -175,8 +206,10 @@ export const ScanInput: React.FC<ScanInputProps> = ({
           title="Import highlighted text from the current browser tab"
         >
           <ArrowDownToLine size={13} />
-          <span>Import Selection</span>
+          <span>Import</span>
         </button>
+
+        <ExamplesMenu onSelectExample={onSelectExample} />
 
         <button
           type="button"
@@ -184,7 +217,7 @@ export const ScanInput: React.FC<ScanInputProps> = ({
           onClick={onScan}
           disabled={isScanning || text.trim().length === 0}
         >
-          <span>{isScanning ? 'Scanning...' : 'Scan for privacy'}</span>
+          <span>{isScanning ? 'Scanning...' : 'Scan'}</span>
           <ArrowRight size={13} />
         </button>
       </div>

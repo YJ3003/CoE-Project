@@ -1,12 +1,28 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import { PrivacyEngine } from '../../src/privacy-engine';
 import { ContextualNerDetector } from '../../src/privacy-engine/detection/contextual/contextualDetector';
 
 describe('Phase 2 — Contextual NER Detection', () => {
   const engine = new PrivacyEngine();
   const nerDetector = new ContextualNerDetector();
+  let nerModelAvailable = false;
 
-  it('1. PERSON: detects personal names correctly', async () => {
+  beforeAll(async () => {
+    const provider = nerDetector.getTransformersProvider();
+    await provider.initialize();
+    nerModelAvailable = provider.isReady();
+    if (!nerModelAvailable) {
+      console.warn(
+        '[Phase 2 NER Test] Skipping pure ML NER assertion because Xenova/bert-base-NER could not be fetched (offline/sandboxed environment).'
+      );
+    }
+  }, 60000);
+
+  it('1. PERSON: detects personal names correctly', async (ctx) => {
+    if (!nerModelAvailable) {
+      ctx.skip();
+      return;
+    }
     const text = 'My name is Rahul Sharma.';
     const result = await engine.scan(text);
 
