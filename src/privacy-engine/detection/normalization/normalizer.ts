@@ -53,7 +53,7 @@ const DIGIT_WORDS: Record<string, string> = {
 
 const DIGIT_WORD_ALT = Object.keys(DIGIT_WORDS).join('|');
 const SPELLED_SEQUENCE_REGEX = new RegExp(
-  `\\b(?:${DIGIT_WORD_ALT})(?:(?:\\s+|[-,]\\s*)(?:${DIGIT_WORD_ALT})){7,}\\b`,
+  `\\b(?:${DIGIT_WORD_ALT})(?:(?:\\s*[-,]\\s*|\\s+)(?:${DIGIT_WORD_ALT})){7,}\\b`,
   'gi'
 );
 const SINGLE_DIGIT_WORD_REGEX = new RegExp(`\\b(${DIGIT_WORD_ALT})\\b`, 'gi');

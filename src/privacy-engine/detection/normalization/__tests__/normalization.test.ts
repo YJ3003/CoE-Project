@@ -118,4 +118,25 @@ describe('Obfuscation-Resistant Normalizer & Detector', () => {
     expect(res.some((e) => e.type === 'PAN' && e.obfuscated)).toBe(true);
     expect(elapsed).toBeLessThan(30);
   });
+
+  it('masks spelled-out phone number in multi-line mixed prompt without affecting short number words', () => {
+    const registry = new DetectionRegistry();
+    const masking = new MaskingEngine();
+    const multi = [
+      'My PAN is A B C D E 1 2 3 4 F',
+      'Call me on nine eight seven six five four three two one zero.',
+      'Read this normal sentence: one two three people came.',
+      'My PAN is ABCDE1234F and my phone is +91 9876543210.',
+    ].join('\n');
+
+    const entities = registry.detect(multi);
+    const obfPhone = entities.find(
+      (e) => e.type === 'PHONE' && e.value === 'nine eight seven six five four three two one zero'
+    );
+    expect(obfPhone?.obfuscated).toBe(true);
+
+    const masked = masking.mask(multi, entities).sanitizedText;
+    expect(masked).toContain('Call me on [PHONE].');
+    expect(masked).toContain('Read this normal sentence: one two three people came.');
+  });
 });

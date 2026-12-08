@@ -339,14 +339,14 @@ export function extractTextFromContentStream(
         if (c === '(') {
           if (numBuf.trim()) {
             const kern = Number(numBuf.trim());
-            if (!Number.isNaN(kern) && kern < -120) arrayPieces.push(' ');
+            if (!Number.isNaN(kern) && kern < -80) arrayPieces.push(' ');
             numBuf = '';
           }
           arrayPieces.push(readLiteralString());
         } else if (c === '<' && content[i + 1] !== '<') {
           if (numBuf.trim()) {
             const kern = Number(numBuf.trim());
-            if (!Number.isNaN(kern) && kern < -120) arrayPieces.push(' ');
+            if (!Number.isNaN(kern) && kern < -80) arrayPieces.push(' ');
             numBuf = '';
           }
           arrayPieces.push(readHexString());
@@ -364,13 +364,17 @@ export function extractTextFromContentStream(
       continue;
     }
 
-    // Line-break cues between text operators
+    // Line-break / positioning cues between text operators (T*, Td, TD, Tm, ET)
     if (
-      (ch === 'T' && (content[i + 1] === '*' || content[i + 1] === 'd' || content[i + 1] === 'D')) ||
+      (ch === 'T' &&
+        (content[i + 1] === '*' ||
+          content[i + 1] === 'd' ||
+          content[i + 1] === 'D' ||
+          content[i + 1] === 'm')) ||
       (ch === 'E' && content[i + 1] === 'T' && (i === 0 || /\s/.test(content[i - 1])))
     ) {
-      if (parts.length > 0 && !parts[parts.length - 1].endsWith('\n')) {
-        parts.push('\n');
+      if (parts.length > 0 && !/[\s\n]$/.test(parts[parts.length - 1])) {
+        parts.push(content[i + 1] === 'm' ? ' ' : '\n');
       }
     }
 
