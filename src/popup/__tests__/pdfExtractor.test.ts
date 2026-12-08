@@ -74,6 +74,48 @@ describe('Phase 7 Local PDF Extractor (<= 1 MB)', () => {
     await expect(extractTextFromPdfBuffer(badHeader)).rejects.toThrow(/%PDF-/);
 
     const imageOnly = buildMinimalPdf('q 100 0 0 100 0 0 cm /Im1 Do Q', false);
-    await expect(extractTextFromPdfBuffer(imageOnly)).rejects.toThrow(/No selectable text/i);
+    await expect(extractTextFromPdfBuffer(imageOnly)).rejects.toThrow(/No readable text/i);
+  });
+
+  it('decodes 2-byte Identity-H glyph IDs via /ToUnicode CMap and skips font binary streams', async () => {
+    const cmap = [
+      'begincmap',
+      '1 begincodespacerange <0000> <FFFF> endcodespacerange',
+      '4 beginbfchar',
+      '<0003> <0050>', // P
+      '<0004> <0041>', // A
+      '<0005> <004E>', // N
+      '<0006> <003A>', // :
+      'endbfchar',
+      '1 beginbfrange',
+      '<0010> <0014> <0041>', // A..E
+      'endbfrange',
+      'endcmap',
+    ].join('\n');
+
+    const content = 'BT /F1 12 Tf <000300040005000600100011> Tj ET';
+    const cmapDeflated = zlib.deflateSync(Buffer.from(cmap, 'latin1'));
+    const contentDeflated = zlib.deflateSync(Buffer.from(content, 'latin1'));
+    const fakeFontStream = Buffer.from('\x00\x01\x02Tj\x03\x04\x05', 'latin1');
+
+    const pdf = Buffer.concat([
+      Buffer.from('%PDF-1.4\n', 'latin1'),
+      Buffer.from('1 0 obj\n<< /Type /Font /ToUnicode 2 0 R >>\nendobj\n', 'latin1'),
+      Buffer.from('3 0 obj\n<< /Resources << /Font << /F1 1 0 R >> >> >>\nendobj\n', 'latin1'),
+      Buffer.from(`2 0 obj\n<< /Length ${cmapDeflated.length} /Filter /FlateDecode >>\nstream\n`, 'latin1'),
+      cmapDeflated,
+      Buffer.from('\nendstream\nendobj\n', 'latin1'),
+      Buffer.from(`4 0 obj\n<< /Length ${fakeFontStream.length} /Length1 99 >>\nstream\n`, 'latin1'),
+      fakeFontStream,
+      Buffer.from('\nendstream\nendobj\n', 'latin1'),
+      Buffer.from(`5 0 obj\n<< /Length ${contentDeflated.length} /Filter /FlateDecode >>\nstream\n`, 'latin1'),
+      contentDeflated,
+      Buffer.from('\nendstream\nendobj\n%%EOF', 'latin1'),
+    ]);
+
+    const res = await extractTextFromPdfBuffer(
+      pdf.buffer.slice(pdf.byteOffset, pdf.byteOffset + pdf.byteLength)
+    );
+    expect(res.text).toBe('PAN:AB');
   });
 });
