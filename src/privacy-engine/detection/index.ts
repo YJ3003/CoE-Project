@@ -9,4 +9,5 @@ export * from './validators/luhn';
 export * from './validators/verhoeff';
 export * from './utils/overlap';
 export * from './contextual';
+export * from './normalization';
 

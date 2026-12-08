@@ -6,6 +6,7 @@ import { AadhaarDetector } from './detectors/aadhaar';
 import { CreditCardDetector } from './detectors/creditCard';
 import { UrlDetector } from './detectors/url';
 import { ContextualNerDetector } from './contextual/contextualDetector';
+import { detectObfuscated } from './normalization';
 import { resolveOverlaps } from './utils/overlap';
 
 export class DetectionRegistry {
@@ -85,7 +86,17 @@ export class DetectionRegistry {
       }
     }
 
-    return resolveOverlaps(allDetected);
+    const resolvedOriginal = resolveOverlaps(allDetected);
+    const obfuscated = detectObfuscated(
+      text,
+      resolvedOriginal,
+      Array.from(this.detectors.values()),
+      enabledTypes
+    );
+    if (obfuscated.length === 0) {
+      return resolvedOriginal;
+    }
+    return resolveOverlaps([...resolvedOriginal, ...obfuscated]);
   }
 
   /**
@@ -120,6 +131,16 @@ export class DetectionRegistry {
       }
     }
 
-    return resolveOverlaps(allDetected);
+    const resolvedOriginal = resolveOverlaps(allDetected);
+    const obfuscated = detectObfuscated(
+      text,
+      resolvedOriginal,
+      Array.from(this.detectors.values()),
+      enabledTypes
+    );
+    if (obfuscated.length === 0) {
+      return resolvedOriginal;
+    }
+    return resolveOverlaps([...resolvedOriginal, ...obfuscated]);
   }
 }

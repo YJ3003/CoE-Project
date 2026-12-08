@@ -230,6 +230,15 @@ Privacy Shield includes a local **Re-identification (Combination) Risk** module 
 
 ---
 
+## Obfuscation-resistant detection
+
+Privacy Shield normalizes common evasion patterns into an offset-mapped canonical view and re-runs deterministic validators (Luhn, Verhoeff, PAN, Email, Phone) without changing validation rules:
+- **Spaced / separated characters**: `"My PAN is A B C D E 1 2 3 4 F."` $\rightarrow$ detected as `PAN` (`Obfuscated`) and masked cleanly.
+- **Non-Latin / full-width digits**: `"Aadhaar: २३४५ ६७८९ ०१२४"` $\rightarrow$ converted to ASCII digits, Verhoeff-validated, and masked.
+- **Zero-width characters & spelled-out digits**: `"Call me on nine eight seven six five four three two one zero."` or cards with `U+200B` zero-width spaces $\rightarrow$ detected and fully removed from sanitized text.
+
+---
+
 ## Architecture Reference
 
 For an in-depth breakdown of module responsibilities and the planned evolution toward contextual SLM models, refer to [ARCHITECTURE.md](file:///Users/yugjain/Desktop/CoE%20Project/ARCHITECTURE.md).

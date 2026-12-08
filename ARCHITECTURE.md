@@ -192,7 +192,11 @@ The engine employs a **Hybrid Detection Architecture** combining deterministic r
   - `KEEP` if `necessity >= 0.65` and `sensitivityWeight <= 0.60`; `PSEUDONYMISE` if `necessity >= 0.35` or entity is `PERSON`/`ORGANIZATION`/`LOCATION`/`ADDRESS`; `MASK` otherwise.
 - **`applyDecisions()` (`anonymization/applyDecisions.ts`)**: Applies `KEEP` (no-op), `PSEUDONYMISE` (`<TYPE_N>` via `LocalSessionPseudonymizer`), and `MASK` (`[TYPE]`) in a single reverse-order pass, and `BaselineRiskEngine.computeResidualRisk()` computes after-action risk.
 
-### F. Re-identification (Combination) Risk Module (`src/privacy-engine/reidentification/`)
+### F. Obfuscation-Resistant Detection (`src/privacy-engine/detection/normalization/`)
+- **Pipeline Position**: Runs in `DetectionRegistry.detect()` / `detectAsync()` immediately after plain-text detectors and merges results through `resolveOverlaps()`, with original-text matches always winning ties.
+- **Offset-Map Design (`normalizer.ts`)**: Maintains `map[i]` (original start) and `endMap[i]` (original exclusive end) across zero-width removal, NFKC full-width normalization, non-Latin digit conversion, spaced-run collapsing ($\ge 8$ chars), and spelled-out digit conversion ($\ge 8$ words, skipped above 20,000 chars). Every matched entity maps back to its exact original span so masking removes all spaces, separators, and invisible characters.
+
+### G. Re-identification (Combination) Risk Module (`src/privacy-engine/reidentification/`)
 - **Data Flow Position**: Runs in `PrivacyEngine.scan()` immediately after entity detection (parallel to `AlignmentEngine`) and attaches `ScanResult.reidentification` without modifying detected entities, alignment decisions, or `riskAssessment`.
 - **Quasi-Identifier Extraction (`quasiDetectors.ts`)**: Combines NER-derived quasi-identifiers (`LOCATION`, `ADDRESS`, `ORGANIZATION`) with regex/keyword detectors (`AGE`, `DATE_OF_BIRTH`, `PINCODE` near address/city cues, `JOB_ROLE`, and explicit `GENDER` cues).
 - **Scoring Formula (`scorer.ts`)**:

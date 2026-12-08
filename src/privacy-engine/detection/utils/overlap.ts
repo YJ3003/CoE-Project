@@ -84,6 +84,7 @@ function getEntityScore(entity: DetectedEntity): number {
   const length = entity.end - entity.start;
   const typePrio = TYPE_PRIORITY[entity.type] ?? 50;
   const methodPrio = METHOD_PRIORITY[entity.detectionMethod] ?? 0;
+  const obfuscationTieBreaker = entity.obfuscated ? -0.0001 : 0;
   // Weighted score: method priority (deterministic over NER) + confidence + length + type priority
-  return methodPrio + entity.confidence * 1000 + length * 10 + typePrio;
+  return methodPrio + entity.confidence * 1000 + length * 10 + typePrio + obfuscationTieBreaker;
 }

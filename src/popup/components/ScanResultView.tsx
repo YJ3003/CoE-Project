@@ -308,6 +308,9 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessio
                     <span className="ps-entity-value">
                       {formatMaskedPreview(entity)}
                     </span>
+                    {entity.obfuscated && (
+                      <span className="ps-obfuscated-tag">Obfuscated</span>
+                    )}
                   </div>
 
                   <div className="ps-entity-actions">
@@ -332,7 +335,17 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessio
                 </div>
 
                 {isExpanded && (
-                  <div className="ps-entity-reason">{reason}</div>
+                  <div className="ps-entity-reason">
+                    {reason}
+                    {entity.obfuscated && (
+                      <div className="ps-entity-obf-note">
+                        Found after removing spaces and hidden characters
+                        {entity.normalizationNotes?.length
+                          ? ` (${entity.normalizationNotes.join(', ')})`
+                          : ''}.
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
             );

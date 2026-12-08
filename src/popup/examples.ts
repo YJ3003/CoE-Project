@@ -190,6 +190,48 @@ export const EXAMPLE_PROMPTS: ExamplePrompt[] = [
     prompt: 'Born on 12 March 1996, pincode 560059, I work as a pharmacist.',
     hint: 'Expected combination risk: high',
   },
+
+  // Obfuscation
+  {
+    id: 'obf-spaced-pan',
+    category: 'Obfuscation',
+    title: 'Spaced PAN',
+    prompt: 'My PAN is A B C D E 1 2 3 4 F.',
+    hint: 'Expected: PAN -> MASK (Obfuscated)',
+    expectedDecisions: { PAN: 'MASK' },
+  },
+  {
+    id: 'obf-devanagari-aadhaar',
+    category: 'Obfuscation',
+    title: 'Devanagari Aadhaar',
+    prompt: 'Aadhaar: २३४५ ६७८९ ०१२४',
+    hint: 'Expected: AADHAAR -> MASK (Verhoeff-valid Devanagari digits)',
+    expectedDecisions: { AADHAAR: 'MASK' },
+  },
+  {
+    id: 'obf-zwsp-card',
+    category: 'Obfuscation',
+    title: 'Credit card with invisible chars',
+    prompt: 'Card 4111\u200B 1111\u200B 1111\u200B 1111',
+    hint: 'Expected: CREDIT_CARD -> MASK (contains invisible U+200B zero-width spaces)',
+    expectedDecisions: { CREDIT_CARD: 'MASK' },
+  },
+  {
+    id: 'obf-spelled-phone',
+    category: 'Obfuscation',
+    title: 'Spelled-out phone number',
+    prompt: 'Call me on nine eight seven six five four three two one zero.',
+    hint: 'Expected: PHONE -> MASK (Obfuscated)',
+    expectedDecisions: { PHONE: 'MASK' },
+  },
+  {
+    id: 'obf-short-words-control',
+    category: 'Obfuscation',
+    title: 'Short number words (not PII)',
+    prompt: 'Read this normal sentence: one two three people came.',
+    hint: 'Expected: NOT flagged (fewer than 8 digit words)',
+    expectedDecisions: {},
+  },
 ];
 
 export const EXAMPLE_CATEGORIES: string[] = Array.from(

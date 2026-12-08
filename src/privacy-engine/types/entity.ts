@@ -92,4 +92,14 @@ export interface DetectedEntity {
    * Optional contextual metadata (e.g., card brand, taxpayer type)
    */
   metadata?: EntityMetadata;
+
+  /**
+   * True when this entity was recovered after text normalization/de-obfuscation
+   */
+  obfuscated?: boolean;
+
+  /**
+   * Human-readable notes describing which normalizations revealed this entity
+   */
+  normalizationNotes?: string[];
 }

@@ -563,6 +563,25 @@ html, body {
   cursor: default;
 }
 
+.ps-obfuscated-tag {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+
+.ps-entity-obf-note {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #fbbf24;
+}
+
 
 /* Phase 3 Model Notice, Task Bar, Risk Meter, Decision Badges & Restore */
 .ps-model-notice {

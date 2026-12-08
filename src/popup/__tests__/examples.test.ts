@@ -5,8 +5,8 @@ import { EXAMPLE_CATEGORIES, EXAMPLE_PROMPTS } from '../examples';
 
 describe('Popup Examples Data & Live Regression', () => {
   it('every example has a non-empty id, category, title, prompt, and hint', () => {
-    expect(EXAMPLE_PROMPTS.length).toBeGreaterThanOrEqual(19);
-    expect(EXAMPLE_CATEGORIES.length).toBe(8);
+    expect(EXAMPLE_PROMPTS.length).toBeGreaterThanOrEqual(24);
+    expect(EXAMPLE_CATEGORIES.length).toBe(9);
 
     const ids = new Set<string>();
     for (const ex of EXAMPLE_PROMPTS) {
