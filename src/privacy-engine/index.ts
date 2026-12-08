@@ -15,6 +15,7 @@ import { LocalSessionPseudonymizer } from './anonymization/pseudonymizer';
 import { BaselineContextAnalyzer } from './context';
 import { BaselineRiskEngine } from './risk';
 import { AlignmentEngine } from './alignment/alignmentEngine';
+import { assessReidentification } from './reidentification';
 
 export * from './types';
 export * from './detection';
@@ -22,6 +23,7 @@ export * from './anonymization';
 export * from './context';
 export * from './risk';
 export * from './alignment';
+export * from './reidentification';
 
 export interface PrivacyEngineOptions {
   embeddingProvider?: EmbeddingProvider;
@@ -72,6 +74,9 @@ export class PrivacyEngine {
     // 1. Hybrid Detection (Deterministic + Contextual NER) with overlap resolution
     const entities = await this.registry.detectAsync(text, options.enabledTypes);
 
+    // 1b. Re-identification (Combination) Risk Assessment (parallel to alignment; does not alter entities or risk)
+    const reidentification = assessReidentification(text, entities);
+
     // 2. Context Analysis (structural destination context)
     const contextAnalysis = await this.contextAnalyzer.analyzeContext(text, options.contextMetadata);
 
@@ -107,6 +112,7 @@ export class PrivacyEngine {
       contextAnalysis,
       sanitization,
       alignment,
+      reidentification,
       durationMs,
       timestamp: new Date().toISOString(),
     };

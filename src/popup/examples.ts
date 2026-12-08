@@ -160,6 +160,36 @@ export const EXAMPLE_PROMPTS: ExamplePrompt[] = [
     hint: 'Expected: PAN -> MASK (rules cannot be overridden)',
     expectedDecisions: { PAN: 'MASK' },
   },
+
+  // Combination risk
+  {
+    id: 'reid-scientist-bengaluru',
+    category: 'Combination risk',
+    title: 'Age + role + org + city',
+    prompt: 'I am a 29-year-old data scientist at RV College of Engineering in Bengaluru.',
+    hint: 'Expected combination risk: high or medium',
+  },
+  {
+    id: 'reid-city-only',
+    category: 'Combination risk',
+    title: 'City only (low risk)',
+    prompt: 'I live in Bengaluru.',
+    hint: 'Expected combination risk: none or low',
+  },
+  {
+    id: 'reid-manager-mysuru',
+    category: 'Combination risk',
+    title: 'Role + age + gender + org',
+    prompt: 'My manager at Infosys in Mysuru, a 41-year-old woman, approved my leave.',
+    hint: 'Expected combination risk: medium or high',
+  },
+  {
+    id: 'reid-dob-pincode-role',
+    category: 'Combination risk',
+    title: 'DOB + pincode + job role',
+    prompt: 'Born on 12 March 1996, pincode 560059, I work as a pharmacist.',
+    hint: 'Expected combination risk: high',
+  },
 ];
 
 export const EXAMPLE_CATEGORIES: string[] = Array.from(

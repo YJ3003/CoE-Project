@@ -113,12 +113,14 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessio
   const [expandedReasons, setExpandedReasons] = useState<Record<string, boolean>>({});
   const [aiOutputText, setAiOutputText] = useState('');
   const [restoredText, setRestoredText] = useState<string | null>(null);
+  const [maskedSuggestion, setMaskedSuggestion] = useState(false);
 
   useEffect(() => {
     setOverrides({});
     setExpandedReasons({});
     setAiOutputText('');
     setRestoredText(null);
+    setMaskedSuggestion(false);
   }, [result]);
 
   const alignmentById = useMemo(() => {
@@ -140,17 +142,46 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessio
     return map;
   }, [result.entities, overrides, alignmentById]);
 
+  const reid = result.reidentification;
+  const showReidCard = Boolean(reid && reid.level !== 'none');
+
   const applied = useMemo(() => {
-    if (!result.hasPii || result.entities.length === 0) {
+    const baseEntities = [...result.entities];
+    const decisionsMap: Record<string, AlignmentDecision> = { ...effectiveDecisions };
+
+    if (maskedSuggestion && reid?.suggestion) {
+      const sug = reid.suggestion;
+      const existingMatch = baseEntities.find(
+        (e) => e.start === sug.start && e.end === sug.end
+      );
+      if (existingMatch) {
+        decisionsMap[existingMatch.id] = 'MASK';
+      } else {
+        const syntheticId = 'reid-suggested-detail';
+        baseEntities.push({
+          id: syntheticId,
+          type: sug.kind as DetectedEntity['type'],
+          value: sug.value,
+          start: sug.start,
+          end: sug.end,
+          confidence: 1,
+          source: 'rule',
+        });
+        decisionsMap[syntheticId] = 'MASK';
+      }
+    }
+
+    if (baseEntities.length === 0) {
       return null;
     }
+
     return applyDecisions(
       result.originalText,
-      result.entities,
-      effectiveDecisions,
+      baseEntities,
+      decisionsMap,
       defaultPrivacyEngine.getPseudonymizer()
     );
-  }, [result, effectiveDecisions]);
+  }, [result, effectiveDecisions, maskedSuggestion, reid]);
 
   useEffect(() => {
     onSessionCreated?.(applied?.sessionId ?? null);
@@ -193,7 +224,19 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessio
     setRestoredText(restored);
   };
 
-  if (!result.hasPii || result.entities.length === 0) {
+  const handleMaskSuggestedDetail = () => {
+    if (!reid?.suggestion) return;
+    const sug = reid.suggestion;
+    const existingMatch = result.entities.find(
+      (e) => e.start === sug.start && e.end === sug.end
+    );
+    if (existingMatch) {
+      setOverrides((prev) => ({ ...prev, [existingMatch.id]: 'MASK' }));
+    }
+    setMaskedSuggestion(true);
+  };
+
+  if ((!result.hasPii || result.entities.length === 0) && !showReidCard) {
     return (
       <div className="ps-clean-state">
         <CheckCircle2 size={16} className="ps-clean-icon" />
@@ -246,54 +289,97 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessio
       </div>
 
       {/* Entities list with per-entity decision toggle + Why? */}
-      <div className="ps-entity-table">
-        {result.entities.map((entity) => {
-          const decision = effectiveDecisions[entity.id] ?? 'MASK';
-          const reason =
-            alignmentById.get(entity.id)?.reason ??
-            'Masked by default privacy policy.';
-          const isExpanded = Boolean(expandedReasons[entity.id]);
+      {result.entities.length > 0 && (
+        <div className="ps-entity-table">
+          {result.entities.map((entity) => {
+            const decision = effectiveDecisions[entity.id] ?? 'MASK';
+            const reason =
+              alignmentById.get(entity.id)?.reason ??
+              'Masked by default privacy policy.';
+            const isExpanded = Boolean(expandedReasons[entity.id]);
 
-          return (
-            <div key={entity.id} className="ps-entity-item">
-              <div className="ps-entity-row">
-                <div className="ps-entity-left">
-                  <span className="ps-entity-type">
-                    {TYPE_DISPLAY_NAMES[entity.type] || entity.type}
-                  </span>
-                  <span className="ps-entity-value">
-                    {formatMaskedPreview(entity)}
-                  </span>
+            return (
+              <div key={entity.id} className="ps-entity-item">
+                <div className="ps-entity-row">
+                  <div className="ps-entity-left">
+                    <span className="ps-entity-type">
+                      {TYPE_DISPLAY_NAMES[entity.type] || entity.type}
+                    </span>
+                    <span className="ps-entity-value">
+                      {formatMaskedPreview(entity)}
+                    </span>
+                  </div>
+
+                  <div className="ps-entity-actions">
+                    <button
+                      type="button"
+                      className={`ps-decision-badge ps-decision-${decision.toLowerCase()}`}
+                      onClick={() => toggleDecision(entity.id)}
+                      title="Click to override decision (Keep / Pseudonymise / Mask)"
+                    >
+                      {DECISION_LABELS[decision]}
+                    </button>
+                    <button
+                      type="button"
+                      className="ps-why-btn"
+                      onClick={() => toggleReason(entity.id)}
+                      aria-expanded={isExpanded}
+                    >
+                      <span>Why?</span>
+                      {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                    </button>
+                  </div>
                 </div>
 
-                <div className="ps-entity-actions">
-                  <button
-                    type="button"
-                    className={`ps-decision-badge ps-decision-${decision.toLowerCase()}`}
-                    onClick={() => toggleDecision(entity.id)}
-                    title="Click to override decision (Keep / Pseudonymise / Mask)"
-                  >
-                    {DECISION_LABELS[decision]}
-                  </button>
-                  <button
-                    type="button"
-                    className="ps-why-btn"
-                    onClick={() => toggleReason(entity.id)}
-                    aria-expanded={isExpanded}
-                  >
-                    <span>Why?</span>
-                    {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
-                  </button>
-                </div>
+                {isExpanded && (
+                  <div className="ps-entity-reason">{reason}</div>
+                )}
               </div>
+            );
+          })}
+        </div>
+      )}
 
-              {isExpanded && (
-                <div className="ps-entity-reason">{reason}</div>
-              )}
+      {/* Combination Risk (Re-identification) Card */}
+      {showReidCard && reid && (
+        <div className="ps-reid-card" data-testid="reidentification-card">
+          <div className="ps-reid-header">
+            <div className="ps-reid-title-group">
+              <span className="ps-reid-title">Combination risk</span>
+              <span className="ps-reid-subtitle">Estimated combination risk (heuristic)</span>
             </div>
-          );
-        })}
-      </div>
+            <span className={`ps-reid-badge ps-reid-${reid.level}`}>
+              {reid.level}
+            </span>
+          </div>
+
+          {reid.contributing.length > 0 && (
+            <div className="ps-reid-chips">
+              {reid.contributing.map((item, idx) => (
+                <span key={`${item.kind}-${item.start}-${idx}`} className="ps-reid-chip">
+                  {item.kind.replace(/_/g, ' ').toLowerCase()}: {item.value}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="ps-reid-explanation">{reid.explanation}</div>
+
+          {reid.suggestion && (
+            <div className="ps-reid-suggestion-row">
+              <span className="ps-reid-suggestion-text">{reid.suggestion.reason}</span>
+              <button
+                type="button"
+                className="ps-reid-mask-btn"
+                onClick={handleMaskSuggestedDetail}
+                disabled={maskedSuggestion}
+              >
+                {maskedSuggestion ? 'Masked' : 'Mask this detail'}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Sanitized Text section */}
       <div className="ps-sanitized-section">

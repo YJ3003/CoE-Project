@@ -192,6 +192,13 @@ The engine employs a **Hybrid Detection Architecture** combining deterministic r
   - `KEEP` if `necessity >= 0.65` and `sensitivityWeight <= 0.60`; `PSEUDONYMISE` if `necessity >= 0.35` or entity is `PERSON`/`ORGANIZATION`/`LOCATION`/`ADDRESS`; `MASK` otherwise.
 - **`applyDecisions()` (`anonymization/applyDecisions.ts`)**: Applies `KEEP` (no-op), `PSEUDONYMISE` (`<TYPE_N>` via `LocalSessionPseudonymizer`), and `MASK` (`[TYPE]`) in a single reverse-order pass, and `BaselineRiskEngine.computeResidualRisk()` computes after-action risk.
 
+### F. Re-identification (Combination) Risk Module (`src/privacy-engine/reidentification/`)
+- **Data Flow Position**: Runs in `PrivacyEngine.scan()` immediately after entity detection (parallel to `AlignmentEngine`) and attaches `ScanResult.reidentification` without modifying detected entities, alignment decisions, or `riskAssessment`.
+- **Quasi-Identifier Extraction (`quasiDetectors.ts`)**: Combines NER-derived quasi-identifiers (`LOCATION`, `ADDRESS`, `ORGANIZATION`) with regex/keyword detectors (`AGE`, `DATE_OF_BIRTH`, `PINCODE` near address/city cues, `JOB_ROLE`, and explicit `GENDER` cues).
+- **Scoring Formula (`scorer.ts`)**:
+  $$\text{score} = \min\Big(1,\; 1 - \prod_{i}(1 - w_i) + \sum_{\text{matched rules}} \text{bonus}\Big)$$
+  Requires at least 2 distinct quasi-identifier kinds to exceed `low`, and picks the single leave-one-out suggestion whose removal lowers `score` the most.
+
 ---
 
 ## 4. Phase Evolution Strategy

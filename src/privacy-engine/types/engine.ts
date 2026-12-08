@@ -3,6 +3,7 @@ import { MaskingOptions, SanitizationResult } from './anonymizer';
 import { RiskAssessment } from './risk';
 import { ContextAnalysis } from './context';
 import { AlignmentResult, EmbeddingProvider } from '../alignment/types';
+import { ReidentificationResult } from '../reidentification/types';
 
 export interface ScanOptions {
   masking?: MaskingOptions;
@@ -23,6 +24,7 @@ export interface ScanResult {
   contextAnalysis?: ContextAnalysis;
   sanitization: SanitizationResult;
   alignment?: AlignmentResult;
+  reidentification?: ReidentificationResult;
   durationMs: number;
   timestamp: string;
 }

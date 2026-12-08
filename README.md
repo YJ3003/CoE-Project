@@ -212,6 +212,15 @@ npm test
 
 ---
 
+## Re-identification risk
+
+Privacy Shield includes a local **Re-identification (Combination) Risk** module (`src/privacy-engine/reidentification/`) that warns when individually harmless quasi-identifiers (such as city, employer, job role, age, date of birth, pincode, or gender) combine to narrow down one person—even when no direct identifier (`PERSON`, `PAN`, `AADHAAR`, `EMAIL`, `PHONE`) is present.
+
+- **Explainable output**: Lists the contributing attributes, a plain-English explanation, and a one-click **Mask this detail** suggestion in the popup.
+- **Honest limitation**: This is an **estimated combination risk (heuristic)** based on hand-chosen attribute weights and keyword/regex rules—not a statistical k-anonymity measurement or formal privacy probability.
+
+---
+
 ## Architecture Reference
 
 For an in-depth breakdown of module responsibilities and the planned evolution toward contextual SLM models, refer to [ARCHITECTURE.md](file:///Users/yugjain/Desktop/CoE%20Project/ARCHITECTURE.md).

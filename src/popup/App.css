@@ -447,6 +447,122 @@ html, body {
   color: var(--text-tertiary);
 }
 
+/* Re-identification (Combination Risk) Card */
+.ps-reid-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ps-reid-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ps-reid-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ps-reid-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ps-reid-subtitle {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.ps-reid-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.ps-reid-low {
+  background: rgba(59, 130, 246, 0.14);
+  color: #60a5fa;
+}
+
+.ps-reid-medium {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.ps-reid-high {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+}
+
+.ps-reid-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ps-reid-chip {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.ps-reid-explanation {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.ps-reid-suggestion-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ps-reid-suggestion-text {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  flex: 1;
+}
+
+.ps-reid-mask-btn {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ps-reid-mask-btn:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.24);
+}
+
+.ps-reid-mask-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 
 /* Phase 3 Model Notice, Task Bar, Risk Meter, Decision Badges & Restore */
 .ps-model-notice {
