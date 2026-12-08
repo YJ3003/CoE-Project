@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, ArrowDownToLine, Clipboard, Trash2, X } from 'lucide-react';
+import { ArrowRight, ArrowDownToLine, Clipboard, FileUp, Trash2, X } from 'lucide-react';
 import { ExamplePrompt } from '../examples';
+import { extractTextFromPdfBuffer, validatePdfFile } from '../pdfExtractor';
 import { ExamplesMenu } from './ExamplesMenu';
 
 interface ScanInputProps {
@@ -8,6 +9,7 @@ interface ScanInputProps {
   text: string;
   onChangeText: (value: string) => void;
   onScan: () => void;
+  onScanText?: (text: string) => void;
   isScanning: boolean;
   onSelectExample: (example: ExamplePrompt) => void;
   selectedExample: ExamplePrompt | null;
@@ -20,6 +22,7 @@ export const ScanInput: React.FC<ScanInputProps> = ({
   text,
   onChangeText,
   onScan,
+  onScanText,
   isScanning,
   onSelectExample,
   selectedExample,
@@ -27,8 +30,38 @@ export const ScanInput: React.FC<ScanInputProps> = ({
   onClear,
 }) => {
   const internalRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = externalRef ?? internalRef;
   const [importStatus, setImportStatus] = useState<string | null>(null);
+
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    const validationError = validatePdfFile(file);
+    if (validationError) {
+      setImportStatus(validationError);
+      setTimeout(() => setImportStatus(null), 3500);
+      return;
+    }
+
+    setImportStatus('Reading PDF...');
+    try {
+      const buffer = await file.arrayBuffer();
+      const extracted = await extractTextFromPdfBuffer(buffer);
+      onChangeText(extracted.text);
+      setImportStatus(`PDF loaded (${extracted.text.length} chars)`);
+      setTimeout(() => setImportStatus(null), 2500);
+      if (onScanText) {
+        onScanText(extracted.text);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to read PDF';
+      setImportStatus(msg);
+      setTimeout(() => setImportStatus(null), 4000);
+    }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -149,6 +182,23 @@ export const ScanInput: React.FC<ScanInputProps> = ({
           )}
 
           <div className="ps-utility-actions">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,application/pdf"
+              onChange={handlePdfUpload}
+              style={{ display: 'none' }}
+              aria-label="Upload PDF up to 1 MB"
+            />
+            <button
+              type="button"
+              className="ps-inline-btn"
+              onClick={() => fileInputRef.current?.click()}
+              title="Upload a PDF (max 1 MB) to extract text, scan, and mask locally"
+            >
+              <FileUp size={11} />
+              <span>PDF ≤1MB</span>
+            </button>
             <button
               type="button"
               className="ps-inline-btn"

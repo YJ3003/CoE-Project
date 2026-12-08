@@ -136,6 +136,7 @@ export const App: React.FC = () => {
           text={inputText}
           onChangeText={handleTextChange}
           onScan={handleScan}
+          onScanText={runScanWithText}
           isScanning={isScanning}
           onSelectExample={handleSelectExample}
           selectedExample={selectedExample}

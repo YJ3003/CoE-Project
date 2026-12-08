@@ -17,6 +17,7 @@ This document gives readers complete context on **what existed previously**, **w
 | **Phase 4 Hardening** | Real-world testing exposed WASM CSP blocks, Aadhaar-as-phone collisions, and lowercase/adjective NER bugs | Lightweight default mode (`0 MB` forced download), Aadhaar rejection in `PhoneDetector`, case-insensitive `KNOWN_LOCATIONS`, and expanded `local_lookup` + syntactic cues | Eliminated startup model download errors, stopped Aadhaar numbers from masking as `PHONE`, and fixed lowercase queries like `"how is the weather in bangalore"` |
 | **Phase 5 (Latest)** | Prompts with **0 direct PII** can still uniquely identify one person via combined attributes | **Re-identification (Combination) Risk Module** (`reidentification/`): quasi-identifier detectors, heuristic combination scorer, leave-one-out suggestion, and one-click **Mask this detail** | Catches indirect identity leakage (e.g. age + role + employer + city) with **100% precision / 100% recall** on the 10-prompt held-out set |
 | **Phase 6 (Obfuscation)** | Users or adversaries can evade regexes using spaces, zero-width chars, non-Latin digits, or number words | **Obfuscation-Resistant Detection** (`detection/normalization/`): 5-step offset-mapped normalizer + deterministic re-detection + `Obfuscated` popup badge | Recovers spaced PANs, Devanagari Aadhaars, invisible-char cards, and spelled-out phones (**100%** on 15 held-out & 60 internal eval cases vs **20.0% / 21.1%** previously) while keeping checksum validation strict |
+| **Phase 7 (PDF Upload)** | Users often need to sanitize resumes, forms, or reports stored as PDFs without uploading them anywhere | **Local PDF Upload & Masking (`<= 1 MB`)** (`src/popup/pdfExtractor.ts`, `ScanInput.tsx`): browser-native `DecompressionStream('deflate')` + PDF text-operator parser | Extracts selectable text 100% locally in the popup (0 new dependencies, 0 network calls) and automatically scans + masks the contents |
 
 ---
 
@@ -167,7 +168,25 @@ Previously, simple obfuscations—such as inserting spaces (`A B C D E 1 2 3 4 F
 
 ---
 
-## 7. Verified Accuracy, Reliability & Test Results
+## 7. Phase 7: Local PDF Upload & Masking (<= 1 MB)
+
+### Why It Was Added
+Users frequently store resumes, bank/KYC documents, and reports as `.pdf` files and want to scan and mask them directly inside the extension popup without uploading files to any server or triggering MV3 CSP restrictions.
+
+### How It Works (`src/popup/pdfExtractor.ts`, `src/popup/components/ScanInput.tsx`)
+1. **Strict 1 MB Client-Side Guard** (`validatePdfFile`):
+   - Accepts `.pdf` files up to `1 MB` (`1,048,576` bytes), rejecting empty, non-PDF, or oversized files before parsing.
+2. **Zero-Dependency Local Extraction** (`extractTextFromPdfBuffer`):
+   - Verifies `%PDF-` header and scans `stream ... endstream` blocks.
+   - Decompresses `/FlateDecode` streams using the browser's built-in **`DecompressionStream('deflate')`** (no external PDF.js worker, no WASM, no CDN, 100% MV3 CSP compliant).
+   - Parses PDF text operators (`Tj`, `TJ` arrays with kerning gaps, `'`, `"`, literal escapes, UTF-16BE BOM, and hex strings) to reconstruct readable text.
+   - Clearly reports if a PDF is image-only/scanned with no selectable text layer.
+3. **Automatic Scan & Masked Output** (`ScanInput.tsx`, `App.tsx`):
+   - Populates the popup input box with the extracted text and automatically triggers `PrivacyEngine.scan()`, displaying detected entities, combination risk, and the masked/pseudonymised **Sanitized text** ready for 1-click copy.
+
+---
+
+## 8. Verified Accuracy, Reliability & Test Results
 
 All checks below were run on the unified `main` (`d3b3328`) codebase:
 
@@ -188,7 +207,7 @@ All checks below were run on the unified `main` (`d3b3328`) codebase:
 
 ---
 
-## 8. What Makes Privacy Shield Novel
+## 9. What Makes Privacy Shield Novel
 
 1. **Task-Aware Selective Privacy (Utility + Protection)**: Preserves task-necessary context (`"Bengaluru"` for weather) while enforcing strict `neverAutoKeep` invariants on high-sensitivity IDs (`AADHAAR`, `PAN`, `CREDIT_CARD`).
 2. **100% Local-First MV3 Architecture with Live DOM Guard**: Zero servers, zero telemetry, optional per-site host permissions, submit-time-only scanning, and automatic in-page reply restoration inside ChatGPT, Claude, and Gemini.
