@@ -91,7 +91,9 @@ export function attachSubmitInterceptor(options: InterceptorOptions): Intercepto
       }
 
       const applied = await client.apply(text, scanResult.entities, choice.decisions);
-      adapter.writeText(composer, applied.sanitizedText);
+      // Use [[TYPE_N]] wire format so Markdown/HTML renderers on ChatGPT/Claude/Gemini never strip <TYPE_N> as an HTML tag
+      const wireText = applied.sanitizedText.replace(/<([A-Z]+(?:_[A-Z]+)*_\d+)>/g, '[[$1]]');
+      adapter.writeText(composer, wireText);
       // Allow ProseMirror / Quill / React one tick to flush the updated text before submitting
       await new Promise((resolve) => setTimeout(resolve, 40));
       triggerProgrammaticSubmit(composer);

@@ -2,8 +2,9 @@ import { SiteAdapter } from '../sites/adapters';
 import { psLog } from './debugLog';
 import { GuardEngineClient } from './messaging';
 
-// Matches <TYPE_1>, &lt;TYPE_1&gt;, \<TYPE_1\>, and \<TYPE\_1\>
-const TOKEN_REGEX = /(?:<|&lt;|\\<)([A-Z]+(?:_[A-Z]+)*\\?_\d+)(?:>|&gt;|\\>)/g;
+// Matches [[TYPE_1]], \[\[TYPE\_1\]\], <TYPE_1>, &lt;TYPE_1&gt;, \<TYPE_1\>, and \<TYPE\_1\>
+const TOKEN_REGEX =
+  /(?:\[\[|\\\[\\\[|<|&lt;|\\<)([A-Z]+(?:_[A-Z]+)*\\?_\d+)(?:\]\]|\\\]\\\]|>|&gt;|\\>)/g;
 
 export interface RestorerHandle {
   restoreOnce(): Promise<number>;

@@ -73,16 +73,18 @@ describe('Phase 4 ResponseRestorer (jsdom)', () => {
     expect(p2.textContent).toBe('Pune');
   });
 
-  it('handles HTML-escaped (&lt;PERSON_1&gt;) and markdown-escaped (\\<PERSON\\_1\\>) forms', async () => {
+  it('handles HTML-escaped (&lt;PERSON_1&gt;), markdown-escaped (\\<PERSON\\_1\\>), and [[TYPE_N]] wire tokens', async () => {
     const container = document.createElement('div');
     const p = document.createElement('p');
-    p.textContent = 'Escaped &lt;PERSON_1&gt; and markdown \\<PERSON\\_1\\>.';
+    p.textContent = 'Escaped &lt;PERSON_1&gt;, markdown \\<PERSON\\_1\\>, wire [[PERSON_1]] at [[ADDRESS_1]] and \\[\\[PERSON\\_1\\]\\].';
     container.appendChild(p);
 
-    const client = makeClient({ '<PERSON_1>': 'Rahul Sharma' });
+    const client = makeClient({ '<PERSON_1>': 'Rahul Sharma', '<ADDRESS_1>': '42 MG Road' });
     const count = await restoreTokensInContainer(container, client);
-    expect(count).toBe(2);
-    expect(p.textContent).toBe('Escaped Rahul Sharma and markdown Rahul Sharma.');
+    expect(count).toBe(5);
+    expect(p.textContent).toBe(
+      'Escaped Rahul Sharma, markdown Rahul Sharma, wire Rahul Sharma at 42 MG Road and Rahul Sharma.'
+    );
   });
 
   it('ignores partial tokens and degrades gracefully when mapping is empty or lost', async () => {
