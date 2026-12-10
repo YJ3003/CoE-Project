@@ -93,25 +93,50 @@ export async function requestSitePermission(siteId: SiteId): Promise<boolean> {
   return chrome.permissions.request({ origins: [def.origin] });
 }
 
+const registrationLocks = new Map<SiteId, Promise<void>>();
+
 export async function registerSiteScript(siteId: SiteId): Promise<void> {
   if (typeof chrome === 'undefined' || !chrome.scripting?.registerContentScripts) return;
-  const def = SITE_DEFINITIONS[siteId];
-  const id = scriptIdForSite(siteId);
 
+  const prev = registrationLocks.get(siteId) ?? Promise.resolve();
+  const next = prev
+    .catch(() => {})
+    .then(async () => {
+      const def = SITE_DEFINITIONS[siteId];
+      const id = scriptIdForSite(siteId);
+      const scriptConfig = {
+        id,
+        matches: [def.origin],
+        js: ['guard.js'],
+        runAt: 'document_idle' as const,
+      };
+
+      try {
+        await chrome.scripting.unregisterContentScripts({ ids: [id] });
+      } catch {
+        // Not registered yet
+      }
+
+      try {
+        await chrome.scripting.registerContentScripts([scriptConfig]);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (msg.includes('Duplicate script ID') && chrome.scripting.updateContentScripts) {
+          await chrome.scripting.updateContentScripts([scriptConfig]);
+        } else {
+          throw err;
+        }
+      }
+    });
+
+  registrationLocks.set(siteId, next);
   try {
-    await chrome.scripting.unregisterContentScripts({ ids: [id] });
-  } catch {
-    // Not registered yet
+    await next;
+  } finally {
+    if (registrationLocks.get(siteId) === next) {
+      registrationLocks.delete(siteId);
+    }
   }
-
-  await chrome.scripting.registerContentScripts([
-    {
-      id,
-      matches: [def.origin],
-      js: ['guard.js'],
-      runAt: 'document_idle',
-    },
-  ]);
 }
 
 export async function unregisterSiteScript(siteId: SiteId): Promise<void> {
