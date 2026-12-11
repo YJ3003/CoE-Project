@@ -4,7 +4,7 @@
  * Hosts PrivacyEngine and volatile per-tab pseudonymization sessions.
  */
 
-import { applyDecisions, defaultPrivacyEngine } from '../privacy-engine';
+import { applyDecisions, defaultPrivacyEngine, SerializedSessionMapping } from '../privacy-engine';
 import { AlignmentDecision, ScanOptions } from '../privacy-engine/types';
 import {
   SiteId,
@@ -23,10 +23,87 @@ export interface SiteHealthStatus {
   checkedAt: string;
 }
 
-// Volatile in-memory state per tab (lost on tab close, browser restart, or worker eviction)
+// Volatile in-memory state per tab, backed by chrome.storage.session so it survives MV3 worker eviction
+// while still staying strictly in RAM (never written to disk, cleared on browser exit or tab close).
 const tabSessions = new Map<number, string>();
 const tabKeepOverrides = new Map<number, Set<string>>();
 const siteHealth = new Map<SiteId, SiteHealthStatus>();
+
+interface PersistedTabState {
+  sessionId: string;
+  mapping: SerializedSessionMapping | null;
+  kept: string[];
+}
+
+function tabStorageKey(tabId: number): string {
+  return `ps_tab_session_${tabId}`;
+}
+
+async function hydrateTabSession(tabId: number): Promise<string | undefined> {
+  const existingId = tabSessions.get(tabId);
+  const pseudonymizer = defaultPrivacyEngine.getPseudonymizer();
+  if (existingId && pseudonymizer.hasActiveSession(existingId)) {
+    return existingId;
+  }
+
+  const sessionStorage = chrome.storage?.session;
+  if (!sessionStorage) {
+    return existingId;
+  }
+
+  try {
+    const key = tabStorageKey(tabId);
+    const stored = await sessionStorage.get(key);
+    const data = stored?.[key] as PersistedTabState | undefined;
+    if (!data?.sessionId) {
+      return undefined;
+    }
+
+    tabSessions.set(tabId, data.sessionId);
+    if (data.mapping) {
+      pseudonymizer.importSession(data.sessionId, data.mapping);
+    }
+    if (Array.isArray(data.kept) && data.kept.length > 0) {
+      tabKeepOverrides.set(tabId, new Set(data.kept));
+    }
+    return data.sessionId;
+  } catch {
+    return existingId;
+  }
+}
+
+async function persistTabSession(tabId: number): Promise<void> {
+  const sessionStorage = chrome.storage?.session;
+  const sessionId = tabSessions.get(tabId);
+  if (!sessionStorage || !sessionId) return;
+
+  try {
+    const pseudonymizer = defaultPrivacyEngine.getPseudonymizer();
+    const payload: PersistedTabState = {
+      sessionId,
+      mapping: pseudonymizer.exportSession(sessionId),
+      kept: Array.from(tabKeepOverrides.get(tabId) ?? []),
+    };
+    await sessionStorage.set({ [tabStorageKey(tabId)]: payload });
+  } catch {
+    // Non-fatal: in-memory session still works for the active worker lifetime
+  }
+}
+
+async function clearTabSession(tabId: number): Promise<void> {
+  const sessionId = tabSessions.get(tabId);
+  if (sessionId) {
+    defaultPrivacyEngine.clearPseudonymSession(sessionId);
+    tabSessions.delete(tabId);
+  }
+  tabKeepOverrides.delete(tabId);
+
+  try {
+    await chrome.storage?.session?.remove(tabStorageKey(tabId));
+  } catch {
+    // Ignore cleanup errors
+  }
+}
 
 function entityKey(type: string, value: string): string {
   return `${type}:${value}`;
@@ -84,12 +161,7 @@ chrome.runtime.onStartup?.addListener(() => {
 });
 
 chrome.tabs?.onRemoved?.addListener((tabId) => {
-  const sessionId = tabSessions.get(tabId);
-  if (sessionId) {
-    defaultPrivacyEngine.clearPseudonymSession(sessionId);
-    tabSessions.delete(tabId);
-  }
-  tabKeepOverrides.delete(tabId);
+  void clearTabSession(tabId);
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -134,9 +206,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         runAlignment: true,
         contextMetadata: destinationUrl ? { destinationUrl } : undefined,
       })
-      .then((result) => {
+      .then(async (result) => {
         // Remember user's KEEP choices for this tab session only
         if (tabId !== undefined && result.alignment) {
+          await hydrateTabSession(tabId);
           const kept = tabKeepOverrides.get(tabId);
           if (kept && kept.size > 0) {
             for (const entity of result.entities) {
@@ -162,13 +235,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message.type === 'PRIVACY_SHIELD_GUARD_APPLY') {
-    try {
+    (async () => {
       const text: string = message.payload?.text || '';
       const entities = message.payload?.entities || [];
       const decisions: Record<string, AlignmentDecision> = message.payload?.decisions || {};
       const pseudonymizer = defaultPrivacyEngine.getPseudonymizer();
 
-      let sessionId = tabId !== undefined ? tabSessions.get(tabId) : undefined;
+      let sessionId = tabId !== undefined ? await hydrateTabSession(tabId) : undefined;
       if (!sessionId) {
         sessionId = pseudonymizer.createSession();
         if (tabId !== undefined) {
@@ -191,27 +264,37 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
 
       const applied = applyDecisions(text, entities, decisions, pseudonymizer, sessionId);
+      if (tabId !== undefined) {
+        await persistTabSession(tabId);
+      }
       sendResponse({ success: true, applied });
-    } catch (error) {
+    })().catch((error) => {
       sendResponse({
         success: false,
         error: error instanceof Error ? error.message : 'Apply decisions failed',
       });
-    }
-    return false;
+    });
+    return true;
   }
 
   if (message.type === 'PRIVACY_SHIELD_GUARD_RESTORE') {
-    const text: string = message.payload?.text || '';
-    const sessionId = tabId !== undefined ? tabSessions.get(tabId) : undefined;
-    if (!sessionId) {
-      // Graceful degradation if worker evicted or browser restarted
-      sendResponse({ success: true, restoredText: text, hasSession: false });
-      return false;
-    }
-    const restoredText = defaultPrivacyEngine.depseudonymize(text, sessionId);
-    sendResponse({ success: true, restoredText, hasSession: true });
-    return false;
+    (async () => {
+      const text: string = message.payload?.text || '';
+      const sessionId = tabId !== undefined ? await hydrateTabSession(tabId) : undefined;
+      if (!sessionId) {
+        sendResponse({ success: true, restoredText: text, hasSession: false });
+        return;
+      }
+      const restoredText = defaultPrivacyEngine.depseudonymize(text, sessionId);
+      sendResponse({ success: true, restoredText, hasSession: true });
+    })().catch(() => {
+      sendResponse({
+        success: true,
+        restoredText: message.payload?.text || '',
+        hasSession: false,
+      });
+    });
+    return true;
   }
 
   if (message.type === 'PRIVACY_SHIELD_SITE_HEALTH') {

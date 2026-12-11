@@ -143,7 +143,22 @@
         }
       }
     ],
-    "heuristicsEntities": [],
+    "heuristicsEntities": [
+      {
+        "id": "person-6-11",
+        "type": "PERSON",
+        "value": "Priya",
+        "start": 6,
+        "end": 11,
+        "confidence": 0.85,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "personal",
+          "contextClue": "indian_first_name",
+          "detectionMethod": "rule"
+        }
+      }
+    ],
     "hybridEntities": [
       {
         "id": "person-6-11",
@@ -168,7 +183,7 @@
     "activeRawTokens": [
       {
         "entity": "B-PER",
-        "score": 0.9993473291397095,
+        "score": 0.9993522763252258,
         "index": 3,
         "word": "Ra",
         "start": null,
@@ -176,7 +191,7 @@
       },
       {
         "entity": "B-PER",
-        "score": 0.9915526509284973,
+        "score": 0.9907810091972351,
         "index": 4,
         "word": "##hul",
         "start": null,
@@ -184,7 +199,7 @@
       },
       {
         "entity": "B-LOC",
-        "score": 0.9990952610969543,
+        "score": 0.9989762306213379,
         "index": 7,
         "word": "Bangalore",
         "start": null,
@@ -248,6 +263,20 @@
       }
     ],
     "heuristicsEntities": [
+      {
+        "id": "person-10-15",
+        "type": "PERSON",
+        "value": "Rahul",
+        "start": 10,
+        "end": 15,
+        "confidence": 0.88,
+        "detectionMethod": "rule",
+        "metadata": {
+          "category": "personal",
+          "contextClue": "relational_cue",
+          "detectionMethod": "rule"
+        }
+      },
       {
         "id": "location-24-33",
         "type": "LOCATION",
@@ -518,7 +547,7 @@
     "activeRawTokens": [
       {
         "entity": "B-ORG",
-        "score": 0.9988057017326355,
+        "score": 0.9988782405853271,
         "index": 4,
         "word": "R",
         "start": null,
@@ -526,7 +555,7 @@
       },
       {
         "entity": "B-ORG",
-        "score": 0.9765878319740295,
+        "score": 0.9616169333457947,
         "index": 5,
         "word": "##V",
         "start": null,
@@ -534,7 +563,7 @@
       },
       {
         "entity": "I-ORG",
-        "score": 0.9981884360313416,
+        "score": 0.9982824921607971,
         "index": 6,
         "word": "College",
         "start": null,
@@ -542,7 +571,7 @@
       },
       {
         "entity": "I-ORG",
-        "score": 0.9985365271568298,
+        "score": 0.9984927773475647,
         "index": 7,
         "word": "of",
         "start": null,
@@ -550,7 +579,7 @@
       },
       {
         "entity": "I-ORG",
-        "score": 0.9985920786857605,
+        "score": 0.998557984828949,
         "index": 8,
         "word": "Engineering",
         "start": null,
@@ -563,7 +592,7 @@
         "value": "RV College of Engineering",
         "start": 11,
         "end": 36,
-        "confidence": 0.997,
+        "confidence": 0.996,
         "metadata": {
           "category": "organization",
           "modelProvider": "bert-base-ner-quantized",
@@ -578,7 +607,7 @@
         "value": "RV College of Engineering",
         "start": 11,
         "end": 36,
-        "confidence": 0.997,
+        "confidence": 0.996,
         "detectionMethod": "ner",
         "metadata": {
           "category": "organization",
@@ -622,7 +651,7 @@
         "value": "RV College of Engineering",
         "start": 11,
         "end": 36,
-        "confidence": 0.997,
+        "confidence": 0.996,
         "detectionMethod": "ner",
         "metadata": {
           "category": "organization",
@@ -639,7 +668,7 @@
     "activeRawTokens": [
       {
         "entity": "B-LOC",
-        "score": 0.9406052827835083,
+        "score": 0.947117269039154,
         "index": 5,
         "word": "MG",
         "start": null,
@@ -647,7 +676,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.9749873876571655,
+        "score": 0.9797197580337524,
         "index": 6,
         "word": "Road",
         "start": null,
@@ -655,7 +684,7 @@
       },
       {
         "entity": "B-LOC",
-        "score": 0.9991241693496704,
+        "score": 0.9989522695541382,
         "index": 8,
         "word": "Bengal",
         "start": null,
@@ -663,7 +692,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.9992746114730835,
+        "score": 0.9993038773536682,
         "index": 9,
         "word": "##uru",
         "start": null,
@@ -676,7 +705,7 @@
         "value": "MG Road",
         "start": 13,
         "end": 20,
-        "confidence": 0.958,
+        "confidence": 0.963,
         "metadata": {
           "category": "location",
           "modelProvider": "bert-base-ner-quantized",
@@ -703,7 +732,7 @@
         "value": "MG Road",
         "start": 13,
         "end": 20,
-        "confidence": 0.958,
+        "confidence": 0.963,
         "detectionMethod": "ner",
         "metadata": {
           "category": "location",
@@ -793,7 +822,7 @@
     "activeRawTokens": [
       {
         "entity": "B-LOC",
-        "score": 0.6811680793762207,
+        "score": 0.6672306060791016,
         "index": 4,
         "word": "Flat",
         "start": null,
@@ -801,7 +830,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.43489986658096313,
+        "score": 0.4165039658546448,
         "index": 5,
         "word": "302",
         "start": null,
@@ -809,7 +838,7 @@
       },
       {
         "entity": "B-LOC",
-        "score": 0.8477413058280945,
+        "score": 0.8247908353805542,
         "index": 7,
         "word": "Pre",
         "start": null,
@@ -817,7 +846,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.6355873942375183,
+        "score": 0.6104335784912109,
         "index": 8,
         "word": "##st",
         "start": null,
@@ -825,7 +854,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.928431510925293,
+        "score": 0.9155321717262268,
         "index": 9,
         "word": "##ige",
         "start": null,
@@ -833,7 +862,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.9743546843528748,
+        "score": 0.9752674698829651,
         "index": 10,
         "word": "Lakes",
         "start": null,
@@ -841,7 +870,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.958220899105072,
+        "score": 0.9658549427986145,
         "index": 11,
         "word": "##ide",
         "start": null,
@@ -849,7 +878,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.9170342683792114,
+        "score": 0.9142174124717712,
         "index": 12,
         "word": "Ha",
         "start": null,
@@ -857,7 +886,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.745749831199646,
+        "score": 0.7791131138801575,
         "index": 13,
         "word": "##bit",
         "start": null,
@@ -865,7 +894,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.7483309507369995,
+        "score": 0.7581776976585388,
         "index": 14,
         "word": "##at",
         "start": null,
@@ -873,7 +902,7 @@
       },
       {
         "entity": "B-LOC",
-        "score": 0.9969372153282166,
+        "score": 0.9975090622901917,
         "index": 16,
         "word": "V",
         "start": null,
@@ -881,7 +910,7 @@
       },
       {
         "entity": "B-LOC",
-        "score": 0.9895946383476257,
+        "score": 0.988839864730835,
         "index": 17,
         "word": "##art",
         "start": null,
@@ -889,7 +918,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.9436257481575012,
+        "score": 0.9554175734519958,
         "index": 18,
         "word": "##hur",
         "start": null,
@@ -897,7 +926,7 @@
       },
       {
         "entity": "B-LOC",
-        "score": 0.9994724988937378,
+        "score": 0.9994543194770813,
         "index": 20,
         "word": "Bengal",
         "start": null,
@@ -905,7 +934,7 @@
       },
       {
         "entity": "I-LOC",
-        "score": 0.9986798763275146,
+        "score": 0.9986824989318848,
         "index": 21,
         "word": "##uru",
         "start": null,
@@ -918,7 +947,7 @@
         "value": "Flat 302",
         "start": 14,
         "end": 22,
-        "confidence": 0.558,
+        "confidence": 0.542,
         "metadata": {
           "category": "location",
           "modelProvider": "bert-base-ner-quantized",
@@ -930,7 +959,7 @@
         "value": "Prestige Lakeside Habitat",
         "start": 24,
         "end": 49,
-        "confidence": 0.792,
+        "confidence": 0.805,
         "metadata": {
           "category": "location",
           "modelProvider": "bert-base-ner-quantized",
@@ -942,7 +971,7 @@
         "value": "Varthur",
         "start": 51,
         "end": 58,
-        "confidence": 0.968,
+        "confidence": 0.974,
         "metadata": {
           "category": "location",
           "modelProvider": "bert-base-ner-quantized",
@@ -969,7 +998,7 @@
         "value": "Prestige Lakeside Habitat",
         "start": 24,
         "end": 49,
-        "confidence": 0.792,
+        "confidence": 0.805,
         "detectionMethod": "ner",
         "metadata": {
           "category": "location",
@@ -983,7 +1012,7 @@
         "value": "Varthur",
         "start": 51,
         "end": 58,
-        "confidence": 0.968,
+        "confidence": 0.974,
         "detectionMethod": "ner",
         "metadata": {
           "category": "location",
@@ -1056,7 +1085,7 @@
         "value": "Varthur",
         "start": 51,
         "end": 58,
-        "confidence": 0.968,
+        "confidence": 0.974,
         "detectionMethod": "ner",
         "metadata": {
           "category": "location",

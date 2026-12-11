@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { LocalSessionPseudonymizer } from '../../src/privacy-engine/anonymization/pseudonymizer';
+import { applyDecisions } from '../../src/privacy-engine/anonymization/applyDecisions';
 import { DetectedEntity } from '../../src/privacy-engine/types';
 
 describe('LocalSessionPseudonymizer', () => {
@@ -99,5 +100,92 @@ describe('LocalSessionPseudonymizer', () => {
     // After clearing session, depseudonymize returns the pseudonymized text without crash
     const afterClear = pseudonymizer.depseudonymize(result.sanitizedText, result.sessionId);
     expect(afterClear).toBe(result.sanitizedText);
+  });
+
+  it('remembers assigned tokens across multiple prompts in the same session', () => {
+    const session = new LocalSessionPseudonymizer();
+    const sessionId = session.createSession();
+
+    const p1 = 'Email Rahul Sharma about the meeting.';
+    const e1: DetectedEntity = {
+      id: 'p1-e1',
+      type: 'PERSON',
+      value: 'Rahul Sharma',
+      start: 6,
+      end: 18,
+      confidence: 0.9,
+      detectionMethod: 'ner',
+    };
+    const res1 = applyDecisions(p1, [e1], { 'p1-e1': 'PSEUDONYMISE' }, session, sessionId);
+    expect(res1.sanitizedText).toBe('Email <PERSON_1> about the meeting.');
+
+    const p2 = 'Also CC Priya Nair and Rahul Sharma.';
+    const e2: DetectedEntity = {
+      id: 'p2-e1',
+      type: 'PERSON',
+      value: 'Priya Nair',
+      start: 8,
+      end: 18,
+      confidence: 0.9,
+      detectionMethod: 'ner',
+    };
+    const e3: DetectedEntity = {
+      id: 'p2-e2',
+      type: 'PERSON',
+      value: 'Rahul Sharma',
+      start: 23,
+      end: 35,
+      confidence: 0.9,
+      detectionMethod: 'ner',
+    };
+    const res2 = applyDecisions(
+      p2,
+      [e2, e3],
+      { 'p2-e1': 'PSEUDONYMISE', 'p2-e2': 'PSEUDONYMISE' },
+      session,
+      sessionId
+    );
+    expect(res2.sanitizedText).toBe('Also CC <PERSON_2> and <PERSON_1>.');
+    expect(session.depseudonymize('<PERSON_1> and <PERSON_2>', sessionId)).toBe(
+      'Rahul Sharma and Priya Nair'
+    );
+  });
+
+  it('exports and imports session mappings across worker restarts', () => {
+    const worker1 = new LocalSessionPseudonymizer();
+    const sessionId = worker1.createSession();
+
+    const e1: DetectedEntity = {
+      id: 'e1',
+      type: 'PERSON',
+      value: 'Rahul Sharma',
+      start: 0,
+      end: 12,
+      confidence: 0.9,
+      detectionMethod: 'ner',
+    };
+    expect(worker1.getOrCreateToken(sessionId, e1)).toBe('<PERSON_1>');
+
+    const exported = worker1.exportSession(sessionId);
+    expect(exported).not.toBeNull();
+
+    // Simulate MV3 service worker restart with a fresh LocalSessionPseudonymizer instance
+    const worker2 = new LocalSessionPseudonymizer();
+    worker2.importSession(sessionId, exported!);
+
+    const e2: DetectedEntity = {
+      id: 'e2',
+      type: 'PERSON',
+      value: 'Priya Nair',
+      start: 0,
+      end: 10,
+      confidence: 0.9,
+      detectionMethod: 'ner',
+    };
+    expect(worker2.getOrCreateToken(sessionId, e2)).toBe('<PERSON_2>');
+    expect(worker2.getOrCreateToken(sessionId, e1)).toBe('<PERSON_1>');
+    expect(worker2.depseudonymize('<PERSON_1> met <PERSON_2>', sessionId)).toBe(
+      'Rahul Sharma met Priya Nair'
+    );
   });
 });

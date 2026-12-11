@@ -1,5 +1,12 @@
 import { DetectedEntity, PseudonymizationResult, Pseudonymizer } from '../types';
 
+export interface SerializedSessionMapping {
+  tokenToOriginal: Array<[string, string]>;
+  originalToToken: Array<[string, string]>;
+  typeCounters: Record<string, number>;
+  createdAt: number;
+}
+
 interface SessionMapping {
   tokenToOriginal: Map<string, string>;
   originalToToken: Map<string, string>;
@@ -127,6 +134,26 @@ export class LocalSessionPseudonymizer implements Pseudonymizer {
 
   hasActiveSession(sessionId: string): boolean {
     return this.sessions.has(sessionId);
+  }
+
+  exportSession(sessionId: string): SerializedSessionMapping | null {
+    const session = this.sessions.get(sessionId);
+    if (!session) return null;
+    return {
+      tokenToOriginal: Array.from(session.tokenToOriginal.entries()),
+      originalToToken: Array.from(session.originalToToken.entries()),
+      typeCounters: { ...session.typeCounters },
+      createdAt: session.createdAt,
+    };
+  }
+
+  importSession(sessionId: string, data: SerializedSessionMapping): void {
+    this.sessions.set(sessionId, {
+      tokenToOriginal: new Map(data.tokenToOriginal),
+      originalToToken: new Map(data.originalToToken),
+      typeCounters: { ...data.typeCounters },
+      createdAt: data.createdAt,
+    });
   }
 
   clearSession(sessionId: string): void {

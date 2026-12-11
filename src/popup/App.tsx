@@ -1,5 +1,9 @@
-import React, { useRef, useState } from 'react';
-import { defaultPrivacyEngine, defaultEmbeddingProvider } from '../privacy-engine';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  defaultPrivacyEngine,
+  defaultEmbeddingProvider,
+  SerializedSessionMapping,
+} from '../privacy-engine';
 import { ScanResult } from '../privacy-engine/types';
 import { Header } from './components/Header';
 import { ScanInput } from './components/ScanInput';
@@ -10,6 +14,13 @@ import { Lock } from 'lucide-react';
 
 type ModelStatus = 'lightweight' | 'loading' | 'ready' | 'fallback';
 
+const POPUP_SESSION_KEY = 'ps_popup_session';
+
+interface PersistedPopupSession {
+  sessionId: string;
+  mapping: SerializedSessionMapping | null;
+}
+
 export const App: React.FC = () => {
   const [inputText, setInputText] = useState('');
   const [scanResult, setScanResult] = useState<ScanResult | null>(null);
@@ -17,6 +28,39 @@ export const App: React.FC = () => {
   const [selectedExample, setSelectedExample] = useState<ExamplePrompt | null>(null);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const sessionStorage = typeof chrome !== 'undefined' ? chrome.storage?.session : undefined;
+    if (!sessionStorage) return;
+
+    sessionStorage
+      .get(POPUP_SESSION_KEY)
+      .then((stored) => {
+        const data = stored?.[POPUP_SESSION_KEY] as PersistedPopupSession | undefined;
+        if (!data?.sessionId) return;
+        const pseudonymizer = defaultPrivacyEngine.getPseudonymizer();
+        if (data.mapping) {
+          pseudonymizer.importSession(data.sessionId, data.mapping);
+        }
+        setActiveSessionId(data.sessionId);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSessionUpdate = useCallback((sessionId: string | null) => {
+    setActiveSessionId(sessionId);
+    const sessionStorage = typeof chrome !== 'undefined' ? chrome.storage?.session : undefined;
+    if (!sessionStorage) return;
+
+    if (!sessionId) {
+      sessionStorage.remove(POPUP_SESSION_KEY).catch(() => {});
+      return;
+    }
+
+    const mapping = defaultPrivacyEngine.getPseudonymizer().exportSession(sessionId);
+    const payload: PersistedPopupSession = { sessionId, mapping };
+    sessionStorage.set({ [POPUP_SESSION_KEY]: payload }).catch(() => {});
+  }, []);
 
   // Stay lightweight by default (0MB download, <5ms rules_only + heuristics_only).
   // Users can optionally load the ~23MB MiniLM model if desired.
@@ -69,7 +113,7 @@ export const App: React.FC = () => {
   const handleReset = () => {
     if (activeSessionId) {
       defaultPrivacyEngine.clearPseudonymSession(activeSessionId);
-      setActiveSessionId(null);
+      handleSessionUpdate(null);
     }
     setInputText('');
     setScanResult(null);
@@ -87,7 +131,7 @@ export const App: React.FC = () => {
   const handleSelectExample = (example: ExamplePrompt) => {
     if (activeSessionId) {
       defaultPrivacyEngine.clearPseudonymSession(activeSessionId);
-      setActiveSessionId(null);
+      handleSessionUpdate(null);
     }
     setScanResult(null);
     setInputText(example.prompt);
@@ -147,7 +191,8 @@ export const App: React.FC = () => {
         {scanResult && (
           <ScanResultView
             result={scanResult}
-            onSessionCreated={setActiveSessionId}
+            sessionId={activeSessionId}
+            onSessionCreated={handleSessionUpdate}
           />
         )}
 

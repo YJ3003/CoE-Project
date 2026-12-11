@@ -136,7 +136,10 @@ export class ContextualNerDetector implements Detector {
     const localEntities = await this.fastLocalProvider.extractEntities(text);
     for (const le of localEntities) {
       const alreadyCovered = rawCandidates.some(
-        (re) => re.type === le.type && Math.abs(re.start - le.start) <= 2
+        (re) =>
+          re.type === le.type &&
+          re.confidence >= (this.thresholds[re.type] ?? 0.70) &&
+          Math.abs(re.start - le.start) <= 2
       );
       if (!alreadyCovered) {
         rawCandidates.push(le);

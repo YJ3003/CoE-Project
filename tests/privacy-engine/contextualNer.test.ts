@@ -198,6 +198,27 @@ describe('Phase 2 — Contextual NER Detection', () => {
         }
       }
     });
+
+    it('13. Heuristics-only mode detects "My friend\'s name is <NAME>" and Indian names without ML model', async () => {
+      const heuristicEngine = new PrivacyEngine();
+      heuristicEngine.setContextualNerMode('heuristics_only');
+
+      const r1 = await heuristicEngine.scan("My friend's name is Aarav Mehta.");
+      expect(r1.entities.some((e) => e.type === 'PERSON' && e.value === 'Aarav Mehta')).toBe(true);
+
+      const r2 = await heuristicEngine.scan("My friend's name is Yug and Zeenat.");
+      const names2 = r2.entities.filter((e) => e.type === 'PERSON').map((e) => e.value);
+      expect(names2).toContain('Yug');
+      expect(names2).toContain('Zeenat');
+
+      const r3 = await heuristicEngine.scan('Please send the report to Diya Kulkarni and Rohan Verma.');
+      const names3 = r3.entities.filter((e) => e.type === 'PERSON').map((e) => e.value);
+      expect(names3).toContain('Diya Kulkarni');
+      expect(names3).toContain('Rohan Verma');
+
+      const r4 = await heuristicEngine.scan("my friend's name is siddharth");
+      expect(r4.entities.some((e) => e.type === 'PERSON' && e.value === 'siddharth')).toBe(true);
+    });
   });
 });
 

@@ -5,6 +5,7 @@ import { AlignmentDecision, DetectedEntity, ScanResult, TaskIntent } from '../..
 
 interface ScanResultViewProps {
   result: ScanResult;
+  sessionId?: string | null;
   onSessionCreated?: (sessionId: string | null) => void;
 }
 
@@ -107,7 +108,11 @@ function formatMaskedPreview(entity: DetectedEntity): string {
   }
 }
 
-export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessionCreated }) => {
+export const ScanResultView: React.FC<ScanResultViewProps> = ({
+  result,
+  sessionId,
+  onSessionCreated,
+}) => {
   const [copied, setCopied] = useState(false);
   const [overrides, setOverrides] = useState<Record<string, AlignmentDecision>>({});
   const [expandedReasons, setExpandedReasons] = useState<Record<string, boolean>>({});
@@ -179,13 +184,16 @@ export const ScanResultView: React.FC<ScanResultViewProps> = ({ result, onSessio
       result.originalText,
       baseEntities,
       decisionsMap,
-      defaultPrivacyEngine.getPseudonymizer()
+      defaultPrivacyEngine.getPseudonymizer(),
+      sessionId ?? undefined
     );
-  }, [result, effectiveDecisions, maskedSuggestion, reid]);
+  }, [result, effectiveDecisions, maskedSuggestion, reid, sessionId]);
 
   useEffect(() => {
-    onSessionCreated?.(applied?.sessionId ?? null);
-  }, [applied?.sessionId, onSessionCreated]);
+    if (applied?.sessionId) {
+      onSessionCreated?.(applied.sessionId);
+    }
+  }, [applied, onSessionCreated]);
 
   const residualRisk = useMemo(() => {
     if (!result.hasPii || result.entities.length === 0) {

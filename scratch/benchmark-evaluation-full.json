@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-08T16:06:13.428Z",
+  "timestamp": "2026-12-10T09:25:10.947Z",
   "datasetSize": 115,
   "pureNer": {
     "byCategory": {
@@ -21,11 +21,11 @@
       },
       "ORGANIZATION": {
         "tp": 20,
-        "fp": 4,
+        "fp": 3,
         "fn": 7,
-        "precision": 0.8333,
+        "precision": 0.8696,
         "recall": 0.7407,
-        "f1": 0.7843
+        "f1": 0.8
       },
       "ADDRESS": {
         "tp": 0,
@@ -46,22 +46,22 @@
     },
     "overallContextual": {
       "tp": 89,
-      "fp": 40,
+      "fp": 39,
       "fn": 36,
-      "precision": 0.6899,
+      "precision": 0.6953,
       "recall": 0.712,
-      "f1": 0.7008
+      "f1": 0.7036
     }
   },
   "heuristics": {
     "byCategory": {
       "PERSON": {
-        "tp": 4,
-        "fp": 0,
-        "fn": 40,
-        "precision": 1,
-        "recall": 0.0909,
-        "f1": 0.1667
+        "tp": 30,
+        "fp": 1,
+        "fn": 14,
+        "precision": 0.9677,
+        "recall": 0.6818,
+        "f1": 0.8
       },
       "LOCATION": {
         "tp": 32,
@@ -97,12 +97,12 @@
       }
     },
     "overallContextual": {
-      "tp": 61,
-      "fp": 2,
-      "fn": 64,
-      "precision": 0.9683,
-      "recall": 0.488,
-      "f1": 0.6489
+      "tp": 87,
+      "fp": 3,
+      "fn": 38,
+      "precision": 0.9667,
+      "recall": 0.696,
+      "f1": 0.8093
     }
   },
   "addressParser": {
@@ -152,12 +152,12 @@
   "hybrid": {
     "byCategory": {
       "PERSON": {
-        "tp": 37,
+        "tp": 40,
         "fp": 3,
-        "fn": 7,
-        "precision": 0.925,
-        "recall": 0.8409,
-        "f1": 0.8809
+        "fn": 4,
+        "precision": 0.9302,
+        "recall": 0.9091,
+        "f1": 0.9195
       },
       "LOCATION": {
         "tp": 34,
@@ -169,11 +169,11 @@
       },
       "ORGANIZATION": {
         "tp": 20,
-        "fp": 2,
+        "fp": 1,
         "fn": 7,
-        "precision": 0.9091,
+        "precision": 0.9524,
         "recall": 0.7407,
-        "f1": 0.8163
+        "f1": 0.8333
       },
       "ADDRESS": {
         "tp": 19,
@@ -193,20 +193,20 @@
       }
     },
     "overallContextual": {
-      "tp": 110,
-      "fp": 10,
-      "fn": 15,
-      "precision": 0.9167,
-      "recall": 0.88,
-      "f1": 0.898
+      "tp": 113,
+      "fp": 9,
+      "fn": 12,
+      "precision": 0.9262,
+      "recall": 0.904,
+      "f1": 0.915
     },
     "overallAll": {
-      "tp": 123,
-      "fp": 10,
-      "fn": 20,
-      "precision": 0.9248,
-      "recall": 0.8601,
-      "f1": 0.8913
+      "tp": 126,
+      "fp": 9,
+      "fn": 17,
+      "precision": 0.9333,
+      "recall": 0.8811,
+      "f1": 0.9064
     }
   },
   "records": [
@@ -559,7 +559,7 @@
           "value": "Sneha",
           "start": 31,
           "end": 36,
-          "confidence": 0.967,
+          "confidence": 0.983,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
@@ -582,7 +582,7 @@
             "value": "Sneha",
             "start": 31,
             "end": 36,
-            "confidence": 0.967,
+            "confidence": 0.983,
             "detectionMethod": "ner",
             "metadata": {
               "category": "personal",
@@ -669,7 +669,7 @@
           "value": "Rohan",
           "start": 15,
           "end": 20,
-          "confidence": 0.947,
+          "confidence": 0.944,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
@@ -692,7 +692,7 @@
             "value": "Rohan",
             "start": 15,
             "end": 20,
-            "confidence": 0.947,
+            "confidence": 0.944,
             "detectionMethod": "ner",
             "metadata": {
               "category": "personal",
@@ -1006,17 +1006,17 @@
       ],
       "predicted": [
         {
-          "id": "person-0-14",
+          "id": "person-10-14",
           "type": "PERSON",
-          "value": "Pooja and Amit",
-          "start": 0,
+          "value": "Amit",
+          "start": 10,
           "end": 14,
-          "confidence": 0.861,
-          "detectionMethod": "ner",
+          "confidence": 0.85,
+          "detectionMethod": "rule",
           "metadata": {
             "category": "personal",
-            "modelProvider": "bert-base-ner-quantized",
-            "detectionMethod": "ner"
+            "contextClue": "indian_first_name",
+            "detectionMethod": "rule"
           }
         },
         {
@@ -1038,22 +1038,22 @@
         {
           "expected": {
             "type": "PERSON",
-            "value": "Pooja",
-            "start": 0,
-            "end": 5
+            "value": "Amit",
+            "start": 10,
+            "end": 14
           },
           "predicted": {
-            "id": "person-0-14",
+            "id": "person-10-14",
             "type": "PERSON",
-            "value": "Pooja and Amit",
-            "start": 0,
+            "value": "Amit",
+            "start": 10,
             "end": 14,
-            "confidence": 0.861,
-            "detectionMethod": "ner",
+            "confidence": 0.85,
+            "detectionMethod": "rule",
             "metadata": {
               "category": "personal",
-              "modelProvider": "bert-base-ner-quantized",
-              "detectionMethod": "ner"
+              "contextClue": "indian_first_name",
+              "detectionMethod": "rule"
             }
           }
         },
@@ -1084,9 +1084,9 @@
       "fn": [
         {
           "type": "PERSON",
-          "value": "Amit",
-          "start": 10,
-          "end": 14
+          "value": "Pooja",
+          "start": 0,
+          "end": 5
         }
       ]
     },
@@ -3050,20 +3050,6 @@
             "addressFormat": "pattern_match",
             "detectionMethod": "address"
           }
-        },
-        {
-          "id": "organization-40-43",
-          "type": "ORGANIZATION",
-          "value": "HAL",
-          "start": 40,
-          "end": 43,
-          "confidence": 0.952,
-          "detectionMethod": "ner",
-          "metadata": {
-            "category": "organization",
-            "modelProvider": "bert-base-ner-quantized",
-            "detectionMethod": "ner"
-          }
         }
       ],
       "tp": [
@@ -3090,22 +3076,7 @@
           }
         }
       ],
-      "fp": [
-        {
-          "id": "organization-40-43",
-          "type": "ORGANIZATION",
-          "value": "HAL",
-          "start": 40,
-          "end": 43,
-          "confidence": 0.952,
-          "detectionMethod": "ner",
-          "metadata": {
-            "category": "organization",
-            "modelProvider": "bert-base-ner-quantized",
-            "detectionMethod": "ner"
-          }
-        }
-      ],
+      "fp": [],
       "fn": []
     },
     {
@@ -3585,7 +3556,7 @@
           "value": "Aditi Rao",
           "start": 4,
           "end": 13,
-          "confidence": 0.987,
+          "confidence": 0.974,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
@@ -3599,7 +3570,7 @@
           "value": "Apollo",
           "start": 19,
           "end": 25,
-          "confidence": 0.89,
+          "confidence": 0.872,
           "detectionMethod": "ner",
           "metadata": {
             "category": "organization",
@@ -3613,7 +3584,7 @@
           "value": "Hospitals",
           "start": 26,
           "end": 35,
-          "confidence": 0.796,
+          "confidence": 0.797,
           "detectionMethod": "ner",
           "metadata": {
             "category": "location",
@@ -3664,7 +3635,7 @@
             "value": "Aditi Rao",
             "start": 4,
             "end": 13,
-            "confidence": 0.987,
+            "confidence": 0.974,
             "detectionMethod": "ner",
             "metadata": {
               "category": "personal",
@@ -3686,7 +3657,7 @@
             "value": "Apollo",
             "start": 19,
             "end": 25,
-            "confidence": 0.89,
+            "confidence": 0.872,
             "detectionMethod": "ner",
             "metadata": {
               "category": "organization",
@@ -3747,7 +3718,7 @@
           "value": "Hospitals",
           "start": 26,
           "end": 35,
-          "confidence": 0.796,
+          "confidence": 0.797,
           "detectionMethod": "ner",
           "metadata": {
             "category": "location",
@@ -4195,6 +4166,20 @@
       ],
       "predicted": [
         {
+          "id": "person-0-15",
+          "type": "PERSON",
+          "value": "Tanvi Deshpande",
+          "start": 0,
+          "end": 15,
+          "confidence": 0.9,
+          "detectionMethod": "rule",
+          "metadata": {
+            "category": "personal",
+            "contextClue": "indian_name_gazetteer",
+            "detectionMethod": "rule"
+          }
+        },
+        {
           "id": "organization-44-54",
           "type": "ORGANIZATION",
           "value": "IIT Bombay",
@@ -4210,6 +4195,28 @@
         }
       ],
       "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Tanvi Deshpande",
+            "start": 0,
+            "end": 15
+          },
+          "predicted": {
+            "id": "person-0-15",
+            "type": "PERSON",
+            "value": "Tanvi Deshpande",
+            "start": 0,
+            "end": 15,
+            "confidence": 0.9,
+            "detectionMethod": "rule",
+            "metadata": {
+              "category": "personal",
+              "contextClue": "indian_name_gazetteer",
+              "detectionMethod": "rule"
+            }
+          }
+        },
         {
           "expected": {
             "type": "ORGANIZATION",
@@ -4234,14 +4241,7 @@
         }
       ],
       "fp": [],
-      "fn": [
-        {
-          "type": "PERSON",
-          "value": "Tanvi Deshpande",
-          "start": 0,
-          "end": 15
-        }
-      ]
+      "fn": []
     },
     {
       "id": 66,
@@ -4849,7 +4849,7 @@
           "value": "Aakash Verma",
           "start": 0,
           "end": 12,
-          "confidence": 0.97,
+          "confidence": 0.959,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
@@ -4914,7 +4914,7 @@
             "value": "Aakash Verma",
             "start": 0,
             "end": 12,
-            "confidence": 0.97,
+            "confidence": 0.959,
             "detectionMethod": "ner",
             "metadata": {
               "category": "personal",
@@ -5255,6 +5255,20 @@
       ],
       "predicted": [
         {
+          "id": "person-0-6",
+          "type": "PERSON",
+          "value": "Gaurav",
+          "start": 0,
+          "end": 6,
+          "confidence": 0.85,
+          "detectionMethod": "rule",
+          "metadata": {
+            "category": "personal",
+            "contextClue": "indian_first_name",
+            "detectionMethod": "rule"
+          }
+        },
+        {
           "id": "organization-28-33",
           "type": "ORGANIZATION",
           "value": "Apple",
@@ -5284,6 +5298,28 @@
         }
       ],
       "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Gaurav",
+            "start": 0,
+            "end": 6
+          },
+          "predicted": {
+            "id": "person-0-6",
+            "type": "PERSON",
+            "value": "Gaurav",
+            "start": 0,
+            "end": 6,
+            "confidence": 0.85,
+            "detectionMethod": "rule",
+            "metadata": {
+              "category": "personal",
+              "contextClue": "indian_first_name",
+              "detectionMethod": "rule"
+            }
+          }
+        },
         {
           "expected": {
             "type": "ORGANIZATION",
@@ -5330,14 +5366,7 @@
         }
       ],
       "fp": [],
-      "fn": [
-        {
-          "type": "PERSON",
-          "value": "Gaurav",
-          "start": 0,
-          "end": 6
-        }
-      ]
+      "fn": []
     },
     {
       "id": 74,
@@ -6073,6 +6102,20 @@
       ],
       "predicted": [
         {
+          "id": "person-15-20",
+          "type": "PERSON",
+          "value": "Priya",
+          "start": 15,
+          "end": 20,
+          "confidence": 0.85,
+          "detectionMethod": "rule",
+          "metadata": {
+            "category": "personal",
+            "contextClue": "indian_first_name",
+            "detectionMethod": "rule"
+          }
+        },
+        {
           "id": "pan-35-45",
           "type": "PAN",
           "value": "ABCDE5678G",
@@ -6102,6 +6145,28 @@
         }
       ],
       "tp": [
+        {
+          "expected": {
+            "type": "PERSON",
+            "value": "Priya",
+            "start": 15,
+            "end": 20
+          },
+          "predicted": {
+            "id": "person-15-20",
+            "type": "PERSON",
+            "value": "Priya",
+            "start": 15,
+            "end": 20,
+            "confidence": 0.85,
+            "detectionMethod": "rule",
+            "metadata": {
+              "category": "personal",
+              "contextClue": "indian_first_name",
+              "detectionMethod": "rule"
+            }
+          }
+        },
         {
           "expected": {
             "type": "PAN",
@@ -6142,12 +6207,6 @@
         }
       ],
       "fn": [
-        {
-          "type": "PERSON",
-          "value": "Priya",
-          "start": 15,
-          "end": 20
-        },
         {
           "type": "AADHAAR",
           "value": "3456 7890 1234",
@@ -6295,7 +6354,7 @@
           "value": "Amit Patel",
           "start": 8,
           "end": 18,
-          "confidence": 0.995,
+          "confidence": 0.99,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
@@ -6345,7 +6404,7 @@
             "value": "Amit Patel",
             "start": 8,
             "end": 18,
-            "confidence": 0.995,
+            "confidence": 0.99,
             "detectionMethod": "ner",
             "metadata": {
               "category": "personal",
@@ -6426,7 +6485,7 @@
           "value": "Sneha Rao",
           "start": 9,
           "end": 18,
-          "confidence": 0.847,
+          "confidence": 0.842,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
@@ -6463,7 +6522,7 @@
             "value": "Sneha Rao",
             "start": 9,
             "end": 18,
-            "confidence": 0.847,
+            "confidence": 0.842,
             "detectionMethod": "ner",
             "metadata": {
               "category": "personal",
@@ -6762,7 +6821,7 @@
           "value": "Aadhaar",
           "start": 22,
           "end": 29,
-          "confidence": 0.832,
+          "confidence": 0.84,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
@@ -6779,7 +6838,7 @@
           "value": "Aadhaar",
           "start": 22,
           "end": 29,
-          "confidence": 0.832,
+          "confidence": 0.84,
           "detectionMethod": "ner",
           "metadata": {
             "category": "personal",
